@@ -1,0 +1,57 @@
+# NerdLândia v2 - local stack
+#   cp api/.env.example .env   # then fill in the keys
+#   docker compose up -d --build
+# API: http://localhost:5180  (health: /health)
+
+name: nerdlandia
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nerdlandia}
+      POSTGRES_USER: ${POSTGRES_USER:-nerdlandia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nerdlandia}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    image: nerdlandia-api:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5180:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-nerdlandia};Username=${POSTGRES_USER:-nerdlandia};Password=${POSTGRES_PASSWORD:-nerdlandia}
+      Database__MigrateOnStartup: ${MIGRATE_ON_STARTUP:-true}
+      Jwt__Key: ${JWT_KEY:-}
+      Tmdb__ApiKey: ${TMDB_API_KEY:-}
+      Igdb__ClientId: ${IGDB_CLIENT_ID:-}
+      Igdb__ClientSecret: ${IGDB_CLIENT_SECRET:-}
+      Cors__AllowedOrigins__0: http://localhost:4200
+
+  # web:
+  #   Angular front-end (filled in by the front-end branch).
+  #   build:
+  #     context: ./web
+  #   ports:
+  #     - "4200:80"
+  #   depends_on:
+  #     - api
+
+volumes:
+  pgdata:

@@ -62,6 +62,12 @@
             } @else {
               <span class="nl-muted">Sem nota ainda</span>
             }
+            @if (steamDeal(); as deal) {
+              <span class="steam-deal">
+                <span class="deal-discount">{{ deal.discount }}</span>
+                {{ deal.price }} na Steam
+              </span>
+            }
           </div>
           @if (item.genres.length) {
             <ul class="genres" aria-label="Gêneros">
@@ -178,6 +184,10 @@
             </ul>
           }
         </section>
+
+        @if (item.steam; as steam) {
+          <nl-steam-card [steam]="steam" />
+        }
 
         @if (companiesByRole().length) {
           <section class="nl-card companies">

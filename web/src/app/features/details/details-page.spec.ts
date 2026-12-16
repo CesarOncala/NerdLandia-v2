@@ -59,6 +59,35 @@ describe('DetailsPage', () => {
     expect(screen.getByText('Batman faces the Joker.').getAttribute('lang')).toBe('en');
   });
 
+  it('shows the Steam card and a sale chip for discounted games', async () => {
+    const { container } = await setup(
+      of(
+        catalogDetails({
+          type: 'game',
+          source: 'igdb',
+          steam: {
+            appId: 292030,
+            storeUrl: 'https://store.steampowered.com/app/292030/',
+            isFree: false,
+            price: { currency: 'BRL', initial: 129.99, final: 25.99, discountPercent: 80 },
+            reviews: null,
+            currentPlayers: null,
+          },
+        }),
+      ),
+      { type: 'game', sourceId: '1942' },
+    );
+    expect(container.querySelector('nl-steam-card')).toBeTruthy();
+    const chip = container.querySelector('.steam-deal');
+    expect(chip?.textContent?.replace(/\s+/g, ' ').trim()).toBe('-80% R$ 25,99 na Steam');
+  });
+
+  it('has no Steam card or sale chip without Steam data', async () => {
+    const { container } = await setup(of(catalogDetails({ steam: null })));
+    expect(container.querySelector('nl-steam-card')).toBeNull();
+    expect(container.querySelector('.steam-deal')).toBeNull();
+  });
+
   it('loads the YouTube iframe only after clicking the thumbnail', async () => {
     const user = userEvent.setup();
     const { container } = await setup(of(catalogDetails()));

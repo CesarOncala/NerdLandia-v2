@@ -1,0 +1,64 @@
+<section class="nl-card steam" aria-labelledby="steam-title">
+  <h2 id="steam-title" class="nl-section-title">
+    <span class="material-symbols-rounded" aria-hidden="true">storefront</span>
+    Steam
+  </h2>
+
+  @if (steam().isFree) {
+    <p class="price"><strong class="final free">Gratuito</strong></p>
+  } @else if (price(); as price) {
+    <p class="price">
+      @if (discounted()) {
+        <span class="discount">{{ price.discount }}</span>
+        <span class="nl-sr-only">Preço original:</span>
+        <s class="initial">{{ price.initial }}</s>
+        <span class="nl-sr-only">Preço atual:</span>
+      }
+      <strong class="final">{{ price.final }}</strong>
+    </p>
+  }
+
+  @if (reviews(); as reviews) {
+    <div class="reviews" [attr.data-tone]="reviews.tone">
+      <p class="summary">
+        <span class="material-symbols-rounded" aria-hidden="true">{{
+          reviews.tone === 'negative' ? 'thumb_down' : 'thumb_up'
+        }}</span>
+        {{ reviews.summary }}
+      </p>
+      <div
+        class="meter"
+        role="meter"
+        aria-label="Análises positivas"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="reviews.percent"
+        [attr.aria-valuetext]="reviews.percent + '%'"
+      >
+        <span [style.width.%]="reviews.percent"></span>
+      </div>
+      <p class="detail">{{ reviews.detail }}</p>
+    </div>
+  }
+
+  @if (players(); as players) {
+    <p class="players">
+      <span class="material-symbols-rounded" aria-hidden="true">group</span>
+      <span
+        ><strong>{{ players }}</strong> jogando agora</span
+      >
+    </p>
+  }
+
+  <a
+    mat-flat-button
+    class="store-link"
+    [href]="steam().storeUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Ver na Steam
+    <span class="material-symbols-rounded" iconPositionEnd aria-hidden="true">open_in_new</span>
+    <span class="nl-sr-only">(abre em nova aba)</span>
+  </a>
+</section>

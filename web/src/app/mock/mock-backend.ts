@@ -5,6 +5,7 @@ import type {
   MediaType,
   Membership,
   ProblemDetails,
+  SteamImportResult,
   User,
   UserStats,
 } from '../core/models/api.models';
@@ -29,6 +30,24 @@ const STATUSES: ListItemStatus[] = ['planned', 'inProgress', 'completed', 'onHol
 const TOKEN_HOURS = 8;
 const PAGE_SIZE = 8;
 
+/**
+ * The Steam library every mock account "owns", most played first. `hours` becomes the
+ * item's progress. Games outside the catalog only count as unmatched.
+ */
+export const MOCK_STEAM_LIBRARY: { catalogId: string; hours: number }[] = [
+  { catalogId: 'game:2963', hours: 1240 },
+  { catalogId: 'game:1942', hours: 182 },
+  { catalogId: 'game:17000', hours: 121 },
+  { catalogId: 'game:119133', hours: 96 },
+  { catalogId: 'game:113112', hours: 61 },
+  { catalogId: 'game:119171', hours: 12 },
+  { catalogId: 'game:1877', hours: 6 },
+  { catalogId: 'game:26226', hours: 0 },
+  { catalogId: 'game:25076', hours: 0 },
+];
+export const MOCK_STEAM_UNMATCHED = 3;
+export const STEAM_LIST_NAME = 'Biblioteca Steam';
+
 const ok = (body: unknown, status = 200): MockResponse => ({ status, body });
 
 function problem(
@@ -36,6 +55,7 @@ function problem(
   title: string,
   detail?: string,
   errors?: Record<string, string[]>,
+  code?: string,
 ): MockResponse {
   const body: ProblemDetails = {
     type: `https://httpstatuses.io/${status}`,
@@ -43,6 +63,7 @@ function problem(
     status,
     ...(detail ? { detail } : {}),
     ...(errors ? { errors } : {}),
+    ...(code ? { code } : {}),
   };
   return { status, body };
 }
@@ -233,10 +254,15 @@ export class MockBackend {
   }
 
   // ---------- me ----------
-  private me(req: MockRequest, [sub]: string[]): MockResponse {
+  private me(req: MockRequest, [sub, action]: string[]): MockResponse {
     const user = this.currentUser(req);
     if (!user) return problem(401, 'Não autenticado.');
     if (sub === 'stats' && req.method === 'GET') return ok(this.stats(user));
+    if (sub === 'steam' && action === 'import') {
+      return req.method === 'POST'
+        ? this.steamImport(user, req.body)
+        : problem(405, 'Método não permitido.');
+    }
     if (sub) return problem(404, 'Rota não encontrada.');
     if (req.method === 'GET') return ok(publicUser(user));
     if (req.method === 'PUT') {
@@ -256,6 +282,98 @@ export class MockBackend {
       return ok(publicUser(user));
     }
     return problem(405, 'Método não permitido.');
+  }
+
+  /**
+   * POST /me/steam/import. Special inputs make the error paths demoable:
+   * "privado" -> 409 steam_profile_private, "inexistente" -> 404, "indisponivel" -> 503.
+   */
+  private steamImport(user: MockUser, rawBody: unknown): MockResponse {
+    const body = (rawBody ?? {}) as Record<string, unknown>;
+    const vanity = parseSteamProfile(String(body['profile'] ?? ''));
+    if (!vanity) {
+      return validation({
+        profile: ['Informe um SteamID64, o link do perfil ou o nome personalizado.'],
+      });
+    }
+    const key = normalize(vanity);
+    if (key === 'indisponivel') {
+      return problem(
+        503,
+        'Steam não configurada.',
+        'Importação da Steam indisponível neste servidor.',
+        undefined,
+        'steam_not_configured',
+      );
+    }
+    if (key === 'inexistente') {
+      return problem(404, 'Perfil não encontrado.', 'Não encontramos esse perfil na Steam.');
+    }
+    if (key === 'privado') {
+      return problem(
+        409,
+        'Perfil privado.',
+        'O perfil ou os detalhes de jogos estão privados na Steam.',
+        undefined,
+        'steam_profile_private',
+      );
+    }
+
+    const now = new Date().toISOString();
+    let list = this.userLists(user.id).find((entry) => entry.kind === 'steam');
+    if (!list) {
+      list = {
+        id: newId(),
+        userId: user.id,
+        name: this.uniqueListName(user.id, STEAM_LIST_NAME),
+        description: 'Jogos importados da sua conta Steam.',
+        kind: 'steam',
+        createdAt: now,
+        updatedAt: now,
+        items: [],
+      };
+      this.db.data.lists.push(list);
+    }
+
+    let imported = 0;
+    let updated = 0;
+    for (const game of MOCK_STEAM_LIBRARY) {
+      const existing = list.items.find((entry) => entry.catalogId === game.catalogId);
+      if (existing) {
+        // Re-import refreshes hours only; the user's status, rating and review stay.
+        if (existing.progress !== game.hours) {
+          existing.progress = game.hours;
+          existing.updatedAt = now;
+          updated++;
+        }
+        continue;
+      }
+      const [type, rawId] = game.catalogId.split(':');
+      const catalog = isMediaType(type) ? findItem(type, Number(rawId)) : undefined;
+      if (!catalog || list.items.length >= 1000) continue;
+      list.items.push(
+        toListItem(catalog, game.hours > 0 ? 'inProgress' : 'planned', { progress: game.hours }),
+      );
+      imported++;
+    }
+    list.updatedAt = now;
+
+    const result: SteamImportResult = {
+      listId: list.id,
+      steamId: toSteamId(vanity),
+      totalGames: MOCK_STEAM_LIBRARY.length + MOCK_STEAM_UNMATCHED,
+      imported,
+      updated,
+      unmatched: MOCK_STEAM_UNMATCHED,
+    };
+    return ok(result);
+  }
+
+  private uniqueListName(userId: string, base: string): string {
+    const taken = new Set(this.userLists(userId).map((list) => normalize(list.name)));
+    let name = base;
+    for (let n = 2; taken.has(normalize(name)); n++) name = `${base} (${n})`;
+    return name;
   }
 
   private stats(user: MockUser): UserStats {
@@ -298,12 +416,10 @@ export class MockBackend {
   private userLists(userId: string): MockList[] {
     return this.db.data.lists
       .filter((list) => list.userId === userId)
-      .sort((a, b) =>
-        a.kind === b.kind
-          ? b.updatedAt.localeCompare(a.updatedAt)
-          : a.kind === 'favorites'
-            ? -1
-            : 1,
+      .sort(
+        (a, b) =>
+          Number(b.kind === 'favorites') - Number(a.kind === 'favorites') ||
+          b.updatedAt.localeCompare(a.updatedAt),
       );
   }
 
@@ -461,6 +577,24 @@ export class MockBackend {
     }
     return null;
   }
+}
+
+/** Accepts a SteamID64, a steamcommunity.com profile URL or a custom name; null when invalid. */
+export function parseSteamProfile(input: string): string | null {
+  const text = input.trim();
+  if (!text || text.length > 200) return null;
+  const url = text.match(/steamcommunity\.com\/(profiles|id)\/([^/?#\s]+)/i);
+  const value = url ? url[2] : text;
+  if (url?.[1].toLowerCase() === 'profiles' && !/^\d{17}$/.test(value)) return null;
+  return /^[\w-]{2,64}$/.test(value) ? value : null;
+}
+
+/** SteamID64 as is; custom names get a stable fake ID (the real API resolves them). */
+function toSteamId(profile: string): string {
+  if (/^7656119\d{10}$/.test(profile)) return profile;
+  let hash = 0;
+  for (const char of profile.toLowerCase()) hash = (hash * 31 + char.charCodeAt(0)) % 1_000_000_000;
+  return `76561198${String(hash).padStart(9, '0')}`;
 }
 
 function cleanDescription(value: unknown): string | null {

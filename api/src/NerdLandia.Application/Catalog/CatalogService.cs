@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NerdLandia.Application.Abstractions;
 using NerdLandia.Application.Common;
+using NerdLandia.Application.Steam;
 using NerdLandia.Domain.Catalog;
 using NerdLandia.Domain.Lists;
 
@@ -32,6 +33,7 @@ public sealed partial class CatalogService(
     IOptions<CatalogCacheOptions> cacheOptions,
     IValidator<SearchCatalogQuery> searchValidator,
     ICatalogTranslator translator,
+    ISteamInfoService steam,
     ILogger<CatalogService> logger) : ICatalogService
 {
     private readonly IReadOnlyList<ICatalogProvider> _providers = [.. providers];
@@ -82,7 +84,10 @@ public sealed partial class CatalogService(
         return GetDetailsAsync(new CatalogId(mediaType, sourceId), cancellationToken);
     }
 
-    public async Task<CatalogDetailsDto> GetDetailsAsync(CatalogId id, CancellationToken cancellationToken)
+    public Task<CatalogDetailsDto> GetDetailsAsync(CatalogId id, CancellationToken cancellationToken) =>
+        GetDetailsAsync(id, withSteam: true, cancellationToken);
+
+    private async Task<CatalogDetailsDto> GetDetailsAsync(CatalogId id, bool withSteam, CancellationToken cancellationToken)
     {
         var provider = ProviderFor(id.Type);
         CatalogDetailsDto? details;
@@ -101,9 +106,18 @@ public sealed partial class CatalogService(
             throw new CatalogUnavailableException($"O catálogo ({ex.Provider}) está indisponível no momento. Tente novamente em instantes.", ex);
         }
 
-        return details is null
-            ? throw new NotFoundException($"O item '{id}' não foi encontrado no catálogo.")
-            : await translator.TranslateAsync(details, cancellationToken);
+        if (details is null)
+        {
+            throw new NotFoundException($"O item '{id}' não foi encontrado no catálogo.");
+        }
+
+        // Steam first: a pt-BR store description replaces the synopsis, so the translator skips it.
+        if (withSteam)
+        {
+            details = await steam.EnrichAsync(details, cancellationToken);
+        }
+
+        return await translator.TranslateAsync(details, cancellationToken);
     }
 
     public async Task<CatalogSnapshot> GetSnapshotAsync(CatalogId id, CancellationToken cancellationToken)
@@ -111,7 +125,7 @@ public sealed partial class CatalogService(
         CatalogDetailsDto details;
         try
         {
-            details = await GetDetailsAsync(id, cancellationToken);
+            details = await GetDetailsAsync(id, withSteam: false, cancellationToken);
         }
         catch (NotFoundException)
         {

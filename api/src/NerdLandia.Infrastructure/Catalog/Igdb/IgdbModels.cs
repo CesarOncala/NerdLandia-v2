@@ -18,6 +18,12 @@ internal sealed record IgdbWebsite(string? Url, int? Type);
 
 internal sealed record IgdbGameStatus(string? Status);
 
+/// <summary>An id of the game in another service; <see cref="ExternalGameSource"/> 1 = Steam (uid = app id).</summary>
+internal sealed record IgdbExternalGame(string? Uid, int? ExternalGameSource);
+
+/// <summary>Row of the <c>external_games</c> endpoint with the game expanded.</summary>
+internal sealed record IgdbExternalGameRow(string? Uid, IgdbGame? Game);
+
 internal sealed record IgdbPopularity(long GameId, double Value);
 
 internal sealed record IgdbGame
@@ -55,6 +61,8 @@ internal sealed record IgdbGame
     public IgdbGameStatus? GameStatus { get; init; }
 
     public IReadOnlyList<IgdbGame>? SimilarGames { get; init; }
+
+    public IReadOnlyList<IgdbExternalGame>? ExternalGames { get; init; }
 }
 
 internal sealed record TwitchTokenResponse(string? AccessToken, int ExpiresIn, string? TokenType);

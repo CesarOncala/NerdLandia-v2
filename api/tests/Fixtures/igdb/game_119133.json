@@ -1,0 +1,296 @@
+[
+  {
+    "id": 119133,
+    "artworks": [
+      {
+        "id": 168540,
+        "image_id": "ar3m1o"
+      },
+      {
+        "id": 168541,
+        "image_id": "ar3m1p"
+      },
+      {
+        "id": 335387,
+        "image_id": "ar76sb"
+      }
+    ],
+    "cover": {
+      "id": 212094,
+      "image_id": "co4jni"
+    },
+    "external_games": [
+      {
+        "id": 1914490,
+        "uid": "512953",
+        "external_game_source": 14
+      },
+      {
+        "id": 1775842,
+        "uid": "73745",
+        "external_game_source": 3
+      },
+      {
+        "id": 2172221,
+        "uid": "10000333",
+        "external_game_source": 36
+      },
+      {
+        "id": 2270864,
+        "uid": "9P3J32CTXLRZ",
+        "external_game_source": 11
+      },
+      {
+        "id": 2084186,
+        "uid": "1245620",
+        "external_game_source": 1
+      },
+      {
+        "id": 3190344,
+        "uid": "B09MG3FTNC",
+        "external_game_source": 20
+      }
+    ],
+    "first_release_date": 1645747200,
+    "genres": [
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "involved_companies": [
+      {
+        "id": 334813,
+        "company": {
+          "id": 248,
+          "logo": {
+            "id": 26265,
+            "image_id": "clk9l"
+          },
+          "name": "Bandai Namco Entertainment"
+        },
+        "developer": false,
+        "publisher": true
+      },
+      {
+        "id": 334814,
+        "company": {
+          "id": 1012,
+          "logo": {
+            "id": 1136,
+            "image_id": "irwmnrvf0hny5wr0ap0d"
+          },
+          "name": "FromSoftware"
+        },
+        "developer": true,
+        "publisher": true
+      }
+    ],
+    "name": "Elden Ring",
+    "platforms": [
+      {
+        "id": 169,
+        "abbreviation": "Series X|S",
+        "name": "Xbox Series X|S"
+      },
+      {
+        "id": 48,
+        "abbreviation": "PS4",
+        "name": "PlayStation 4"
+      },
+      {
+        "id": 508,
+        "abbreviation": "Switch 2",
+        "name": "Nintendo Switch 2"
+      },
+      {
+        "id": 6,
+        "abbreviation": "PC",
+        "name": "PC (Microsoft Windows)"
+      },
+      {
+        "id": 167,
+        "abbreviation": "PS5",
+        "name": "PlayStation 5"
+      },
+      {
+        "id": 49,
+        "abbreviation": "XONE",
+        "name": "Xbox One"
+      }
+    ],
+    "screenshots": [
+      {
+        "id": 487788,
+        "image_id": "scagdo"
+      },
+      {
+        "id": 1406912,
+        "image_id": "scu5kw"
+      },
+      {
+        "id": 1406913,
+        "image_id": "scu5kx"
+      }
+    ],
+    "similar_games": [
+      {
+        "id": 2155,
+        "artworks": [
+          {
+            "id": 335,
+            "image_id": "nmbqcapww5ijsvyzimhl"
+          }
+        ],
+        "cover": {
+          "id": 89684,
+          "image_id": "co1x78"
+        },
+        "first_release_date": 1316649600,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "name": "Dark Souls",
+        "screenshots": [
+          {
+            "id": 9111,
+            "image_id": "gdplcyvz8fvgxvgu2phn"
+          }
+        ],
+        "summary": "Dark Souls is an action role-playing game developed by FromSoftware and published by Bandai Namco Entertainment. Released in September 2011 as a spiritual sequel to Demon's Souls, it is set in a dark, medieval fantasy world. It is renowned for its challenging gameplay, intricate level design, and deep lore. Players control a customizable character known as the Chosen Undead, embarking on a perilous journey to uncover the secrets of the cursed land of Lordran.\n\nDark Souls is known for its punishing difficulty, requiring players to carefully manage combat, stamina, and resources while navigating hostile environments filled with dangerous enemies and formidable bosses. The game features a unique multiplayer component, allowing players to leave messages for others, summon allies for cooperative play, or invade other players' worlds for PvP combat.\n\nThe original release of Dark Souls received critical acclaim for its atmospheric world, innovative mechanics, and rewarding gameplay, solidifying its place as a seminal title in the action RPG genre.",
+        "total_rating": 88.6164866474104
+      },
+      {
+        "id": 2368,
+        "artworks": [
+          {
+            "id": 1010,
+            "image_id": "wokibreon8wydfbv84ez"
+          }
+        ],
+        "cover": {
+          "id": 558315,
+          "image_id": "cobysr"
+        },
+        "first_release_date": 1394496000,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "name": "Dark Souls II",
+        "screenshots": [
+          {
+            "id": 2914,
+            "image_id": "mhk1t1av4jpcksxtvvdn"
+          }
+        ],
+        "summary": "Dark Souls II is an action role-playing game set in the kingdom of Drangleic. Players control the Bearer of the Curse, navigating a dark, interconnected world filled with challenging enemies and complex boss encounters. Combat emphasizes precise timing, stamina management, and adaptability, with options for dual-wielding, varied weapon types, and a flexible character progression system.\n\nThe online servers were shut down on March 31st, 2024.",
+        "total_rating": 84.82388848078
+      }
+    ],
+    "storyline": "Elden Ring takes place in the Lands Between, a fictional realm over which several demigods rule. It was previously ruled over by the immortal Queen Marika, who acted as keeper of the Elden Ring, a powerful force that manifested itself as the physical concept of order. When Marika shattered the Elden Ring and disappeared, her demigod children began fighting over pieces of the Ring in an event called The Shattering. Each demigod has a shard of the Ring called a Great Rune, which corrupts them with power. In the game, the player character is a Tarnished, one of a group of exiles from the Lands Between who are summoned back after the Shattering. The player must traverse the realm to repair the Elden Ring and become the Elden Lord.",
+    "summary": "Elden Ring is an action RPG developed by FromSoftware and published by Bandai Namco Entertainment, released in February 2022. Directed by Hidetaka Miyazaki, with world-building contributions from novelist George R. R. Martin, the game features an expansive open world called the Lands Between. Players assume the role of a customisable character known as the Tarnished, who must explore this world, battle formidable enemies, and seek to restore the Elden Ring to become the Elden Lord.\n\nThe game builds on the challenging gameplay mechanics familiar from the Dark Souls series but introduces a more open-ended structure with vast exploration, dynamic weather, and a day-night cycle. It offers deep lore, complex characters, and an interconnected world filled with secrets, dungeons, and powerful bosses.",
+    "total_rating": 95.16964916835326,
+    "videos": [
+      {
+        "id": 58619,
+        "name": "Trailer",
+        "video_id": "D1mDo1CEMuE"
+      },
+      {
+        "id": 50584,
+        "name": "Gameplay Trailer",
+        "video_id": "E3Huy2cdih0"
+      },
+      {
+        "id": 64564,
+        "name": "Launch Trailer",
+        "video_id": "qqiC88f9ogU"
+      }
+    ],
+    "websites": [
+      {
+        "id": 247126,
+        "url": "https://www.twitch.tv/directory/game/Elden%20Ring",
+        "type": 6
+      },
+      {
+        "id": 247127,
+        "url": "https://www.youtube.com/c/BandaiNamcoEntertainmentAmerica",
+        "type": 9
+      },
+      {
+        "id": 790471,
+        "url": "https://store.playstation.com/en-us/concept/10000333",
+        "type": 23
+      },
+      {
+        "id": 790470,
+        "url": "https://www.xbox.com/en-us/games/store/elden-ring/9P3J32CTXLRZ",
+        "type": 22
+      },
+      {
+        "id": 210645,
+        "url": "https://store.steampowered.com/app/1245620",
+        "type": 13
+      },
+      {
+        "id": 225451,
+        "url": "https://www.facebook.com/ELDENRINGEU",
+        "type": 4
+      },
+      {
+        "id": 125915,
+        "url": "https://twitter.com/ELDENRING",
+        "type": 5
+      },
+      {
+        "id": 247128,
+        "url": "https://discord.gg/invite/eldenring",
+        "type": 18
+      },
+      {
+        "id": 611948,
+        "url": "https://www.bandainamcoent.com/games/elden-ring",
+        "type": 1
+      },
+      {
+        "id": 125916,
+        "url": "https://reddit.com/r/EldenRing",
+        "type": 14
+      },
+      {
+        "id": 225452,
+        "url": "https://www.instagram.com/eldenring?hl=en",
+        "type": 8
+      },
+      {
+        "id": 702891,
+        "url": "https://eldenring.wiki.gg/",
+        "type": 2
+      },
+      {
+        "id": 225453,
+        "url": "https://en.wikipedia.org/wiki/Elden_Ring",
+        "type": 3
+      }
+    ]
+  }
+]

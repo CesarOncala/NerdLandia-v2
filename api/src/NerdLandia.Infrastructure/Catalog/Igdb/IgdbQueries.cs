@@ -17,7 +17,17 @@ internal static class IgdbQueries
         + ",involved_companies.developer,involved_companies.publisher,involved_companies.company.name,involved_companies.company.logo.image_id"
         + ",videos.name,videos.video_id,websites.url,websites.type,game_status.status"
         + ",similar_games.name,similar_games.summary,similar_games.cover.image_id,similar_games.artworks.image_id"
-        + ",similar_games.screenshots.image_id,similar_games.first_release_date,similar_games.total_rating,similar_games.genres.name";
+        + ",similar_games.screenshots.image_id,similar_games.first_release_date,similar_games.total_rating,similar_games.genres.name"
+        + ",external_games.uid,external_games.external_game_source";
+
+    /// <summary>https://api-docs.igdb.com/#external-game-source (the old <c>category</c> field was replaced).</summary>
+    public const int SteamExternalSource = 1;
+
+    /// <summary>IGDB returns at most 500 rows per query.</summary>
+    public const int MaxLimit = 500;
+
+    private const string SteamLookupFields =
+        "uid,game.name,game.cover.image_id,game.artworks.image_id,game.screenshots.image_id,game.first_release_date,game.total_rating,game.genres.name";
 
     // Main games, standalone expansions, remakes, remasters, expanded games and ports (no DLCs, bundles, mods...).
     private const string GameTypes = "(0,4,8,9,10,11)";
@@ -30,6 +40,15 @@ internal static class IgdbQueries
     {
         var list = string.Join(',', ids.Select(id => id.ToString(CultureInfo.InvariantCulture)));
         return $"fields {ItemFields}; where id = ({list}); limit {PageSize};";
+    }
+
+    /// <summary>Games for a batch of Steam app ids (the caller keeps batches well under <see cref="MaxLimit"/>).</summary>
+    public static string BySteamAppIds(IEnumerable<long> appIds)
+    {
+        var uids = string.Join(',', appIds.Select(id => string.Create(CultureInfo.InvariantCulture, $"\"{id}\"")));
+        return string.Create(
+            CultureInfo.InvariantCulture,
+            $"fields {SteamLookupFields}; where external_game_source = {SteamExternalSource} & uid = ({uids}); limit {MaxLimit};");
     }
 
     /// <summary>Asks for one extra row to know whether there is a next page.</summary>

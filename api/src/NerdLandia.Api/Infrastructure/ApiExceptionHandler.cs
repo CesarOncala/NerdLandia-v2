@@ -21,7 +21,7 @@ internal sealed partial class ApiExceptionHandler(IProblemDetailsService problem
         var problem = Map(exception);
         if (problem.Status >= StatusCodes.Status500InternalServerError)
         {
-            if (exception is CatalogUnavailableException)
+            if (exception is CatalogUnavailableException or ServiceUnavailableException)
             {
                 httpContext.Response.Headers.RetryAfter = "30";
                 LogUnavailable(exception.Message);
@@ -53,6 +53,7 @@ internal sealed partial class ApiExceptionHandler(IProblemDetailsService problem
         NotFoundException notFound => Problem(StatusCodes.Status404NotFound, "Não encontrado", notFound.Message),
         UnauthorizedException unauthorized => Problem(StatusCodes.Status401Unauthorized, "Não autorizado", unauthorized.Message),
         CatalogUnavailableException unavailable => Problem(StatusCodes.Status503ServiceUnavailable, "Catálogo indisponível", unavailable.Message),
+        ServiceUnavailableException unavailable => Problem(StatusCodes.Status503ServiceUnavailable, "Serviço indisponível", unavailable.Message, unavailable.Code),
         BadHttpRequestException badRequest => Problem(badRequest.StatusCode, "Requisição inválida", "O corpo ou os parâmetros da requisição são inválidos."),
         _ => Problem(StatusCodes.Status500InternalServerError, "Erro inesperado", "Ocorreu um erro inesperado. Tente novamente."),
     };
@@ -80,6 +81,6 @@ internal sealed partial class ApiExceptionHandler(IProblemDetailsService problem
     [LoggerMessage(Level = LogLevel.Error, Message = "Unhandled exception on {Method} {Path}")]
     private partial void LogUnhandled(Exception exception, string method, string path);
 
-    [LoggerMessage(Level = LogLevel.Warning, Message = "Catalog unavailable: {Reason}")]
+    [LoggerMessage(Level = LogLevel.Warning, Message = "External service unavailable: {Reason}")]
     private partial void LogUnavailable(string reason);
 }

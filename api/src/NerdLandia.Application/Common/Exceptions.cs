@@ -33,3 +33,9 @@ public sealed class CatalogProviderException(string provider, string message, Ex
 
 /// <summary>Details could not be served because the provider is unavailable (HTTP 503).</summary>
 public sealed class CatalogUnavailableException(string message, Exception? inner = null) : Exception(message, inner);
+
+/// <summary>An optional external service (e.g. Steam) is unavailable or not configured (HTTP 503 with a <c>code</c>).</summary>
+public sealed class ServiceUnavailableException(string code, string message, Exception? inner = null) : Exception(message, inner)
+{
+    public string Code { get; } = code;
+}

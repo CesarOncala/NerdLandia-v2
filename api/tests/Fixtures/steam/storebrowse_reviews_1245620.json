@@ -1,0 +1,41 @@
+{
+  "response": {
+    "store_items": [
+      {
+        "item_type": 0,
+        "id": 1245620,
+        "success": 1,
+        "visible": true,
+        "name": "ELDEN RING",
+        "appid": 1245620,
+        "type": 0,
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 843590,
+            "percent_positive": 93,
+            "review_score": 8,
+            "review_score_label": "Muito positivas"
+          },
+          "summary_language_specific": {
+            "review_count": 30351,
+            "percent_positive": 97,
+            "review_score": 9,
+            "review_score_label": "Extremamente positivas"
+          }
+        },
+        "best_purchase_option": {
+          "packageid": 440408,
+          "purchase_option_name": "ELDEN RING",
+          "final_price_in_cents": "27450",
+          "formatted_final_price": "R$274,50",
+          "user_can_purchase_as_gift": true,
+          "hide_discount_pct_for_compliance": false,
+          "included_game_count": 1,
+          "must_purchase_as_set": false,
+          "package_group": "default",
+          "price_cannot_be_displayed_as_discount": false
+        }
+      }
+    ]
+  }
+}

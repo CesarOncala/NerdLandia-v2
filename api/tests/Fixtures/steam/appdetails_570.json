@@ -1,0 +1,26 @@
+{
+  "570": {
+    "success": true,
+    "data": {
+      "type": "game",
+      "name": "Dota 2",
+      "steam_appid": 570,
+      "required_age": 0,
+      "is_free": true,
+      "short_description": "Diariamente, milhões de jogadores mundo afora batalham como um dentre os mais de cem heróis do Dota. Estejam jogando há 10 ou 1.000 horas, há sempre algo novo para descobrir. Com atualizações constantes das mecânicas, recursos e heróis, o Dota 2 se tornou mais que um simples jogo.",
+      "supported_languages": "Búlgaro, Tcheco, Dinamarquês, Holandês, Inglês<strong>*</strong>, Finlandês, Francês, Alemão, Grego, Húngaro, Italiano, Japonês, Coreano<strong>*</strong>, Norueguês, Polonês, Português (Portugal), Português (Brasil), Romeno, Russo, Chinês simplificado<strong>*</strong>, Espanhol (Espanha), Sueco, Tailandês, Chinês tradicional, Turco, Ucraniano, Espanhol (América Latina), Vietnamita<br><strong>*</strong>idiomas com suporte total de áudio",
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
+      "website": "http://www.dota2.com/",
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "release_date": {
+        "coming_soon": false,
+        "date": "9/jul./2013"
+      }
+    }
+  }
+}

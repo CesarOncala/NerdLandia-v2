@@ -1,0 +1,35 @@
+{
+  "1245620": {
+    "success": true,
+    "data": {
+      "type": "game",
+      "name": "ELDEN RING",
+      "steam_appid": 1245620,
+      "required_age": "16",
+      "is_free": false,
+      "short_description": "O NOVO RPG DE AÇÃO E FANTASIA. Levante-se, Maculado, e seja guiado pela graça para portar o poder do Anel Prístino e se tornar um Lorde Prístino nas Terras Intermédias.",
+      "supported_languages": "Inglês<strong>*</strong>, Francês, Italiano, Alemão, Espanhol (Espanha), Japonês, Coreano, Polonês, Português (Brasil), Russo, Chinês simplificado, Espanhol (América Latina), Tailandês, Chinês tradicional, Árabe<br><strong>*</strong>idiomas com suporte total de áudio",
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+      "website": null,
+      "developers": [
+        "FromSoftware, Inc."
+      ],
+      "publishers": [
+        "FromSoftware, Inc.",
+        "Bandai Namco Entertainment"
+      ],
+      "price_overview": {
+        "currency": "BRL",
+        "initial": 27450,
+        "final": 27450,
+        "discount_percent": 0,
+        "initial_formatted": "",
+        "final_formatted": "R$ 274,50"
+      },
+      "release_date": {
+        "coming_soon": false,
+        "date": "24/fev./2022"
+      }
+    }
+  }
+}

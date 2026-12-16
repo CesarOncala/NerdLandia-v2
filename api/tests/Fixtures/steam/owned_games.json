@@ -1,0 +1,48 @@
+{
+  "response": {
+    "game_count": 5,
+    "games": [
+      {
+        "appid": 413150,
+        "name": "Stardew Valley",
+        "playtime_forever": 5432,
+        "img_icon_url": "35d1377200084a4034238c05b0c8930451e2eb40",
+        "has_community_visible_stats": true,
+        "playtime_windows_forever": 5432,
+        "rtime_last_played": 1765000000
+      },
+      {
+        "appid": 1245620,
+        "name": "ELDEN RING",
+        "playtime_forever": 12000,
+        "img_icon_url": "b6e290dd5a92ce98f89089a207733c70c769a8d1",
+        "has_community_visible_stats": true,
+        "playtime_windows_forever": 12000,
+        "rtime_last_played": 1766000000
+      },
+      {
+        "appid": 367520,
+        "name": "Hollow Knight",
+        "playtime_forever": 0,
+        "img_icon_url": "6d5f9a9a2f0b8d6a1c6c79e0a4e5ab2b9d0b2a57",
+        "has_community_visible_stats": true,
+        "rtime_last_played": 0
+      },
+      {
+        "appid": 570,
+        "name": "Dota 2",
+        "playtime_forever": 59,
+        "img_icon_url": "0bbb630d63262dd66d2fdd0f7d37e8661a410075",
+        "has_community_visible_stats": true,
+        "rtime_last_played": 1700000000
+      },
+      {
+        "appid": 999999999,
+        "name": "Jogo sem IGDB",
+        "playtime_forever": 30,
+        "img_icon_url": "",
+        "rtime_last_played": 0
+      }
+    ]
+  }
+}

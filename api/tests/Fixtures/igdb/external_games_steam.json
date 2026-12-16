@@ -1,0 +1,194 @@
+[
+  {
+    "id": 2084186,
+    "game": {
+      "id": 119133,
+      "artworks": [
+        {
+          "id": 168540,
+          "image_id": "ar3m1o"
+        },
+        {
+          "id": 168541,
+          "image_id": "ar3m1p"
+        }
+      ],
+      "cover": {
+        "id": 212094,
+        "image_id": "co4jni"
+      },
+      "first_release_date": 1645747200,
+      "genres": [
+        {
+          "id": 12,
+          "name": "Role-playing (RPG)"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "name": "Elden Ring",
+      "screenshots": [
+        {
+          "id": 487788,
+          "image_id": "scagdo"
+        },
+        {
+          "id": 1406912,
+          "image_id": "scu5kw"
+        }
+      ],
+      "total_rating": 95.16964916835326
+    },
+    "uid": "1245620"
+  },
+  {
+    "id": 15151,
+    "game": {
+      "id": 2963,
+      "artworks": [
+        {
+          "id": 243416,
+          "image_id": "ar57tk"
+        },
+        {
+          "id": 243415,
+          "image_id": "ar57tj"
+        }
+      ],
+      "cover": {
+        "id": 649141,
+        "image_id": "codwvp"
+      },
+      "first_release_date": 1373328000,
+      "genres": [
+        {
+          "id": 15,
+          "name": "Strategy"
+        },
+        {
+          "id": 36,
+          "name": "MOBA"
+        }
+      ],
+      "name": "Dota 2",
+      "screenshots": [
+        {
+          "id": 1353405,
+          "image_id": "sct0al"
+        },
+        {
+          "id": 1353407,
+          "image_id": "sct0an"
+        }
+      ],
+      "total_rating": 84.70863302164642
+    },
+    "uid": "570"
+  },
+  {
+    "id": 8579,
+    "game": {
+      "id": 14593,
+      "artworks": [
+        {
+          "id": 243803,
+          "image_id": "ar584b"
+        },
+        {
+          "id": 243804,
+          "image_id": "ar584c"
+        }
+      ],
+      "cover": {
+        "id": 533941,
+        "image_id": "cobfzp"
+      },
+      "first_release_date": 1487894400,
+      "genres": [
+        {
+          "id": 8,
+          "name": "Platform"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        },
+        {
+          "id": 32,
+          "name": "Indie"
+        }
+      ],
+      "name": "Hollow Knight",
+      "screenshots": [
+        {
+          "id": 42705,
+          "image_id": "p3svrq6ewzxnn7p1a3v9"
+        },
+        {
+          "id": 42707,
+          "image_id": "ityinxmtkakwbokpcwws"
+        }
+      ],
+      "total_rating": 91.52221756815293
+    },
+    "uid": "367520"
+  },
+  {
+    "id": 6873,
+    "game": {
+      "id": 17000,
+      "artworks": [
+        {
+          "id": 231785,
+          "image_id": "ar4yuh"
+        },
+        {
+          "id": 335703,
+          "image_id": "ar7713"
+        }
+      ],
+      "cover": {
+        "id": 478349,
+        "image_id": "coa93h"
+      },
+      "first_release_date": 1456444800,
+      "genres": [
+        {
+          "id": 12,
+          "name": "Role-playing (RPG)"
+        },
+        {
+          "id": 13,
+          "name": "Simulator"
+        },
+        {
+          "id": 15,
+          "name": "Strategy"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        },
+        {
+          "id": 32,
+          "name": "Indie"
+        }
+      ],
+      "name": "Stardew Valley",
+      "screenshots": [
+        {
+          "id": 20037,
+          "image_id": "rhxs1x9w5hf5kde2osf5"
+        },
+        {
+          "id": 20039,
+          "image_id": "iwswpvxa9ytrpk8yjcyx"
+        }
+      ],
+      "total_rating": 88.24595125913476
+    },
+    "uid": "413150"
+  }
+]

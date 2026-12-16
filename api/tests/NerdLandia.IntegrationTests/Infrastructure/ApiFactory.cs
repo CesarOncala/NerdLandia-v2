@@ -12,6 +12,8 @@ namespace NerdLandia.IntegrationTests.Infrastructure;
 
 public sealed class ApiFactory(string connectionString, string environment) : WebApplicationFactory<Program>
 {
+    private FakeHttpHandler? _steamWebApi;
+
     public FakeHttpHandler Tmdb { get; } = CatalogBackends.Tmdb();
 
     public FakeHttpHandler Igdb { get; } = CatalogBackends.Igdb();
@@ -19,6 +21,18 @@ public sealed class ApiFactory(string connectionString, string environment) : We
     public FakeHttpHandler Twitch { get; } = CatalogBackends.Twitch();
 
     public FakeHttpHandler Translate { get; } = CatalogBackends.Translate();
+
+    public FakeHttpHandler SteamStore { get; } = SteamBackends.Store();
+
+    /// <summary>SteamID64 → GetOwnedGames payload served by <see cref="SteamWebApi"/>.</summary>
+    public Dictionary<string, string> SteamOwnedGames { get; } = SteamBackends.DefaultOwnedGames();
+
+    public FakeHttpHandler SteamWebApi => _steamWebApi ??= SteamBackends.WebApi(SteamOwnedGames);
+
+    /// <summary>Null = import not configured (503 steam_not_configured).</summary>
+    public string? SteamApiKey { get; set; } = "fake-steam-key";
+
+    public int SteamImportPermitLimit { get; set; } = 10_000;
 
     public int AuthPermitLimit { get; set; } = 10_000;
 
@@ -37,6 +51,9 @@ public sealed class ApiFactory(string connectionString, string environment) : We
             ["Igdb:ClientSecret"] = "fake-client-secret",
             ["Translation:Enabled"] = TranslationEnabled ? "true" : "false",
             ["RateLimiting:Auth:PermitLimit"] = AuthPermitLimit.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["RateLimiting:SteamImport:PermitLimit"] = SteamImportPermitLimit.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["Steam:ApiKey"] = SteamApiKey ?? string.Empty,
+            ["Steam:ImportBatchDelay"] = "00:00:00",
         }));
 
         builder.ConfigureTestServices(services =>
@@ -45,6 +62,8 @@ public sealed class ApiFactory(string connectionString, string environment) : We
             UseFakeBackend(services, "IgdbClient", Igdb);
             UseFakeBackend(services, TwitchTokenProvider.HttpClientName, Twitch);
             UseFakeBackend(services, "ITextTranslator", Translate);
+            UseFakeBackend(services, "ISteamStore", SteamStore);
+            UseFakeBackend(services, "ISteamWebApi", SteamWebApi);
 
             // Keep failure scenarios fast: one immediate retry, no circuit breaking between tests.
             services.PostConfigureAll<HttpStandardResilienceOptions>(options =>

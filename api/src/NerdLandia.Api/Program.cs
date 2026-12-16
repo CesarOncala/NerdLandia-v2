@@ -39,6 +39,10 @@ builder.Services.AddOptions<AuthRateLimitSettings>()
     .BindConfiguration(AuthRateLimitSettings.SectionName)
     .ValidateDataAnnotations()
     .ValidateOnStart();
+builder.Services.AddOptions<SteamImportRateLimitSettings>()
+    .BindConfiguration(SteamImportRateLimitSettings.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -47,6 +51,18 @@ builder.Services.AddRateLimiter(options =>
         var settings = context.RequestServices.GetRequiredService<IOptions<AuthRateLimitSettings>>().Value;
         return RateLimitPartition.GetFixedWindowLimiter(
             context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = settings.PermitLimit,
+                Window = TimeSpan.FromSeconds(settings.WindowSeconds),
+                QueueLimit = 0,
+            });
+    });
+    options.AddPolicy(SteamEndpoints.ImportRateLimitPolicy, context =>
+    {
+        var settings = context.RequestServices.GetRequiredService<IOptions<SteamImportRateLimitSettings>>().Value;
+        return RateLimitPartition.GetFixedWindowLimiter(
+            context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = settings.PermitLimit,
@@ -68,7 +84,9 @@ builder.Services.AddRateLimiter(options =>
             {
                 Status = StatusCodes.Status429TooManyRequests,
                 Title = "Muitas tentativas",
-                Detail = "Muitas requisições de autenticação. Aguarde um pouco e tente novamente.",
+                Detail = context.HttpContext.Request.Path.StartsWithSegments("/api/me/steam", StringComparison.OrdinalIgnoreCase)
+                    ? "Muitas importações da Steam em pouco tempo. Aguarde um minuto e tente novamente."
+                    : "Muitas requisições de autenticação. Aguarde um pouco e tente novamente.",
             },
         });
     };
@@ -84,7 +102,7 @@ builder.Services.AddOpenApi(options =>
     {
         document.Info.Title = "NerdLândia API";
         document.Info.Version = "v1";
-        document.Info.Description = "Listas de filmes, séries/animes e jogos com dados do TMDb e do IGDB. Desenvolvido por César Henrique Alves Oncala.";
+        document.Info.Description = "Listas de filmes, séries/animes e jogos com dados do TMDb, do IGDB e da Steam. Desenvolvido por César Henrique Alves Oncala.";
         return Task.CompletedTask;
     });
 });
@@ -113,5 +131,6 @@ app.MapHealthChecks("/health", new HealthCheckOptions { ResponseWriter = HealthR
 app.MapAuthEndpoints();
 app.MapCatalogEndpoints();
 app.MapListEndpoints();
+app.MapSteamEndpoints();
 
 await app.RunAsync();

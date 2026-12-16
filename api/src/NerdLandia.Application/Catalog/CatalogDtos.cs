@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using NerdLandia.Application.Steam;
 using NerdLandia.Domain.Catalog;
 
 namespace NerdLandia.Application.Catalog;
@@ -104,6 +105,9 @@ public sealed record CatalogDetailsDto : CatalogItemDto
     public IReadOnlyList<WebsiteDto> Websites { get; init; } = [];
 
     public IReadOnlyList<CatalogItemDto> Similar { get; init; } = [];
+
+    /// <summary>Steam store data; only for games sold on Steam, null when Steam fails.</summary>
+    public SteamInfoDto? Steam { get; init; }
 }
 
 public sealed record TrendingResponse(IReadOnlyList<CatalogItemDto> Items);

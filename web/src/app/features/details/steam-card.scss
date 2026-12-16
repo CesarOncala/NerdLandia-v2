@@ -1,0 +1,119 @@
+:host {
+  display: block;
+}
+
+.steam {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+
+  .material-symbols-rounded {
+    color: var(--nl-steam-positive);
+  }
+}
+
+p {
+  margin: 0;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.discount {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--nl-deal);
+  color: #1b2a00;
+  font-weight: 800;
+}
+
+.initial {
+  color: var(--nl-subtle);
+}
+
+.final {
+  font-size: 1.5rem;
+  font-weight: 800;
+
+  &.free {
+    color: var(--nl-deal);
+  }
+}
+
+.reviews {
+  --tone: var(--nl-steam-positive);
+
+  display: grid;
+  gap: 6px;
+
+  &[data-tone='mixed'] {
+    --tone: var(--nl-steam-mixed);
+  }
+
+  &[data-tone='negative'] {
+    --tone: var(--nl-steam-negative);
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--tone);
+
+  .material-symbols-rounded {
+    font-size: 20px;
+  }
+}
+
+.meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--nl-surface-3);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--tone);
+  }
+}
+
+.detail {
+  font-size: 0.875rem;
+  color: var(--nl-muted);
+}
+
+.players {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--nl-muted);
+
+  strong {
+    color: var(--nl-text);
+  }
+}
+
+.store-link {
+  align-self: flex-start;
+
+  .material-symbols-rounded {
+    font-size: 18px;
+    margin-left: 6px;
+  }
+}

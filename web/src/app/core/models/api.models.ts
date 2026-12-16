@@ -69,6 +69,55 @@ export interface CatalogDetails extends CatalogItem {
   images: CatalogImages;
   websites: Website[];
   similar: CatalogItem[];
+  /**
+   * Steam store data (Brazil) for games sold on Steam; null for movies/series or when
+   * Steam is unavailable. Optional so older API builds without it still type-check.
+   */
+  steam?: SteamInfo | null;
+}
+
+export interface SteamPrice {
+  /** ISO 4217 code, e.g. "BRL". */
+  currency: string;
+  /** Prices in currency units (reais), e.g. 199.9. */
+  initial: number;
+  final: number;
+  /** 0 to 100. */
+  discountPercent: number;
+}
+
+export interface SteamReviews {
+  /** Steam's own pt-BR summary, e.g. "Muito positivas". */
+  summary: string;
+  /** 0 to 100. */
+  positivePercent: number;
+  total: number;
+}
+
+/** Each part may be null without invalidating the rest. */
+export interface SteamInfo {
+  appId: number;
+  storeUrl: string;
+  isFree: boolean;
+  price: SteamPrice | null;
+  reviews: SteamReviews | null;
+  currentPlayers: number | null;
+}
+
+export interface SteamImportRequest {
+  /** SteamID64, profile URL (`/profiles/<id>` or `/id/<name>`) or custom name. */
+  profile: string;
+}
+
+export interface SteamImportResult {
+  /** The "Biblioteca Steam" list (kind = 'steam'). */
+  listId: string;
+  /** Resolved SteamID64. */
+  steamId: string;
+  totalGames: number;
+  imported: number;
+  updated: number;
+  unmatched: number;
 }
 
 export interface Paged<T> {
@@ -83,6 +132,8 @@ export interface User {
   email: string;
   avatarUrl: string | null;
   createdAt: string;
+  /** SteamID64 linked by the last library import; null until the first import. */
+  steamId: string | null;
 }
 
 export interface AuthResponse {
@@ -108,7 +159,7 @@ export interface UpdateProfileRequest {
 }
 
 export type ListItemStatus = 'planned' | 'inProgress' | 'completed' | 'onHold' | 'dropped';
-export type ListKind = 'favorites' | 'custom';
+export type ListKind = 'favorites' | 'custom' | 'steam';
 
 export interface UserListSummary {
   id: string;
@@ -182,4 +233,6 @@ export interface ProblemDetails {
   detail?: string;
   instance?: string;
   errors?: Record<string, string[]>;
+  /** Machine-readable error code, e.g. "steam_profile_private". */
+  code?: string;
 }

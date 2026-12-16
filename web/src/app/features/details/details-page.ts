@@ -27,6 +27,7 @@ import {
   typeLabel,
 } from '../../core/util/labels';
 import { formatScore, toFiveStars } from '../../core/util/rating';
+import { formatPrice, hasDiscount } from '../../core/util/steam';
 import { AddToListButton } from '../../shared/components/add-to-list/add-to-list-button';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
@@ -35,6 +36,7 @@ import { RatingStars } from '../../shared/components/rating-stars/rating-stars';
 import { Skeleton } from '../../shared/components/skeleton/skeleton';
 import { ImgFallbackDirective } from '../../shared/directives/img-fallback.directive';
 import { LightboxDialog, LightboxData } from './lightbox-dialog';
+import { SteamCard } from './steam-card';
 import { TrailerPlayer } from './trailer-player';
 
 type GalleryKind = 'backdrops' | 'screenshots' | 'posters';
@@ -66,6 +68,7 @@ interface InfoRow {
     EmptyState,
     ErrorState,
     TrailerPlayer,
+    SteamCard,
   ],
   providers: [DatePipe],
   templateUrl: './details-page.html',
@@ -115,6 +118,14 @@ export class DetailsPage {
     section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     section.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
   }
+
+  /** Hero chip shown only while the game is on sale on Steam. */
+  protected readonly steamDeal = computed(() => {
+    const steam = this.item()?.steam;
+    if (!steam?.price || !hasDiscount(steam)) return null;
+    const { final, currency, discountPercent } = steam.price;
+    return { discount: `-${Math.round(discountPercent)}%`, price: formatPrice(final, currency) };
+  });
 
   protected readonly stars = computed(() => toFiveStars(this.item()?.rating));
   protected readonly status = computed(() => releaseStatusLabel(this.item()?.status));

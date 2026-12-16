@@ -15,6 +15,7 @@ export const user: User = {
   email: 'ana@example.com',
   avatarUrl: null,
   createdAt: '2026-01-10T12:00:00Z',
+  steamId: null,
 };
 
 export function authResponse(expiresInMs = 3_600_000): AuthResponse {

@@ -8,11 +8,12 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { filter, switchMap } from 'rxjs';
 import { ListsService } from '../../core/api/lists.service';
-import type { UserListSummary } from '../../core/models/api.models';
+import type { ListKind, UserListSummary } from '../../core/models/api.models';
 import { NotificationService } from '../../core/notify/notification.service';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
 import { Skeleton } from '../../shared/components/skeleton/skeleton';
+import { SteamBadge } from '../../shared/components/steam-badge/steam-badge';
 import { openConfirm } from '../../shared/dialogs/confirm-dialog';
 import { ListFormDialog, ListFormDialogData } from '../../shared/dialogs/list-form-dialog';
 import { ListCover } from './list-cover';
@@ -21,6 +22,7 @@ import { ListCover } from './list-cover';
   selector: 'nl-lists-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SteamBadge,
     RouterLink,
     DatePipe,
     MatButtonModule,
@@ -41,6 +43,11 @@ export class ListsPage {
 
   protected readonly lists = rxResource({ stream: () => this.listsApi.getAll(), defaultValue: [] });
   protected readonly placeholders = [0, 1, 2, 3];
+
+  protected listIcon(kind: ListKind): string {
+    if (kind === 'favorites') return 'favorite';
+    return kind === 'steam' ? 'sports_esports' : 'collections_bookmark';
+  }
 
   protected create(): void {
     this.openForm({}).subscribe((saved) => {

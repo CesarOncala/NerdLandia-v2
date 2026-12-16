@@ -3,6 +3,7 @@ import type {
   CatalogItem,
   Company,
   MediaType,
+  SteamInfo,
   Trailer,
 } from '../core/models/api.models';
 
@@ -373,9 +374,110 @@ export const GAMES: CatalogItem[] = [
     steam(413150),
     'Herde a antiga fazenda do seu avô, cultive, crie animais, pesque e faça amizade com os moradores de Pelican Town.',
   ),
+  item(
+    'game',
+    2963,
+    'Dota 2',
+    2013,
+    8.1,
+    ['Estratégia', 'MOBA'],
+    steam(570, 'library_600x900.jpg'),
+    steam(570),
+    'Duas equipes de cinco heróis disputam o controle do mapa para destruir o Ancient inimigo, em partidas cheias de estratégia e trabalho em equipe.',
+  ),
 ];
 
 export const ALL_ITEMS: CatalogItem[] = [...MOVIES, ...SERIES, ...GAMES];
+
+const store = (
+  appId: number,
+  price: SteamInfo['price'],
+  reviews: SteamInfo['reviews'],
+  currentPlayers: number | null,
+): SteamInfo => ({
+  appId,
+  storeUrl: `https://store.steampowered.com/app/${appId}/`,
+  isFree: false,
+  price,
+  reviews,
+  currentPlayers,
+});
+
+const brl = (initial: number, discountPercent = 0) => ({
+  currency: 'BRL',
+  initial,
+  final: Math.round(initial * (100 - discountPercent)) / 100,
+  discountPercent,
+});
+
+/** Steam store data (Brazil) for the mock games. Zelda is not on Steam, so it has none. */
+export const STEAM_STORE: Record<string, SteamInfo> = {
+  'game:1942': store(
+    292030,
+    brl(129.99, 80),
+    { summary: 'Extremamente positivas', positivePercent: 96, total: 812_457 },
+    12_480,
+  ),
+  'game:119133': store(
+    1245620,
+    brl(229.9),
+    { summary: 'Muito positivas', positivePercent: 92, total: 765_210 },
+    48_312,
+  ),
+  'game:14593': store(
+    367520,
+    brl(46.99),
+    { summary: 'Extremamente positivas', positivePercent: 97, total: 330_118 },
+    9_870,
+  ),
+  'game:119171': store(
+    1086940,
+    brl(199.99),
+    { summary: 'Extremamente positivas', positivePercent: 96, total: 640_502 },
+    71_904,
+  ),
+  'game:113112': store(
+    1145360,
+    brl(73.99),
+    { summary: 'Extremamente positivas', positivePercent: 98, total: 265_330 },
+    4_215,
+  ),
+  // Reviews temporarily unavailable: the card hides that part.
+  'game:19560': store(1593500, brl(199.9), null, 3_120),
+  'game:25076': store(
+    1174180,
+    brl(299.9, 75),
+    { summary: 'Muito positivas', positivePercent: 90, total: 670_843 },
+    25_600,
+  ),
+  'game:26226': store(
+    504230,
+    brl(36.99),
+    { summary: 'Extremamente positivas', positivePercent: 97, total: 82_771 },
+    null,
+  ),
+  'game:1877': store(
+    1091500,
+    brl(199.9, 50),
+    { summary: 'Neutras', positivePercent: 66, total: 720_450 },
+    30_550,
+  ),
+  'game:17000': store(
+    413150,
+    brl(24.99),
+    { summary: 'Extremamente positivas', positivePercent: 98, total: 610_302 },
+    52_830,
+  ),
+  'game:2963': {
+    ...store(
+      570,
+      null,
+      { summary: 'Muito positivas', positivePercent: 81, total: 2_401_765 },
+      612_440,
+    ),
+    isFree: true,
+  },
+};
 
 const TRAILERS: Record<string, Trailer[]> = {
   'movie:155': [trailer('Trailer oficial', 'EXeTwQWrcwY')],
@@ -514,7 +616,8 @@ export function findItem(type: MediaType, sourceId: number): CatalogItem | undef
 export function buildDetails(base: CatalogItem): CatalogDetails {
   const extra = FULL_DETAILS[base.id];
   const similar = SIMILAR_BY_TYPE[base.type].filter((entry) => entry.id !== base.id).slice(0, 12);
-  if (extra) return { ...base, ...extra, similar };
+  const steamInfo = STEAM_STORE[base.id] ?? null;
+  if (extra) return { ...base, ...extra, similar, steam: steamInfo };
   return {
     ...base,
     tagline: null,
@@ -534,7 +637,8 @@ export function buildDetails(base: CatalogItem): CatalogDetails {
       posters: base.posterUrl ? [base.posterUrl] : [],
       screenshots: base.type === 'game' && base.backdropUrl ? [base.backdropUrl] : [],
     },
-    websites: [],
+    websites: steamInfo ? [{ label: 'Steam', url: steamInfo.storeUrl }] : [],
     similar,
+    steam: steamInfo,
   };
 }

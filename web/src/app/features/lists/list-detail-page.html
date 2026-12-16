@@ -26,6 +26,9 @@
           <span class="material-symbols-rounded filled heart" aria-hidden="true">favorite</span>
         }
         {{ current.name }}
+        @if (current.kind === 'steam') {
+          <nl-steam-badge />
+        }
       </h1>
       @if (current.description) {
         <p class="description">{{ current.description }}</p>

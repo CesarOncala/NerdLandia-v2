@@ -31,6 +31,11 @@ Existe uma conta de demonstração: na tela **Entrar**, use o botão
 **Preencher conta demo** (ele só aparece no modo simulado). O selo **Demo** no
 topo indica que o modo simulado está ativo.
 
+A importação da Steam (em **Meu perfil**) também funciona no modo simulado: qualquer
+nome ou link cria a lista "Biblioteca Steam" com jogos de exemplo. Para ver os
+erros, use `privado` (perfil privado), `inexistente` (perfil não encontrado) ou
+`indisponivel` (servidor sem chave da Steam).
+
 ### Com a API .NET
 
 Suba a API em http://localhost:5180 e rode:
@@ -111,6 +116,9 @@ src/app/
 - **Acessibilidade**: link para pular ao conteúdo, foco visível, carrosséis
   operados por botões e sem atalhos globais de teclado, menu lateral com `inert`
   e foco preso quando aberto no celular, respeito a `prefers-reduced-motion`.
+- **Steam**: jogos vendidos na Steam mostram preço em reais, desconto, avaliações
+  (com as cores da Steam) e jogadores agora; cada parte some sozinha quando a API
+  não a envia. A biblioteca pode ser importada pelo perfil.
 - **Sinopse em inglês**: quando a API informa `overviewLanguage: "en"` (a tradução
   falhou), a tela de detalhes mostra o aviso "(em inglês)".
 - **Mobile first**: o layout parte de 360 px e ganha o menu lateral fixo a partir
@@ -143,7 +151,9 @@ npm ci
   http://localhost:4200. An HTTP interceptor implements the whole `/api` contract
   in the browser, with simulated latency, validation and real error codes. Data
   persists in `localStorage`. To sign in, use the **Preencher conta demo** button
-  on the sign-in page.
+  on the sign-in page. The Steam import on the profile page works too; type
+  `privado`, `inexistente` or `indisponivel` to see the private profile, not found
+  and unconfigured server errors.
 - **Against the .NET API:** start the API on http://localhost:5180 and run
   `npm start`. The dev proxy forwards `/api`.
 - **Docker:** run `docker build -t nerdlandia-web ./web`. nginx serves the SPA and

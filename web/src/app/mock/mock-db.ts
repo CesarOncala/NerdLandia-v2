@@ -85,6 +85,7 @@ export function seed(): MockData {
         password: DEMO_USER.password,
         avatarUrl: null,
         createdAt: daysAgo(120),
+        steamId: null,
       },
     ],
     lists: [

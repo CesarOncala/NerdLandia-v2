@@ -27,16 +27,17 @@
   } @else {
     <ul class="grid">
       @for (list of lists.value(); track list.id) {
-        <li class="card nl-card" [class.favorites]="list.kind === 'favorites'">
+        <li
+          class="card nl-card"
+          [class.favorites]="list.kind === 'favorites'"
+          [class.steam]="list.kind === 'steam'"
+        >
           <a
             class="cover-link"
             [routerLink]="['/listas', list.id]"
             [attr.aria-label]="'Abrir lista ' + list.name"
           >
-            <nl-list-cover
-              [urls]="list.coverUrls"
-              [icon]="list.kind === 'favorites' ? 'favorite' : 'collections_bookmark'"
-            />
+            <nl-list-cover [urls]="list.coverUrls" [icon]="listIcon(list.kind)" />
           </a>
           <div class="body">
             <div class="title-row">
@@ -49,6 +50,9 @@
                   }
                   {{ list.name }}
                 </a>
+                @if (list.kind === 'steam') {
+                  <nl-steam-badge />
+                }
               </h2>
               <button
                 mat-icon-button

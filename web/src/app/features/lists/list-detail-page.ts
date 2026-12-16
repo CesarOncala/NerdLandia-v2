@@ -29,6 +29,7 @@ import type {
   UserListSummary,
 } from '../../core/models/api.models';
 import { NotificationService } from '../../core/notify/notification.service';
+import { SteamBadge } from '../../shared/components/steam-badge/steam-badge';
 import { detailsLinkFromCatalogId } from '../../core/util/format';
 import {
   LIST_ITEM_STATUSES,
@@ -83,6 +84,7 @@ export function filterAndSort(
   selector: 'nl-list-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SteamBadge,
     RouterLink,
     DatePipe,
     MatButtonModule,

@@ -1,6 +1,7 @@
 name: web
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'web/**'

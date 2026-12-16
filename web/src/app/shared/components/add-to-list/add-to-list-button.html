@@ -1,0 +1,128 @@
+@if (auth.isAuthenticated()) {
+  @switch (variant()) {
+    @case ('icon') {
+      <button
+        mat-icon-button
+        type="button"
+        class="icon-trigger"
+        [class.active]="inAnyList()"
+        [matMenuTriggerFor]="listsMenu"
+        [attr.aria-label]="buttonLabel() + ': ' + item().title"
+        [matTooltip]="buttonLabel()"
+        (menuOpened)="onMenuOpened()"
+      >
+        <span class="material-symbols-rounded" [class.filled]="inAnyList()" aria-hidden="true">{{
+          inAnyList() ? 'bookmark_added' : 'bookmark_add'
+        }}</span>
+      </button>
+    }
+    @default {
+      <button
+        [matButton]="variant() === 'tonal' ? 'tonal' : 'filled'"
+        type="button"
+        class="trigger"
+        [class.active]="inAnyList()"
+        [matMenuTriggerFor]="listsMenu"
+        (menuOpened)="onMenuOpened()"
+      >
+        <span class="material-symbols-rounded" [class.filled]="inAnyList()" aria-hidden="true">{{
+          inAnyList() ? 'bookmark_added' : 'bookmark_add'
+        }}</span>
+        {{ buttonLabel() }}
+      </button>
+    }
+  }
+
+  <mat-menu #listsMenu="matMenu" class="nl-add-menu" xPosition="after">
+    <div class="menu-title" aria-hidden="true">Suas listas</div>
+    @if (lists.isLoading() && lists.value().length === 0) {
+      <button mat-menu-item disabled>Carregando listas…</button>
+    } @else if (lists.error()) {
+      <button mat-menu-item disabled>Não foi possível carregar suas listas</button>
+    }
+    @for (list of lists.value(); track list.id) {
+      @let membership = membershipByList().get(list.id);
+      <button
+        mat-menu-item
+        [matMenuTriggerFor]="statusMenu"
+        [matMenuTriggerData]="{ list: list }"
+        [disabled]="busy()"
+      >
+        <span
+          class="material-symbols-rounded list-icon"
+          [class.filled]="!!membership"
+          [class.in]="!!membership"
+          aria-hidden="true"
+          >{{
+            membership ? 'check_circle' : list.kind === 'favorites' ? 'favorite' : 'playlist_add'
+          }}</span
+        >
+        <span class="list-name">{{ list.name }}</span>
+        @if (membership) {
+          <span class="list-status">{{ statusLabel(membership.status) }}</span>
+          <span class="nl-sr-only">(já está nesta lista)</span>
+        }
+      </button>
+    }
+    <mat-divider />
+    <button mat-menu-item type="button" (click)="createList()">
+      <span class="material-symbols-rounded list-icon" aria-hidden="true">add</span>
+      <span>Nova lista…</span>
+    </button>
+  </mat-menu>
+
+  <mat-menu #statusMenu="matMenu" class="nl-add-menu">
+    <ng-template matMenuContent let-list="list">
+      @let current = membershipByList().get(list.id);
+      <div class="menu-title" aria-hidden="true">
+        {{ current ? 'Mudar status' : 'Adicionar como' }}
+      </div>
+      @for (status of statuses; track status) {
+        <button
+          mat-menu-item
+          type="button"
+          (click)="choose(list, status)"
+          [attr.aria-current]="current?.status === status"
+        >
+          <span
+            class="material-symbols-rounded list-icon"
+            [style.color]="'var(--nl-status-' + status + ')'"
+            aria-hidden="true"
+            >{{ current?.status === status ? 'radio_button_checked' : statusIcon(status) }}</span
+          >
+          <span>{{ statusLabel(status) }}</span>
+        </button>
+      }
+      @if (current) {
+        <mat-divider />
+        <button mat-menu-item type="button" class="remove" (click)="remove(list)">
+          <span class="material-symbols-rounded list-icon" aria-hidden="true">delete</span>
+          <span>Remover de {{ list.name }}</span>
+        </button>
+      }
+    </ng-template>
+  </mat-menu>
+} @else {
+  @if (variant() === 'icon') {
+    <a
+      mat-icon-button
+      routerLink="/entrar"
+      [queryParams]="{ voltar: router.url }"
+      aria-label="Entre para adicionar à lista"
+      matTooltip="Entre para montar suas listas"
+    >
+      <span class="material-symbols-rounded" aria-hidden="true">bookmark_add</span>
+    </a>
+  } @else {
+    <a
+      [matButton]="variant() === 'tonal' ? 'tonal' : 'filled'"
+      class="trigger"
+      routerLink="/entrar"
+      [queryParams]="{ voltar: router.url }"
+      matTooltip="Entre para montar suas listas"
+    >
+      <span class="material-symbols-rounded" aria-hidden="true">bookmark_add</span>
+      Adicionar à lista
+    </a>
+  }
+}

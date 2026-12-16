@@ -1,0 +1,29 @@
+<a class="card" [routerLink]="link()" [attr.aria-label]="ariaLabel()">
+  <div class="poster">
+    <img
+      [nlImg]="item().posterUrl"
+      nlImgKind="poster"
+      [loading]="eager() ? 'eager' : 'lazy'"
+      alt=""
+      width="300"
+      height="450"
+    />
+    <span class="type" [title]="typeName()">
+      <span class="material-symbols-rounded" aria-hidden="true">{{ typeIcon() }}</span>
+    </span>
+    @if (score(); as score) {
+      <span class="score" aria-hidden="true">
+        <span class="material-symbols-rounded filled">star</span>{{ score }}
+      </span>
+    }
+  </div>
+  <div class="info" aria-hidden="true">
+    <span class="title">{{ item().title }}</span>
+    <span class="meta">
+      @if (item().releaseYear) {
+        {{ item().releaseYear }} ·
+      }
+      {{ typeName() }}
+    </span>
+  </div>
+</a>

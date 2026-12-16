@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.rails {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-top: -40px;
+  position: relative;
+}
+
+.hero-skeleton {
+  position: relative;
+  height: clamp(460px, 72vh, 720px);
+
+  .hero-block {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--nl-bg), var(--nl-surface) 60%);
+  }
+
+  .hero-text {
+    position: absolute;
+    left: var(--nl-gutter);
+    bottom: 90px;
+    width: min(560px, 80%);
+  }
+}

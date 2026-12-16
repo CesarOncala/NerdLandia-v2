@@ -1,0 +1,211 @@
+@if (notFound()) {
+  <div class="nl-page">
+    <nl-empty-state
+      icon="playlist_remove"
+      title="Lista não encontrada"
+      message="Ela pode ter sido excluída ou não pertence à sua conta."
+    >
+      <a mat-flat-button routerLink="/listas">Ver minhas listas</a>
+    </nl-empty-state>
+  </div>
+} @else if (list.error()) {
+  <div class="nl-page">
+    <nl-error-state [error]="list.error()" (retry)="list.reload()" />
+  </div>
+} @else if (list.hasValue()) {
+  @let current = list.value();
+  <section class="banner">
+    <img class="banner-img" [nlImg]="bannerUrl()" nlImgKind="backdrop" loading="eager" alt="" />
+    <div class="banner-content nl-page">
+      <a class="back" routerLink="/listas">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+        Minhas listas
+      </a>
+      <h1>
+        @if (current.kind === 'favorites') {
+          <span class="material-symbols-rounded filled heart" aria-hidden="true">favorite</span>
+        }
+        {{ current.name }}
+      </h1>
+      @if (current.description) {
+        <p class="description">{{ current.description }}</p>
+      }
+      <p class="meta">
+        {{ items().length === 1 ? '1 item' : items().length + ' itens' }} · atualizada em
+        {{ current.updatedAt | date: "d 'de' MMMM 'de' y" }}
+      </p>
+      <div class="actions">
+        <button mat-stroked-button type="button" (click)="editList()">
+          <span class="material-symbols-rounded" aria-hidden="true">edit</span>
+          Editar
+        </button>
+        @if (current.kind !== 'favorites') {
+          <button mat-stroked-button type="button" class="danger" (click)="deleteList()">
+            <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+            Excluir lista
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="nl-page content">
+    @if (items().length) {
+      <div class="toolbar">
+        <div class="status-filters" role="group" aria-label="Filtrar por status">
+          @for (key of statusFilters; track key) {
+            <button
+              type="button"
+              class="filter-chip"
+              [class.active]="statusFilter() === key"
+              [attr.aria-pressed]="statusFilter() === key"
+              [style.--chip-color]="
+                key === 'all' ? 'var(--nl-brand-bright)' : 'var(--nl-status-' + key + ')'
+              "
+              (click)="statusFilter.set(key)"
+            >
+              {{ statusLabel(key) }}
+              <span class="count">{{ statusCounts().get(key) ?? 0 }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="toolbar-row">
+          <mat-button-toggle-group
+            [value]="typeFilter()"
+            (change)="typeFilter.set($event.value)"
+            aria-label="Filtrar por tipo"
+            hideSingleSelectionIndicator
+          >
+            <mat-button-toggle value="all">Tudo</mat-button-toggle>
+            <mat-button-toggle value="movie" [disabled]="!typesPresent().has('movie')"
+              >Filmes</mat-button-toggle
+            >
+            <mat-button-toggle value="tv" [disabled]="!typesPresent().has('tv')"
+              >Séries</mat-button-toggle
+            >
+            <mat-button-toggle value="game" [disabled]="!typesPresent().has('game')"
+              >Jogos</mat-button-toggle
+            >
+          </mat-button-toggle-group>
+
+          <mat-form-field class="sort" subscriptSizing="dynamic">
+            <mat-label>Ordenar por</mat-label>
+            <mat-select [value]="sort()" (selectionChange)="sort.set($event.value)">
+              @for (option of sortOptions; track option.value) {
+                <mat-option [value]="option.value">{{ option.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <p class="nl-sr-only" role="status">{{ visible().length }} itens exibidos.</p>
+
+      <ul class="items">
+        @for (item of visible(); track item.id) {
+          <li class="item nl-card" [class.saving]="isSaving(item)">
+            @let link = detailsLink(item.catalogId);
+            <a class="thumb" [routerLink]="link" tabindex="-1" aria-hidden="true">
+              <img [nlImg]="item.posterUrl" nlImgKind="poster" alt="" width="92" height="138" />
+            </a>
+            <div class="item-main">
+              <div class="item-head">
+                <h2>
+                  <a [routerLink]="link">{{ item.title }}</a>
+                </h2>
+                <p class="item-meta">
+                  <span class="material-symbols-rounded" aria-hidden="true">{{
+                    typeIcon(item.type)
+                  }}</span>
+                  {{ typeLabel(item.type) }}
+                  @if (item.releaseYear) {
+                    · {{ item.releaseYear }}
+                  }
+                  @if (item.progress !== null && progressLabel(item.type)) {
+                    · {{ progressLabel(item.type) }}: {{ item.progress }}
+                  }
+                </p>
+              </div>
+
+              <div class="item-controls">
+                <mat-form-field class="status-select" subscriptSizing="dynamic">
+                  <mat-label>Status</mat-label>
+                  <mat-select
+                    [value]="item.status"
+                    (selectionChange)="changeStatus(item, $event.value)"
+                    [aria-label]="'Status de ' + item.title"
+                  >
+                    @for (status of statuses; track status) {
+                      <mat-option [value]="status">{{ statusLabel(status, item.type) }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <nl-star-rating-input
+                  [value]="item.rating"
+                  (valueChange)="changeRating(item, $event)"
+                  [label]="'Sua nota para ' + item.title"
+                />
+              </div>
+
+              @if (item.review) {
+                <blockquote class="review">{{ item.review }}</blockquote>
+              }
+            </div>
+            <div class="item-actions">
+              <nl-status-chip [status]="item.status" [type]="item.type" class="chip" />
+              <div>
+                <button
+                  mat-icon-button
+                  type="button"
+                  (click)="editItem(item)"
+                  [attr.aria-label]="'Editar detalhes de ' + item.title"
+                  matTooltip="Progresso e resenha"
+                >
+                  <span class="material-symbols-rounded" aria-hidden="true">rate_review</span>
+                </button>
+                <button
+                  mat-icon-button
+                  type="button"
+                  (click)="removeItem(item)"
+                  [attr.aria-label]="'Remover ' + item.title + ' da lista'"
+                  matTooltip="Remover"
+                >
+                  <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        } @empty {
+          <li>
+            <nl-empty-state icon="filter_alt_off" title="Nenhum item com esses filtros">
+              <button
+                mat-stroked-button
+                type="button"
+                (click)="statusFilter.set('all'); typeFilter.set('all')"
+              >
+                Limpar filtros
+              </button>
+            </nl-empty-state>
+          </li>
+        }
+      </ul>
+    } @else {
+      <nl-empty-state
+        icon="playlist_add"
+        title="Esta lista está vazia"
+        message="Explore o catálogo e use “Adicionar à lista” para guardar filmes, séries e jogos aqui."
+      >
+        <a mat-flat-button routerLink="/buscar">Explorar o catálogo</a>
+      </nl-empty-state>
+    }
+  </div>
+} @else {
+  <div class="nl-page loading" aria-busy="true">
+    <nl-skeleton variant="title" />
+    <nl-skeleton variant="text" class="short" />
+    @for (index of placeholders; track index) {
+      <nl-skeleton class="row-skeleton" />
+    }
+  </div>
+}

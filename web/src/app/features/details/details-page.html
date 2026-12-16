@@ -1,0 +1,242 @@
+@if (notFound()) {
+  <div class="nl-page">
+    <nl-empty-state
+      icon="travel_explore"
+      title="Título não encontrado"
+      message="Esse filme, série ou jogo não existe ou foi removido do catálogo."
+    >
+      <a mat-flat-button routerLink="/buscar">Explorar o catálogo</a>
+    </nl-empty-state>
+  </div>
+} @else if (details.error()) {
+  <div class="nl-page">
+    <nl-error-state
+      [error]="details.error()"
+      title="Não foi possível carregar este título"
+      (retry)="details.reload()"
+    />
+  </div>
+} @else if (item(); as item) {
+  <article [attr.aria-labelledby]="'titulo-' + item.id" [attr.aria-busy]="details.isLoading()">
+    <section class="banner">
+      <img
+        class="backdrop"
+        [nlImg]="item.backdropUrl"
+        nlImgKind="backdrop"
+        loading="eager"
+        alt=""
+      />
+      <div class="banner-shade"></div>
+      <div class="banner-content">
+        <img
+          class="poster"
+          [nlImg]="item.posterUrl"
+          nlImgKind="poster"
+          loading="eager"
+          [alt]="'Capa de ' + item.title"
+          width="300"
+          height="450"
+        />
+        <div class="headline">
+          <span class="kicker">
+            <span class="material-symbols-rounded" aria-hidden="true">{{
+              typeIcon(item.type)
+            }}</span>
+            {{ typeLabel(item.type) }}
+          </span>
+          <h1 [id]="'titulo-' + item.id">{{ item.title }}</h1>
+          @if (item.tagline) {
+            <p class="tagline">{{ item.tagline }}</p>
+          }
+          <p class="meta">
+            @for (part of metaLine(); track part) {
+              <span>{{ part }}</span>
+            }
+          </p>
+          <div class="rating-row">
+            @if (item.rating) {
+              <span class="score" [attr.aria-label]="'Nota ' + formatScore(item.rating) + ' de 10'">
+                {{ formatScore(item.rating) }}
+              </span>
+              <nl-rating-stars [value]="stars()" />
+            } @else {
+              <span class="nl-muted">Sem nota ainda</span>
+            }
+          </div>
+          @if (item.genres.length) {
+            <ul class="genres" aria-label="Gêneros">
+              @for (genre of item.genres; track genre) {
+                <li>{{ genre }}</li>
+              }
+            </ul>
+          }
+          <div class="actions">
+            <nl-add-to-list-button [item]="item" />
+            @if (item.trailers.length) {
+              <a mat-stroked-button href="#trailers" class="trailer-link">
+                <span class="material-symbols-rounded" aria-hidden="true">smart_display</span>
+                Ver trailer
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nl-page body">
+      <div class="main-col">
+        <section aria-labelledby="sinopse">
+          <h2 id="sinopse" class="nl-section-title">
+            Sinopse
+            @if (item.overview && item.overviewLanguage === 'en') {
+              <span class="overview-lang" lang="pt-BR">(em inglês)</span>
+            }
+          </h2>
+          @if (item.overview) {
+            <p
+              class="overview"
+              [attr.lang]="item.overviewLanguage === 'en' ? 'en' : null"
+              [class.clamped]="!synopsisExpanded() && item.overview.length > 600"
+            >
+              {{ item.overview }}
+            </p>
+            @if (item.overview.length > 600) {
+              <button mat-button type="button" (click)="synopsisExpanded.set(!synopsisExpanded())">
+                {{ synopsisExpanded() ? 'Mostrar menos' : 'Ler mais' }}
+              </button>
+            }
+          } @else {
+            <p class="nl-muted">Sinopse ainda não disponível.</p>
+          }
+        </section>
+
+        @if (item.trailers.length) {
+          <section id="trailers" aria-labelledby="trailers-title">
+            <h2 id="trailers-title" class="nl-section-title">Trailers</h2>
+            <div class="trailers">
+              @for (trailer of item.trailers; track trailer.youtubeKey) {
+                <nl-trailer-player [trailer]="trailer" />
+              }
+            </div>
+          </section>
+        }
+
+        @if (galleryTabs().length) {
+          <section aria-labelledby="galeria">
+            <h2 id="galeria" class="nl-section-title">Galeria</h2>
+            <mat-tab-group mat-stretch-tabs="false" animationDuration="200ms" class="gallery-tabs">
+              @for (tab of galleryTabs(); track tab.kind) {
+                <mat-tab [label]="tab.label + ' (' + tab.images.length + ')'">
+                  <ul class="gallery" [class.posters]="tab.kind === 'posters'">
+                    @for (image of tab.images; track image; let i = $index) {
+                      <li>
+                        <button
+                          type="button"
+                          (click)="openImage(tab, i, item)"
+                          [attr.aria-label]="
+                            'Ampliar imagem ' + (i + 1) + ' de ' + tab.images.length
+                          "
+                        >
+                          <img
+                            [nlImg]="image"
+                            [nlImgKind]="tab.kind === 'posters' ? 'poster' : 'backdrop'"
+                            alt=""
+                          />
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                </mat-tab>
+              }
+            </mat-tab-group>
+          </section>
+        }
+      </div>
+
+      <aside class="side-col" aria-label="Ficha técnica">
+        <section class="nl-card info">
+          <h2 class="nl-section-title">Ficha técnica</h2>
+          <dl>
+            @for (row of infoRows(); track row.label) {
+              <div>
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+          @if (item.platforms.length) {
+            <h3>Plataformas</h3>
+            <ul class="chips">
+              @for (platform of item.platforms; track platform) {
+                <li>{{ platform }}</li>
+              }
+            </ul>
+          }
+        </section>
+
+        @if (companiesByRole().length) {
+          <section class="nl-card companies">
+            <h2 class="nl-section-title">
+              {{ item.type === 'game' ? 'Desenvolvimento e publicação' : 'Produção' }}
+            </h2>
+            @for (group of companiesByRole(); track group.label) {
+              <h3>{{ group.label }}</h3>
+              <ul>
+                @for (company of group.companies; track company.name) {
+                  <li class="company">
+                    <span class="logo">
+                      @if (company.logoUrl) {
+                        <img [nlImg]="company.logoUrl" nlImgKind="logo" alt="" />
+                      } @else {
+                        <span class="logo-initials" aria-hidden="true">{{
+                          initials(company.name)
+                        }}</span>
+                      }
+                    </span>
+                    <span class="company-text">
+                      <strong>{{ company.name }}</strong>
+                    </span>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
+        @if (item.websites.length) {
+          <section class="nl-card links">
+            <h2 class="nl-section-title">Links</h2>
+            <ul>
+              @for (site of item.websites; track site.url) {
+                <li>
+                  <a [href]="site.url" target="_blank" rel="noopener noreferrer">
+                    <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+                    {{ site.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </aside>
+
+      @if (item.similar.length) {
+        <div class="similar">
+          <nl-media-rail heading="Títulos semelhantes" [items]="item.similar" />
+        </div>
+      }
+    </div>
+  </article>
+} @else {
+  <div class="banner skeleton" aria-busy="true" aria-label="Carregando título">
+    <div class="skeleton-backdrop"></div>
+    <div class="banner-content">
+      <nl-skeleton variant="poster" class="poster" />
+      <div class="headline">
+        <nl-skeleton variant="title" />
+        <nl-skeleton variant="text" />
+        <nl-skeleton variant="text" />
+      </div>
+    </div>
+  </div>
+}

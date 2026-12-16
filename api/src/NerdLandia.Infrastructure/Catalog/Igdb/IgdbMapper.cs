@@ -65,7 +65,7 @@ internal sealed class IgdbMapper(string imageBaseUrl, TimeProvider clock)
             BackdropUrl = Banner(game),
             ReleaseYear = ReleaseDate(game.FirstReleaseDate)?.Year,
             Rating = Rating(game.TotalRating),
-            Genres = [.. (game.Genres ?? []).Select(g => Blank(g.Name)).OfType<string>()],
+            Genres = [.. (game.Genres ?? []).Select(g => Blank(g.Name)).OfType<string>().Select(GameGenres.Localize).Distinct(StringComparer.OrdinalIgnoreCase)],
         };
     }
 

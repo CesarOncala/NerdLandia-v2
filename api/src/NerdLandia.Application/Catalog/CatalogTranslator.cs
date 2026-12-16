@@ -68,7 +68,7 @@ public sealed partial class CatalogTranslator(
 
         if (item.Source == MediaSource.Igdb)
         {
-            foreach (var genre in item.Genres)
+            foreach (var genre in item.Genres.Where(g => !GameGenres.IsLocalized(g)))
             {
                 yield return genre;
             }

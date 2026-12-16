@@ -30,7 +30,7 @@ public class IgdbMapperTests
         details.OverviewLanguage.ShouldBe("en");
         details.ReleaseYear.ShouldBe(2017);
         details.Rating.ShouldBe(9.5);
-        details.Genres.ShouldBe(["Puzzle", "Adventure"]);
+        details.Genres.ShouldBe(["Quebra-cabeça", "Aventura"]);
         details.Platforms.ShouldBe(["Wii U", "Nintendo Switch"]);
         details.Status.ShouldBe("Released");
         details.Tagline.ShouldBeNull();

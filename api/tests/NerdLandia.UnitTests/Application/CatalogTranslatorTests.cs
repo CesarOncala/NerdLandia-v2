@@ -72,6 +72,15 @@ public class CatalogTranslatorTests
     }
 
     [Fact]
+    public async Task Genres_already_localized_by_the_table_are_not_sent_to_the_translator()
+    {
+        var game = (await Create().TranslateAsync([Game(1, null, "Aventura", "Battle royale")], CancellationToken.None)).Single();
+
+        game.Genres.ShouldBe(["Aventura", "[pt] Battle royale"]);
+        _translator.Calls.ShouldBe(["Battle royale"]);
+    }
+
+    [Fact]
     public async Task Leaves_portuguese_tmdb_texts_alone_and_translates_english_fallbacks()
     {
         var result = await Create().TranslateAsync(

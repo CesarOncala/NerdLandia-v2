@@ -17,8 +17,9 @@ public class TranslationTests(ApiFixture fixture)
 
         details["overview"]!.GetValue<string>().ShouldStartWith("[pt] The Legend of Zelda: Breath of the Wild is the first 3D");
         details["overviewLanguage"]!.GetValue<string>().ShouldBe("pt");
-        details["genres"]!.AsArray().Select(g => g!.GetValue<string>()).ShouldBe(["[pt] Puzzle", "[pt] Adventure"]);
-        details["similar"]![0]!["genres"]![0]!.GetValue<string>().ShouldStartWith("[pt] ");
+        details["genres"]!.AsArray().Select(g => g!.GetValue<string>()).ShouldBe(["Quebra-cabeça", "Aventura"]);
+        details["similar"]![0]!["genres"]!.AsArray().ShouldAllBe(g => !g!.GetValue<string>().StartsWith("[pt] "));
+        factory.Translate.Requests.Count.ShouldBeGreaterThan(0);
         factory.Translate.Requests.ShouldAllBe(r => r.Method == HttpMethod.Post);
     }
 
@@ -59,7 +60,8 @@ public class TranslationTests(ApiFixture fixture)
         var details = await response.JsonAsync();
         details["overview"]!.GetValue<string>().ShouldStartWith("The Legend of Zelda: Breath of the Wild");
         details["overviewLanguage"]!.GetValue<string>().ShouldBe("en");
-        details["genres"]!.AsArray().Select(g => g!.GetValue<string>()).ShouldBe(["Puzzle", "Adventure"]);
+        // Genres come from the fixed table, so they are Portuguese even when the translator is down.
+        details["genres"]!.AsArray().Select(g => g!.GetValue<string>()).ShouldBe(["Quebra-cabeça", "Aventura"]);
     }
 
     [Fact]

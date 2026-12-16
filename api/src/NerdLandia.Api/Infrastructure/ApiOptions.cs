@@ -20,3 +20,15 @@ public sealed class AuthRateLimitSettings
     [Range(1, 3600)]
     public int WindowSeconds { get; set; } = 60;
 }
+
+public sealed class SteamImportRateLimitSettings
+{
+    public const string SectionName = "RateLimiting:SteamImport";
+
+    /// <summary>Imports allowed per user and window (each one costs several Steam and IGDB calls).</summary>
+    [Range(1, 10_000)]
+    public int PermitLimit { get; set; } = 3;
+
+    [Range(1, 3600)]
+    public int WindowSeconds { get; set; } = 60;
+}

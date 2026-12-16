@@ -4,6 +4,7 @@ namespace NerdLandia.Domain.Lists;
 public static class ListRules
 {
     public const string FavoritesName = "Favoritos";
+    public const string SteamLibraryName = "Biblioteca Steam";
     public const int NameMaxLength = 60;
     public const int DescriptionMaxLength = 280;
     public const int MaxListsPerUser = 50;

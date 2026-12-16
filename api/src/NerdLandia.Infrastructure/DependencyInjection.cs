@@ -7,6 +7,7 @@ using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
 using NerdLandia.Application.Abstractions;
 using NerdLandia.Application.Catalog;
+using NerdLandia.Application.Steam;
 using NerdLandia.Application.Users;
 using NerdLandia.Infrastructure.Auth;
 using NerdLandia.Infrastructure.Catalog.Igdb;
@@ -14,6 +15,7 @@ using NerdLandia.Infrastructure.Catalog.Tmdb;
 using NerdLandia.Infrastructure.Http;
 using NerdLandia.Infrastructure.Identity;
 using NerdLandia.Infrastructure.Persistence;
+using NerdLandia.Infrastructure.Steam;
 using NerdLandia.Infrastructure.Translation;
 
 namespace NerdLandia.Infrastructure;
@@ -106,6 +108,33 @@ public static class DependencyInjection
         services.AddScoped<ICatalogProvider, IgdbCatalogProvider>();
 
         AddTranslation(services);
+        AddSteam(services);
+    }
+
+    private static void AddSteam(IServiceCollection services)
+    {
+        services.AddOptions<SteamOptions>().BindConfiguration(SteamOptions.SectionName);
+        services.AddSingleton<SteamThrottle>();
+
+        services.AddHttpClient<ISteamStore, SteamStoreClient>()
+            .ConfigurePrimaryHttpMessageHandler(Ipv4FirstConnector.CreateHandler)
+            .AddStandardResilienceHandler(ConfigureSteamStoreResilience);
+
+        services.AddHttpClient<ISteamWebApi, SteamWebApiClient>()
+            .ConfigurePrimaryHttpMessageHandler(Ipv4FirstConnector.CreateHandler)
+            .AddStandardResilienceHandler(ConfigureResilience);
+
+        services.AddScoped<ISteamCatalogLookup, IgdbSteamLookup>();
+    }
+
+    /// <summary>Store data only decorates the details page: ~4 s per attempt, one retry, 6 s overall.</summary>
+    internal static void ConfigureSteamStoreResilience(HttpStandardResilienceOptions options)
+    {
+        options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(4);
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(6);
+        options.Retry.MaxRetryAttempts = 1;
+        options.Retry.Delay = TimeSpan.FromMilliseconds(200);
+        options.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(30);
     }
 
     private static void AddTranslation(IServiceCollection services)

@@ -272,6 +272,11 @@ namespace NerdLandia.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ux_user_lists_owner_name");
 
+                    b.HasIndex(new[] { "OwnerId" }, "ux_user_lists_owner_steam")
+                        .IsUnique()
+                        .HasDatabaseName("ux_user_lists_owner_steam")
+                        .HasFilter("\"Kind\" = 'Steam'");
+
                     b.ToTable("user_lists", (string)null);
                 });
 
@@ -332,6 +337,10 @@ namespace NerdLandia.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("text");
+
+                    b.Property<string>("SteamId")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("boolean");

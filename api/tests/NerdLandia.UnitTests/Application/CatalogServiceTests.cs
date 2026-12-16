@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using NerdLandia.Application.Abstractions;
 using NerdLandia.Application.Catalog;
 using NerdLandia.Application.Common;
+using NerdLandia.Application.Steam;
 using NerdLandia.Domain.Catalog;
 
 namespace NerdLandia.UnitTests.Application;
@@ -63,6 +64,24 @@ public class CatalogServiceTests
             Task.FromResult(details with { Overview = "[pt] " + details.Overview });
     }
 
+    /// <summary>Adds a Steam block and a Portuguese overview, as the real service does for a game on Steam.</summary>
+    private sealed class FakeSteam : ISteamInfoService
+    {
+        public int Calls { get; private set; }
+
+        public Task<CatalogDetailsDto> EnrichAsync(CatalogDetailsDto details, CancellationToken cancellationToken)
+        {
+            Calls++;
+            return Task.FromResult(details.Type != MediaType.Game ? details : details with
+            {
+                Steam = new SteamInfoDto(1, "https://store.steampowered.com/app/1/", false, null, null, 7),
+                Overview = "steam",
+            });
+        }
+    }
+
+    private readonly FakeSteam _steam = new();
+
     private readonly FakeProvider _tmdb = new(MediaSource.Tmdb, MediaType.Movie, MediaType.Tv);
     private readonly FakeProvider _igdb = new(MediaSource.Igdb, MediaType.Game);
 
@@ -77,6 +96,7 @@ public class CatalogServiceTests
             Options.Create(new CatalogCacheOptions()),
             new SearchCatalogQueryValidator(),
             new TaggingTranslator(),
+            _steam,
             NullLogger<CatalogService>.Instance);
     }
 
@@ -234,5 +254,26 @@ public class CatalogServiceTests
         var ex = await Should.ThrowAsync<RequestValidationException>(
             () => CreateService().GetSnapshotAsync(CatalogId.Parse("movie:999"), CancellationToken.None));
         ex.Errors.Keys.ShouldContain("catalogId");
+    }
+
+    [Fact]
+    public async Task Details_are_enriched_with_steam_before_translation()
+    {
+        _igdb.Details = new CatalogDetailsDto { SourceId = 119133, Type = MediaType.Game, Title = "Elden Ring", Overview = "english" };
+
+        var details = await CreateService().GetDetailsAsync("game", 119133, CancellationToken.None);
+
+        details.Steam.ShouldNotBeNull().CurrentPlayers.ShouldBe(7);
+        details.Overview.ShouldBe("[pt] steam"); // the translator saw the Steam text, not the IGDB one
+    }
+
+    [Fact]
+    public async Task Snapshot_does_not_call_steam()
+    {
+        _igdb.Details = new CatalogDetailsDto { SourceId = 119133, Type = MediaType.Game, Title = "Elden Ring" };
+
+        await CreateService().GetSnapshotAsync(CatalogId.Parse("game:119133"), CancellationToken.None);
+
+        _steam.Calls.ShouldBe(0);
     }
 }

@@ -11,5 +11,6 @@ internal sealed class AppUserConfiguration : IEntityTypeConfiguration<AppUser>
     {
         builder.Property(u => u.DisplayName).HasMaxLength(UserRules.DisplayNameMax).IsRequired();
         builder.Property(u => u.AvatarUrl).HasMaxLength(UserRules.AvatarUrlMax);
+        builder.Property(u => u.SteamId).HasMaxLength(20);
     }
 }

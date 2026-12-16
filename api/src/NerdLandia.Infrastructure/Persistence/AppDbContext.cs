@@ -29,6 +29,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             {
                 ListItemConfiguration.UniqueCatalogIdIndex => new ConflictException("item_already_in_list", "Este item já está na lista."),
                 UserListConfiguration.UniqueNameIndex => new ConflictException("list_name_taken", "Você já tem uma lista com esse nome."),
+                UserListConfiguration.UniqueSteamLibraryIndex => new ConflictException("steam_import_in_progress", "Uma importação da Steam já está em andamento."),
                 _ => new ConflictException("conflict", "O registro já existe."),
             };
         }

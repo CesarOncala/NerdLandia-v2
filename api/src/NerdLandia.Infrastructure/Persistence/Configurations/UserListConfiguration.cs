@@ -8,6 +8,7 @@ namespace NerdLandia.Infrastructure.Persistence;
 internal sealed class UserListConfiguration : IEntityTypeConfiguration<UserList>
 {
     public const string UniqueNameIndex = "ux_user_lists_owner_name";
+    public const string UniqueSteamLibraryIndex = "ux_user_lists_owner_steam";
 
     public void Configure(EntityTypeBuilder<UserList> builder)
     {
@@ -26,6 +27,13 @@ internal sealed class UserListConfiguration : IEntityTypeConfiguration<UserList>
             .IsUnique()
             .HasFilter("\"Kind\" = 'Favorites'")
             .HasDatabaseName("ux_user_lists_owner_favorites");
+
+        // At most one "Biblioteca Steam" list per user.
+        // (named overload: a second index over the same column needs its own name in the model)
+        builder.HasIndex(l => l.OwnerId, UniqueSteamLibraryIndex)
+            .IsUnique()
+            .HasFilter("\"Kind\" = 'Steam'")
+            .HasDatabaseName(UniqueSteamLibraryIndex);
 
         builder.HasOne<AppUser>().WithMany().HasForeignKey(l => l.OwnerId).OnDelete(DeleteBehavior.Cascade);
 

@@ -1,5 +1,6 @@
 using System.Globalization;
 using NerdLandia.Application.Catalog;
+using NerdLandia.Application.Steam;
 using NerdLandia.Domain.Catalog;
 
 namespace NerdLandia.Infrastructure.Catalog.Igdb;
@@ -101,7 +102,7 @@ internal sealed class IgdbMapper(string imageBaseUrl, TimeProvider clock)
                 Backdrops: Images(game.Artworks, BannerSize),
                 Posters: item.PosterUrl is null ? [] : [item.PosterUrl],
                 Screenshots: Images(game.Screenshots, ScreenshotSize)),
-            Websites = Websites(game.Websites),
+            Websites = WithSteamStore(Websites(game.Websites), SteamAppId(game)),
             Similar = [.. ToItems(game.SimilarGames).Take(CatalogDetailsDto.MaxSimilar)],
         };
     }
@@ -137,6 +138,36 @@ internal sealed class IgdbMapper(string imageBaseUrl, TimeProvider clock)
             .ThenBy(w => w.Type ?? int.MaxValue)
             .DistinctBy(w => w.Url)
             .Select(w => new WebsiteDto(Label(w), w.Url!))];
+
+    /// <summary>The Steam app id from <c>external_games</c> (source Steam), or from a Steam store website link.</summary>
+    internal static long? SteamAppId(IgdbGame game)
+    {
+        var fromExternal = (game.ExternalGames ?? [])
+            .Where(e => e.ExternalGameSource == IgdbQueries.SteamExternalSource)
+            .Select(e => long.TryParse(e.Uid, NumberStyles.None, CultureInfo.InvariantCulture, out var id) && id > 0 ? id : (long?)null)
+            .FirstOrDefault(id => id is not null);
+        return fromExternal ?? (game.Websites ?? []).Select(w => SteamText.AppIdFromStoreUrl(w.Url)).FirstOrDefault(id => id is not null);
+    }
+
+    /// <summary>
+    /// Guarantees the Steam store link for the app id IGDB knows (the details carry the app id this way, see ADR 0006).
+    /// Steam links pointing to other apps (DLCs, soundtracks) are dropped so every Steam link is the game itself.
+    /// </summary>
+    internal static IReadOnlyList<WebsiteDto> WithSteamStore(IReadOnlyList<WebsiteDto> websites, long? appId)
+    {
+        if (appId is not { } id)
+        {
+            return websites;
+        }
+
+        var kept = websites.Where(w => SteamText.AppIdFromStoreUrl(w.Url) is not { } other || other == id).ToList();
+        if (!kept.Exists(w => SteamText.AppIdFromStoreUrl(w.Url) == id))
+        {
+            kept.Add(new WebsiteDto("Steam", SteamText.StoreUrl(id)));
+        }
+
+        return kept;
+    }
 
     private static string Label(IgdbWebsite website) =>
         website.Type is { } type && WebsiteLabels.TryGetValue(type, out var label)

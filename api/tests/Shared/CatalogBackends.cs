@@ -27,6 +27,8 @@ public static class CatalogBackends
         .OnPath("/popularity_primitives", "igdb/popularity_primitives.json")
         .OnPath("/games", "igdb/search_zelda.json", r => r.Body.StartsWith("search", StringComparison.Ordinal))
         .OnPath("/games", "igdb/game_7346.json", r => r.Body.Contains("where id = 7346;", StringComparison.Ordinal))
+        .OnPath("/games", "igdb/game_119133.json", r => r.Body.Contains("where id = 119133;", StringComparison.Ordinal))
+        .On(r => r.Path.EndsWith("/external_games", StringComparison.Ordinal), SteamBackends.IgdbExternalGames)
         .OnPath("/games", "igdb/trending_games.json", r => r.Body.Contains("where id = (", StringComparison.Ordinal))
         .On(r => r.Path.EndsWith("/games", StringComparison.Ordinal), _ => FakeHttpHandler.Json("[]"));
 

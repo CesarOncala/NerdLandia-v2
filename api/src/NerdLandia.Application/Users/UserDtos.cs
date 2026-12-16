@@ -2,7 +2,8 @@ using NerdLandia.Application.Lists;
 
 namespace NerdLandia.Application.Users;
 
-public sealed record UserDto(Guid Id, string DisplayName, string Email, string? AvatarUrl, DateTime CreatedAt);
+/// <param name="SteamId">SteamID64 used by the last Steam import, or null.</param>
+public sealed record UserDto(Guid Id, string DisplayName, string Email, string? AvatarUrl, DateTime CreatedAt, string? SteamId = null);
 
 public sealed record AuthResponse(string AccessToken, DateTime ExpiresAt, UserDto User);
 

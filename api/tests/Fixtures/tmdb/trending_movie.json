@@ -1,0 +1,136 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+      "genre_ids": [
+        878,
+        28,
+        12
+      ],
+      "id": 1003596,
+      "title": "Vingadores: Doutor Destino",
+      "original_language": "en",
+      "original_title": "Avengers: Doomsday",
+      "overview": "Heróis icônicos de três universos diferentes são colocados em rota de colisão mortal e enfrentam uma ameaça existencial sem precedentes, diferente de tudo que já vivenciaram antes.",
+      "popularity": 707.2722,
+      "poster_path": "/j8ThEXgdGWYg1uWdSqygOSnlIA2.jpg",
+      "release_date": "2026-12-16",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.105,
+      "vote_count": 129,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+      "genre_ids": [
+        878,
+        12
+      ],
+      "id": 1170608,
+      "title": "Duna: Parte Três",
+      "original_language": "en",
+      "original_title": "Dune: Part Three",
+      "overview": "Na qualidade de Imperador, Paul Atreides debate-se com as consequências da sua ascensão ao poder, enquanto conspirações políticas e uma guerra santa que se estende por toda a galáxia ameaçam o futuro que só ele consegue prever.",
+      "popularity": 313.0291,
+      "poster_path": "/1vqK5KEGbD8ItrxHZnvuvvdBhKe.jpg",
+      "release_date": "2026-12-15",
+      "softcore": false,
+      "video": false,
+      "vote_average": 6.9,
+      "vote_count": 134,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
+      "genre_ids": [
+        35
+      ],
+      "id": 1515392,
+      "title": "Dia Ruim",
+      "original_language": "en",
+      "original_title": "Bad Day",
+      "overview": "Nesta comédia estrelada por Cameron Diaz, a mãe solo Joy faz de tudo para cumprir uma promessa que fez à filha ao longo de um dia horrível e totalmente caótico.",
+      "popularity": 191.029,
+      "poster_path": "/9o5Mqm63VXfqZBoBzMwaFO9sNPl.jpg",
+      "release_date": "2026-12-11",
+      "softcore": false,
+      "video": false,
+      "vote_average": 6.099,
+      "vote_count": 157,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
+      "genre_ids": [
+        878,
+        28,
+        12
+      ],
+      "id": 969681,
+      "title": "Homem-Aranha: Um Novo Dia",
+      "original_language": "en",
+      "original_title": "Spider-Man: Brand New Day",
+      "overview": "É um novo dia para Peter Parker. Combatendo o crime em tempo integral como Homem-Aranha em um mundo que não se lembra mais dele e lidando com a pressão de ver seus antigos amigos seguirem em frente sem sua presença, Peter passa por uma mudança que talvez nem ele tenha o poder de controlar. Mas essa transformação também pode ser a única coisa capaz de deter uma surpreendente nova ameaça à cidade e às pessoas que ele ama: um poderoso vilão que ninguém sequer consegue enxergar.",
+      "popularity": 203.7176,
+      "poster_path": "/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg",
+      "release_date": "2026-07-29",
+      "softcore": false,
+      "video": false,
+      "vote_average": 8.416,
+      "vote_count": 7632,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
+      "genre_ids": [
+        9648,
+        53,
+        80
+      ],
+      "id": 1623160,
+      "title": "Em Nome de Outro",
+      "original_language": "es",
+      "original_title": "En nombre de otro",
+      "overview": "Um homem entra em uma delegacia com uma confissão, mas logo revela um plano muito mais complexo que dá início a um jogo perverso ligado a um assassinato impossível.",
+      "popularity": 160.3378,
+      "poster_path": "/8GvhqilazqYzMXhpOGKIbYOb0xt.jpg",
+      "release_date": "2026-12-11",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.9,
+      "vote_count": 152,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+      "genre_ids": [
+        27,
+        53,
+        878
+      ],
+      "id": 1400940,
+      "title": "Cara-de-Barro",
+      "original_language": "en",
+      "original_title": "Clayface",
+      "overview": "A queda de uma estrela de Hollywood em ascensão que se torna um homem monstruoso movido pela vingança, explorando a perda da identidade e da humanidade, o amor corrosivo e o lado sombrio da ambição científica.",
+      "popularity": 190.823,
+      "poster_path": "/dqvHs2YXks989ScXvsngbqAeBHX.jpg",
+      "release_date": "2026-10-19",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.713,
+      "vote_count": 1097,
+      "media_type": "movie"
+    }
+  ],
+  "total_pages": 500,
+  "total_results": 10000
+}

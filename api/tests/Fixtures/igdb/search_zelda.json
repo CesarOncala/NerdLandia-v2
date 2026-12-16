@@ -1,0 +1,318 @@
+[
+  {
+    "id": 1022,
+    "artworks": [
+      {
+        "id": 52599,
+        "image_id": "ar14l3"
+      },
+      {
+        "id": 52597,
+        "image_id": "ar14l1"
+      },
+      {
+        "id": 52598,
+        "image_id": "ar14l2"
+      }
+    ],
+    "cover": {
+      "id": 86202,
+      "image_id": "co1uii"
+    },
+    "first_release_date": 509328000,
+    "genres": [
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "The Legend of Zelda",
+    "screenshots": [
+      {
+        "id": 951198,
+        "image_id": "sckdy6"
+      },
+      {
+        "id": 951190,
+        "image_id": "sckdxy"
+      },
+      {
+        "id": 951192,
+        "image_id": "sckdy0"
+      }
+    ],
+    "summary": "The Legend of Zelda is the first title in the Zelda series, it has marked the history of video games particularly for it's game mechanics and universe. The player controls Link and must make his way through the forests, graveyards, plains and deserts of the Otherworld to find the secret entrances to the eight dungeons and try to restore the broken Triforce. Among the game's mechanics, it was the first time we saw a continuous world that could be freely explored, power-ups that permanently enhanced the main character's abilities and a battery save feature that allowed players to keep their progress instead of having to start over. The gameplay balanced action sequences with discovery, secrets and exploration.",
+    "total_rating": 80.52059893569252,
+    "game_type": 0
+  },
+  {
+    "id": 1025,
+    "artworks": [
+      {
+        "id": 52600,
+        "image_id": "ar14l4"
+      },
+      {
+        "id": 52602,
+        "image_id": "ar14l6"
+      },
+      {
+        "id": 52601,
+        "image_id": "ar14l5"
+      }
+    ],
+    "cover": {
+      "id": 86234,
+      "image_id": "co1uje"
+    },
+    "first_release_date": 537580800,
+    "genres": [
+      {
+        "id": 8,
+        "name": "Platform"
+      },
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "Zelda II: The Adventure of Link",
+    "screenshots": [
+      {
+        "id": 179229,
+        "image_id": "rmdhzefetito3kaewgmy"
+      },
+      {
+        "id": 19444,
+        "image_id": "hqhg84m1938opiactwvx"
+      },
+      {
+        "id": 179233,
+        "image_id": "xynfvbtkeymblhw7z0iz"
+      }
+    ],
+    "summary": "Zelda II: The Adventure of Link is the second major installment in The Legend of Zelda series and the direct sequel to the first game. Like its predecessor, it features dungeons that must be located in the overworld and searched for an item that will prove useful. However, the game presents many very important gameplay changes compared to the previous one, affecting especially the movements and the combat. Moving around the world map involves encounters with enemies that take place on a side-scrolling playfield rather than the top-down perspective for which the series became known.",
+    "total_rating": 65.35529205393773,
+    "game_type": 0
+  },
+  {
+    "id": 1041,
+    "artworks": [
+      {
+        "id": 73463,
+        "image_id": "ar1kon"
+      },
+      {
+        "id": 142182,
+        "image_id": "ar31pi"
+      },
+      {
+        "id": 142181,
+        "image_id": "ar31ph"
+      }
+    ],
+    "cover": {
+      "id": 132049,
+      "image_id": "co2tw1"
+    },
+    "first_release_date": 983232000,
+    "genres": [
+      {
+        "id": 9,
+        "name": "Puzzle"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "The Legend of Zelda: Oracle of Ages",
+    "screenshots": [
+      {
+        "id": 176309,
+        "image_id": "lrj9bbm9a3i2ivp0vn6c"
+      },
+      {
+        "id": 176307,
+        "image_id": "t7l71ajns1jk97ytkpks"
+      },
+      {
+        "id": 176308,
+        "image_id": "l8zvnxgmqhb3nnesg7e9"
+      }
+    ],
+    "summary": "The Legend of Zelda: Oracle of Ages is one of two Zelda titles released for the Game Boy Color, the other being Oracle of Seasons. The game retain many gameplay elements from Link's Awakening such as the graphics, audio and top-view perspective. It also features eight dungeons and a large overworld to explore like in the previous games. Oracle of Ages is said to be more puzzle-oriented than its counterpart being more action-oriented. After completing one of the two games, both can be linked to form a single linear plot with an alternate ending. Oracle of Ages and Oracle of Seasons were often credited as being two of the top games for the Game Boy Color.",
+    "total_rating": 89.79132424841677,
+    "game_type": 0
+  },
+  {
+    "id": 1026,
+    "artworks": [
+      {
+        "id": 84543,
+        "image_id": "ar1t8f"
+      },
+      {
+        "id": 84541,
+        "image_id": "ar1t8d"
+      },
+      {
+        "id": 84544,
+        "image_id": "ar1t8g"
+      }
+    ],
+    "cover": {
+      "id": 181427,
+      "image_id": "co3vzn"
+    },
+    "first_release_date": 690681600,
+    "genres": [
+      {
+        "id": 9,
+        "name": "Puzzle"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "The Legend of Zelda: A Link to the Past",
+    "screenshots": [
+      {
+        "id": 176243,
+        "image_id": "mussjiqbllmh1lxkavc4"
+      },
+      {
+        "id": 176249,
+        "image_id": "zsxzq9l0kl5l96mtm9c1"
+      },
+      {
+        "id": 176244,
+        "image_id": "tip6pqunpn88oufxkl05"
+      }
+    ],
+    "summary": "Venture back to Hyrule and an age of magic and heroes. The predecessors of Link and Zelda face monsters on the march when a menacing magician takes over the kingdom. Only you can prevent his evil plot from shattering the land of Hyrule.\n\nIn your quest, you'll venture into twisting mazes, dungeons, palaces and shadowy forests. Test your mettle with mighty swords and magical weapons. Or heft a boulder and hurl it at your enemies. If the going gets tough, dive into a river - you can swim to escape! Learn powerful spells, locate magical artifacts and solve the mysteries of the evil magician and the hidden realm of Hyrule.",
+    "total_rating": 95.94280759796249,
+    "game_type": 0
+  },
+  {
+    "id": 1032,
+    "artworks": [
+      {
+        "id": 73462,
+        "image_id": "ar1kom"
+      },
+      {
+        "id": 142185,
+        "image_id": "ar31pl"
+      },
+      {
+        "id": 142183,
+        "image_id": "ar31pj"
+      }
+    ],
+    "cover": {
+      "id": 132048,
+      "image_id": "co2tw0"
+    },
+    "first_release_date": 983232000,
+    "genres": [
+      {
+        "id": 9,
+        "name": "Puzzle"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "The Legend of Zelda: Oracle of Seasons",
+    "screenshots": [
+      {
+        "id": 952111,
+        "image_id": "sckenj"
+      },
+      {
+        "id": 952116,
+        "image_id": "sckeno"
+      },
+      {
+        "id": 952113,
+        "image_id": "sckenl"
+      }
+    ],
+    "summary": "The Legend of Zelda: Oracle of Seasons is one of two Zelda titles released for the Game Boy Color, the other being Oracle of Ages. The game retain many gameplay elements from Link's Awakening such as the graphics, audio and top-view perspective. It also features eight dungeons and a large overworld to explore like in the previous games. Oracle of Seasons is said to be more action-oriented than its counterpart being more puzzle-oriented. After completing one of the two games, both can be linked to form a single linear plot with an alternate ending. Oracle of Seasons and Oracle of Ages were often credited as being two of the top games for the Game Boy Color.",
+    "total_rating": 87.14850583653558,
+    "game_type": 0
+  },
+  {
+    "id": 163217,
+    "cover": {
+      "id": 312172,
+      "image_id": "co6ovg"
+    },
+    "genres": [
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "The Legend of Zelda: Shénqí de Màozi",
+    "screenshots": [
+      {
+        "id": 580324,
+        "image_id": "sccfs4"
+      },
+      {
+        "id": 580325,
+        "image_id": "sccfs5"
+      }
+    ],
+    "summary": "The Legend of Zelda: Shénqí de Màozi is a backport of The Legend of Zelda: The Minish Cap on the Famicom. It was published and developed by Shenzhen Nanjing.\n\nThis game has a title hack where the title screen is changed to The Phantom Hourglass.",
+    "game_type": 0
+  },
+  {
+    "id": 45142,
+    "cover": {
+      "id": 279139,
+      "image_id": "co5zdv"
+    },
+    "first_release_date": 1038441600,
+    "genres": [
+      {
+        "id": 9,
+        "name": "Puzzle"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "The Legend of Zelda: Ocarina of Time - Master Quest",
+    "screenshots": [
+      {
+        "id": 958731,
+        "image_id": "sckjrf"
+      },
+      {
+        "id": 958735,
+        "image_id": "sckjrj"
+      },
+      {
+        "id": 958732,
+        "image_id": "sckjrg"
+      }
+    ],
+    "summary": "The Legend of Zelda: Ocarina of Time - Master Quest is a reworked version of the original Ocarina of Time for the Nintendo 64. Master Quest contains largely the same content as the original game but with more redesigned and difficult dungeons. Master Quest was available on a special bonus disc that also contained the original Ocarina of Time, it was given out in limited quantities with preorders of The Wind Waker. It was previously developed to be released as an expansion to the original game via the Nintendo 64DD, but that version was cancelled due to the lackluster sales of the hardware.",
+    "total_rating": 92.49812521947861,
+    "game_type": 4
+  }
+]

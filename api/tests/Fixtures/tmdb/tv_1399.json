@@ -1,0 +1,705 @@
+{
+  "adult": false,
+  "backdrop_path": "/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+  "episode_run_time": [],
+  "first_air_date": "2011-04-17",
+  "genres": [
+    {
+      "id": 10765,
+      "name": "Sci-Fi & Fantasy"
+    },
+    {
+      "id": 18,
+      "name": "Drama"
+    },
+    {
+      "id": 10759,
+      "name": "Action & Adventure"
+    }
+  ],
+  "homepage": "https://www.hbo.com/game-of-thrones",
+  "id": 1399,
+  "in_production": false,
+  "languages": [
+    "en"
+  ],
+  "last_air_date": "2019-05-19",
+  "last_episode_to_air": {
+    "id": 1551830,
+    "name": "O Trono de Ferro",
+    "overview": "No que restou do ataque devastador em King's Landing, Daenerys deve agora enfrentar os sobreviventes.",
+    "vote_average": 4.49,
+    "vote_count": 485,
+    "air_date": "2019-05-19",
+    "episode_number": 6,
+    "episode_type": "finale",
+    "production_code": "806",
+    "runtime": 80,
+    "season_number": 8,
+    "show_id": 1399,
+    "still_path": "/zBi2O5EJfgTS6Ae0HdAYLm9o2nf.jpg"
+  },
+  "name": "Game of Thrones",
+  "next_episode_to_air": null,
+  "networks": [
+    {
+      "id": 49,
+      "logo_path": "/tuomPhY2UtuPTqqFnKMVHvSb724.png",
+      "name": "HBO",
+      "origin_country": "US"
+    }
+  ],
+  "number_of_episodes": 73,
+  "number_of_seasons": 8,
+  "origin_country": [
+    "US"
+  ],
+  "original_language": "en",
+  "original_name": "Game of Thrones",
+  "overview": "Em uma terra onde os verões podem durar vários anos e o inverno toda uma vida, sete nobres famílias lutam pelo controle da mítica terra de Westeros, dividida depois de uma guerra. Num cenário que lembra a Europa medieval, reis, rainhas, cavaleiros e renegados usam todos os meios possíveis em um jogo político pela disputa do Trono de Ferro, o símbolo do poder absoluto.",
+  "popularity": 173.5726,
+  "poster_path": "/aqomTRKjNZkmNEeOZnEmWrFTmKU.jpg",
+  "production_companies": [
+    {
+      "id": 12525,
+      "logo_path": null,
+      "name": "Television 360",
+      "origin_country": "US"
+    },
+    {
+      "id": 5820,
+      "logo_path": null,
+      "name": "Generator Entertainment",
+      "origin_country": "GB"
+    },
+    {
+      "id": 12526,
+      "logo_path": "/ij3uTl7xhJ97RX4dpTODMK9TW9V.png",
+      "name": "Bighead Littlehead",
+      "origin_country": "US"
+    },
+    {
+      "id": 286828,
+      "logo_path": null,
+      "name": "Grok! Television",
+      "origin_country": "US"
+    },
+    {
+      "id": 3268,
+      "logo_path": "/tuomPhY2UtuPTqqFnKMVHvSb724.png",
+      "name": "HBO",
+      "origin_country": "US"
+    },
+    {
+      "id": 258229,
+      "logo_path": "/jyYmCnif9c1NLc4foXAhEUDOvlB.png",
+      "name": "Startling Television",
+      "origin_country": "US"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "GB",
+      "name": "United Kingdom"
+    },
+    {
+      "iso_3166_1": "US",
+      "name": "United States"
+    }
+  ],
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "English",
+      "iso_639_1": "en",
+      "name": "English"
+    }
+  ],
+  "status": "Ended",
+  "tagline": "O inverno está chegando!",
+  "type": "Scripted",
+  "vote_average": 8.476,
+  "vote_count": 28351,
+  "videos": {
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Series Trailer",
+        "key": "KPLWWIOCOOQ",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true,
+        "id": "64ec59a7e894a60101224a01",
+        "published_at": "2021-04-05T16:00:07.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Inside Game of Thrones: A Story in Camera Work",
+        "key": "y2ZJ3lTaREY",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Behind the Scenes",
+        "official": true,
+        "id": "5c999b48c3a36863b73b9d42",
+        "published_at": "2019-03-25T14:00:06.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Inside Game of Thrones: A Story in Prosthetics",
+        "key": "f3MUpuRF6Ck",
+        "site": "YouTube",
+        "size": 720,
+        "type": "Behind the Scenes",
+        "official": true,
+        "id": "5c92c2519251412b51773135",
+        "published_at": "2019-03-11T14:00:03.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Opening Credits",
+        "key": "s7L2PVdrb_8",
+        "site": "YouTube",
+        "size": 720,
+        "type": "Opening Credits",
+        "official": true,
+        "id": "6233756fba131b001f875249",
+        "published_at": "2011-04-18T20:20:02.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Trailer",
+        "key": "BpJYNVhGf1s",
+        "site": "YouTube",
+        "size": 720,
+        "type": "Trailer",
+        "official": true,
+        "id": "5c9295200e0a267cd8168bd8",
+        "published_at": "2011-03-04T04:21:14.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Iron Throne Preview",
+        "key": "hhqRmcsWqac",
+        "site": "YouTube",
+        "size": 720,
+        "type": "Teaser",
+        "official": true,
+        "id": "6639c6fc3a48c501344fb627",
+        "published_at": "2011-01-15T01:59:02.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Inside Game of Thrones",
+        "key": "nf5YvIn6XB8",
+        "site": "YouTube",
+        "size": 360,
+        "type": "Featurette",
+        "official": true,
+        "id": "6639c72a3a48c5012b4fbd10",
+        "published_at": "2011-01-10T19:53:20.000Z"
+      }
+    ]
+  },
+  "images": {
+    "backdrops": [
+      {
+        "aspect_ratio": 1.778,
+        "height": 720,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/hRb50fOGcXic3NO6kUnL9hRXwsg.jpg",
+        "vote_average": 5.786,
+        "vote_count": 7,
+        "width": 1280
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 2160,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+        "vote_average": 5.566,
+        "vote_count": 15,
+        "width": 3840
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1440,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/wXSnajAZ5ppTKa8Z5zzWGOK85YH.jpg",
+        "vote_average": 5.53,
+        "vote_count": 17,
+        "width": 2560
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/4kTINu9mv2YV1PqFqPGG1FZMnhi.jpg",
+        "vote_average": 4.954,
+        "vote_count": 32,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.777,
+        "height": 1491,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/jJojoFmsuLPQz8AOdkeV0b686RN.jpg",
+        "vote_average": 4.934,
+        "vote_count": 15,
+        "width": 2650
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/suopoADq0k8YZr4dQXcU6pToj6s.jpg",
+        "vote_average": 4.934,
+        "vote_count": 30,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 2160,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/rIe3PnM6S7IBUmvNwDkBMX0i9EZ.jpg",
+        "vote_average": 4.934,
+        "vote_count": 15,
+        "width": 3840
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/y8hfzG91BngWMHVDgivG2y9sU7C.jpg",
+        "vote_average": 4.722,
+        "vote_count": 18,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/2UrGpntyQtgunf039MErok78ZOK.jpg",
+        "vote_average": 4.412,
+        "vote_count": 17,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/ogtPIH1quolQcutu4ycUxmPBwSI.jpg",
+        "vote_average": 3.666,
+        "vote_count": 12,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/95mqtO1ZHvtnsqoMXAqBk8EjuRu.jpg",
+        "vote_average": 3.424,
+        "vote_count": 13,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 2160,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/2p2oMKQx44UaB5GHM4HKvxP8cvK.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 3840
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 2160,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/nwFFvIpBpW3SNrAA4zmOv9gsIa1.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 3840
+      },
+      {
+        "aspect_ratio": 1.784,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/19QcCc7S7jWxjiWVM0sPOpPIYD1.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 1927
+      }
+    ],
+    "posters": [
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "PT",
+        "iso_639_1": "pt",
+        "file_path": "/l2ezB41chGDjXcKo24lseuXYtKP.jpg",
+        "vote_average": 1.444,
+        "vote_count": 9,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "BR",
+        "iso_639_1": "pt",
+        "file_path": "/aqomTRKjNZkmNEeOZnEmWrFTmKU.jpg",
+        "vote_average": 10.0,
+        "vote_count": 4,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/4KHspQhxzwKV52g1y8fNcqgtro1.jpg",
+        "vote_average": 8.034,
+        "vote_count": 5,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "vote_average": 6.918,
+        "vote_count": 38,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 1500,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/2AmrHvmq0kzNpYeXFSgX5QT4nDi.jpg",
+        "vote_average": 6.608,
+        "vote_count": 14,
+        "width": 1000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/gKepMfnseLPwbZ0U9E1LmMW2x4V.jpg",
+        "vote_average": 6.396,
+        "vote_count": 29,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg",
+        "vote_average": 6.364,
+        "vote_count": 81,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/cjrSkULmG2btwLOEvWZCeO5KRY2.jpg",
+        "vote_average": 6.312,
+        "vote_count": 9,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/bw6DlqljVFIinhBA7uDSNha6Lnp.jpg",
+        "vote_average": 6.306,
+        "vote_count": 17,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 2100,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/fw9hNiJO0U5MUg2XGyCOlTS3jdS.jpg",
+        "vote_average": 6.2,
+        "vote_count": 25,
+        "width": 1400
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/7u5aQpmYwfUWYkJubBk7RbcHYtx.jpg",
+        "vote_average": 5.844,
+        "vote_count": 16,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 1125,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/tFCX1cXH4vO8i2oGINdgRgkFZMg.jpg",
+        "vote_average": 5.844,
+        "vote_count": 16,
+        "width": 750
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/37sTgAG9QardbdzCq51FoUw1Ijb.jpg",
+        "vote_average": 5.778,
+        "vote_count": 18,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 2048,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/op8kIseUiSCVTT05Z067GzkDB28.jpg",
+        "vote_average": 5.25,
+        "vote_count": 14,
+        "width": 1366
+      }
+    ]
+  },
+  "similar": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/b9bTAULS5coAm9UYh3DGA8SoZuk.jpg",
+        "genre_ids": [
+          80,
+          18
+        ],
+        "id": 67743,
+        "origin_country": [
+          "CA"
+        ],
+        "original_language": "en",
+        "original_name": "Cardinal",
+        "overview": "A história segue Cardinal, que havia sido rebaixado de cargo por perseguir um palpite sobre um caso de um adolescente desaparecido que ele não conseguia deixar para trás. Ele é chamado de volta à unidade de homicídio quando o corpo do adolescente é encontrado, provando que seus instintos estavam corretos. A caça ao assassino torna-se uma corrida que ocupa todo seu tempo para ficar um passo à frente do serial killer.",
+        "popularity": 13.7379,
+        "poster_path": "/c1ZSmaRsqV8WSgwkWkeW3E1vFbg.jpg",
+        "first_air_date": "2017-01-25",
+        "softcore": false,
+        "name": "Cardinal",
+        "vote_average": 6.917,
+        "vote_count": 175
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/lpDVJuIro21gtMj9iXMFKHuroZN.jpg",
+        "genre_ids": [
+          18,
+          80
+        ],
+        "id": 67744,
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "MINDHUNTER",
+        "overview": "Um agente da Unidade de Crimes em Série do FBI desenvolve avançadas técnicas de psicologia criminal ao perseguir notórios assassinos e estupradores.",
+        "popularity": 26.9531,
+        "poster_path": "/fbKE87mojpIETWepSbD5Qt741fp.jpg",
+        "first_air_date": "2017-10-13",
+        "softcore": false,
+        "name": "MINDHUNTER",
+        "vote_average": 8.152,
+        "vote_count": 3266
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/ey9RcQXlp8hm0o7fFQfFza3JB5F.jpg",
+        "genre_ids": [
+          35,
+          10765,
+          80
+        ],
+        "id": 67773,
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Dirk Gently's Holistic Detective Agency",
+        "overview": "A trama descrita como uma \"comédia absurda\", mostrará Elijah Wood como Todd, assistente do excêntrico detetive do título. Juntos tentarão resolver um misterioso caso ao longo da primeira temporada.",
+        "popularity": 15.4826,
+        "poster_path": "/q8oMpXPEAUJJ0KztsRs5K51T2lo.jpg",
+        "first_air_date": "2016-10-22",
+        "softcore": false,
+        "name": "Dirk Gently's Holistic Detective Agency",
+        "vote_average": 7.68,
+        "vote_count": 991
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/dMcxqu1nPnUmMSFqWpbITxSfvfV.jpg",
+        "genre_ids": [
+          18
+        ],
+        "id": 67770,
+        "origin_country": [
+          "AU"
+        ],
+        "original_language": "en",
+        "original_name": "The Wrong Girl",
+        "overview": "Lily, a produtora de uma seção de culinária bem sucedida em um programa de televisão da manhã diário, e sua colega de apartamento Simone estão vivendo um ano sabático de homens. Mas Lily se apaixona por Jack, o novo e belo chef do show.",
+        "popularity": 4.8439,
+        "poster_path": "/faq9Xxzk75IW3Z0mUoblZ1pQ6xl.jpg",
+        "first_air_date": "2016-09-28",
+        "softcore": false,
+        "name": "The Wrong Girl",
+        "vote_average": 6.1,
+        "vote_count": 8
+      }
+    ],
+    "total_pages": 1001,
+    "total_results": 20001
+  },
+  "recommendations": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+        "genre_ids": [
+          10765,
+          18,
+          10759
+        ],
+        "id": 94997,
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "House of the Dragon",
+        "overview": "200 anos antes dos eventos de \"Game of Thrones\", os Targaryen estavam no ápice de seu poder, tendo inúmeros dragões sob seu comando, mas nem tudo dura para sempre. O início do fim da dinastia Targaryen.",
+        "popularity": 71.6998,
+        "poster_path": "/oKJDm4QCKbp6mR4FnxXrFlPJP8Y.jpg",
+        "first_air_date": "2022-08-21",
+        "softcore": false,
+        "name": "A Casa do Dragão",
+        "vote_average": 8.37,
+        "vote_count": 7394,
+        "media_type": "tv"
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/8mlPjKqMROLwpuuvKb0qXIFXAwf.jpg",
+        "genre_ids": [
+          10765,
+          18,
+          10759
+        ],
+        "id": 62417,
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Emerald City",
+        "overview": "No olho de um tornado, Dorothy Gale de 20 anos e um cachorro policial são levados para um mundo bem distante do nosso - uma terra mística de reinos conflitantes, guerreiros mortais, magia negra e uma batalha sangrenta pela supremacia.",
+        "popularity": 8.5128,
+        "poster_path": "/sC4hWGKsQFulCGoTYC5hWbfreeG.jpg",
+        "first_air_date": "2017-01-06",
+        "softcore": false,
+        "name": "Cidade das Esmeraldas",
+        "vote_average": 6.6,
+        "vote_count": 223,
+        "media_type": "tv"
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4XKzTeqiZOvmvs8iSh6GK4l3Hii.jpg",
+        "genre_ids": [
+          10765,
+          10759,
+          18
+        ],
+        "id": 7704,
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Legend of the Seeker",
+        "overview": "Baseada nos contos de Terry Goodkind, \"A Espada da Verdade\", a série conta a história de Richard Cypher (Craig Horner), um jovem que tem sua vida modificada quando uma misteriosa mulher, Kahlan Amnell (Bridget Regan), aparece em sua vida. Todas as suas crenças são destroçadas quando velhas dívidas começam a ser cobradas. Nos momentos mais obscuros, Richard começa a descobrir nele mesmo algo maior e muito importante, com a ajuda de Kahlan.",
+        "popularity": 20.8731,
+        "poster_path": "/ibclBUwEjsvfi8hpdO2i9jdOMUI.jpg",
+        "first_air_date": "2008-11-01",
+        "softcore": false,
+        "name": "Legend of the Seeker",
+        "vote_average": 7.416,
+        "vote_count": 388,
+        "media_type": "tv"
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/foGkPxpw9h8zln81j63mix5B7m8.jpg",
+        "genre_ids": [
+          10765,
+          10759
+        ],
+        "id": 71912,
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "The Witcher",
+        "overview": "O mutante Geralt de Rívia é um caçador de monstros que luta para encontrar seu lugar num mundo onde as pessoas muitas vezes são mais perversas que as criaturas selvagens.",
+        "popularity": 61.6696,
+        "poster_path": "/uJ1kQWTY1nElMcrrbHtDitbV85K.jpg",
+        "first_air_date": "2019-12-20",
+        "softcore": false,
+        "name": "The Witcher",
+        "vote_average": 7.872,
+        "vote_count": 7088,
+        "media_type": "tv"
+      }
+    ],
+    "total_pages": 26,
+    "total_results": 515
+  },
+  "external_ids": {
+    "imdb_id": "tt0944947",
+    "freebase_mid": "/m/0524b41",
+    "freebase_id": "/en/game_of_thrones",
+    "tvdb_id": 121361,
+    "tvrage_id": 24493,
+    "wikidata_id": "Q23572",
+    "facebook_id": "GameOfThrones",
+    "instagram_id": "gameofthrones",
+    "twitter_id": "GameOfThrones"
+  }
+}

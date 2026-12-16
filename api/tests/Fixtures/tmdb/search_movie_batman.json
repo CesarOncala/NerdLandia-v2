@@ -1,0 +1,111 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg",
+      "genre_ids": [
+        80,
+        9648,
+        53
+      ],
+      "id": 414906,
+      "title": "Batman",
+      "original_language": "en",
+      "original_title": "The Batman",
+      "overview": "Em seu segundo ano de combate ao crime, Batman descobre corrupção em Gotham City que se conecta à sua própria família enquanto enfrenta um serial killer conhecido como Charada.",
+      "popularity": 34.4977,
+      "poster_path": "/wd7b4Nv9QBHDTIjc2m7sr0IUMoh.jpg",
+      "release_date": "2022-03-01",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.676,
+      "vote_count": 13094
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/rhc7OF7tC9HPu0X8DBKQJzaGRbu.jpg",
+      "genre_ids": [
+        14,
+        28,
+        80
+      ],
+      "id": 268,
+      "title": "Batman",
+      "original_language": "en",
+      "original_title": "Batman",
+      "overview": "Em Gotham City o milionário Bruce Wayne, que quando jovem teve os pais assassinados por bandidos, resolve combater o crime como Batman, o Homem-Morcego. Mas chega o dia em que o vilão Coringa decide dominar a cidade e se torna um grande desafio para o super-herói.",
+      "popularity": 13.5353,
+      "poster_path": "/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg",
+      "release_date": "1989-06-21",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.237,
+      "vote_count": 9030
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
+      "genre_ids": [
+        16,
+        28,
+        12
+      ],
+      "id": 1389765,
+      "title": "Batman: A Queda do Morcego - Parte 2",
+      "original_language": "en",
+      "original_title": "Batman: Knightfall Part 2: Knightquest",
+      "overview": "O Asilo Arkham foi destruído e seus internos estão soltos em Gotham. Batman corre para capturar seus maiores inimigos, mas é levado ao limite físico e mental em um confronto final contra uma nova ameaça: Bane.",
+      "popularity": 62.9179,
+      "poster_path": "/XMh9LF4wouL01MKF1LMgqLAkwG.jpg",
+      "release_date": "2026-12-15",
+      "softcore": false,
+      "video": false,
+      "vote_average": 8.0,
+      "vote_count": 25
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/9IIBboV7MCT0bTxzXHmWK1Hq558.jpg",
+      "genre_ids": [
+        18,
+        80,
+        28
+      ],
+      "id": 272,
+      "title": "Batman Begins",
+      "original_language": "en",
+      "original_title": "Batman Begins",
+      "overview": "Marcado pelo assassinato de seus pais quando ainda era criança, o milionário Bruce Wayne decide viajar pelo mundo em busca de encontrar meios que lhe permitam combater a injustiça e provocar medo em seus adversários. Após retornar a Gotham City, sua cidade-natal, ele idealiza seu alter-ego: Batman, um justiceiro mascarado que usa força, inteligência e um arsenal tecnológico para combater o crime.",
+      "popularity": 21.8177,
+      "poster_path": "/7EyhcdfiLtH0xa6CZkyYuoWL2GJ.jpg",
+      "release_date": "2005-06-10",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.735,
+      "vote_count": 23716
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/9vYIWoJ3EoD8UoCiZOCTszrkRVZ.jpg",
+      "genre_ids": [
+        28,
+        14
+      ],
+      "id": 364,
+      "title": "Batman: O Retorno",
+      "original_language": "en",
+      "original_title": "Batman Returns",
+      "overview": "O monstruoso Pinguim, que vive nos arredores de Gotham, se junta ao diabólico empresário Max Shreck para vencer Batman de uma vez por todas. Porém, a secretária de Shreck, Selina Kyle, descobre os planos e se transforma na irresistível Mulher Gato que se alia na destruição de Batman.",
+      "popularity": 12.3824,
+      "poster_path": "/trmToqPh8XYS6tzI2Nmv5ctfuSI.jpg",
+      "release_date": "1992-06-19",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.0,
+      "vote_count": 7478
+    }
+  ],
+  "total_pages": 10,
+  "total_results": 181
+}

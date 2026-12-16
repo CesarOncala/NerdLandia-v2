@@ -1,0 +1,16 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "id": 337372,
+      "name": "Eşref Tek",
+      "overview": "Fleeing a bloody incident in Cyprus with his family, Eşref settles in Istanbul and tries to build a new life.",
+      "media_type": "tv",
+      "genre_ids": [10759, 80],
+      "vote_average": 9.2,
+      "vote_count": 12
+    }
+  ],
+  "total_pages": 500,
+  "total_results": 10000
+}

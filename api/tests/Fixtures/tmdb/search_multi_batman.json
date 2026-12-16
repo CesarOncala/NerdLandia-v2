@@ -1,0 +1,164 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/c4zV2ysi5Qlns4CPjRJj3hBGMSx.jpg",
+      "genre_ids": [
+        10765,
+        35,
+        10759
+      ],
+      "id": 2287,
+      "name": "Batman e Robin",
+      "original_language": "en",
+      "original_name": "Batman",
+      "overview": "Batman e Robin enfrentam o crime em Gotham City, combatendo perigosos e excêntricos vilões como Coringa, Mulher-Gato, Pinguim e Charada. Com a ajuda de Alfred, do Comissário Gordon e do Chefe O’Hara, a dupla precisa impedir que as ameaças coloquem a cidade em perigo, enquanto Bruce Wayne tenta equilibrar sua vida pessoal com sua missão como Cavaleiro das Trevas.",
+      "popularity": 53.7688,
+      "poster_path": "/hciaqGkyiSdUf3zwVt57sixrkBm.jpg",
+      "first_air_date": "1966-01-12",
+      "softcore": false,
+      "vote_average": 7.292,
+      "vote_count": 636,
+      "media_type": "tv",
+      "origin_country": [
+        "US"
+      ]
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/4QnFxk03yAn7U2ZTL5oMCCqxlPc.jpg",
+      "genre_ids": [
+        10759,
+        16,
+        18,
+        9648
+      ],
+      "id": 2098,
+      "name": "Batman: A Série Animada",
+      "original_language": "en",
+      "original_name": "Batman: The Animated Series",
+      "overview": "Jurando vingar o assassinato dos seus pais, Bruce Wayne dedica a sua vida a acabar com o crime em Gotham City como o vigilante mascarado \"Batman\".",
+      "popularity": 54.2715,
+      "poster_path": "/nmL9VZi6eTX1zhhGRUVMOycS7bx.jpg",
+      "first_air_date": "1992-09-05",
+      "softcore": false,
+      "vote_average": 8.592,
+      "vote_count": 1959,
+      "media_type": "tv",
+      "origin_country": [
+        "US"
+      ]
+    },
+    {
+      "adult": false,
+      "id": 3894,
+      "name": "Christian Bale",
+      "original_name": "Christian Bale",
+      "media_type": "person",
+      "popularity": 12.3,
+      "gender": 2,
+      "known_for_department": "Acting",
+      "profile_path": "/7Pxez9J8fuPd2Mn9kex13YALrCQ.jpg",
+      "known_for": []
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg",
+      "genre_ids": [
+        80,
+        9648,
+        53
+      ],
+      "id": 414906,
+      "title": "Batman",
+      "original_language": "en",
+      "original_title": "The Batman",
+      "overview": "Em seu segundo ano de combate ao crime, Batman descobre corrupção em Gotham City que se conecta à sua própria família enquanto enfrenta um serial killer conhecido como Charada.",
+      "popularity": 34.4977,
+      "poster_path": "/wd7b4Nv9QBHDTIjc2m7sr0IUMoh.jpg",
+      "release_date": "2022-03-01",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.7,
+      "vote_count": 13093,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/k5r2N22yTSIlLZBraf9792MK1gN.jpg",
+      "genre_ids": [
+        16,
+        10765,
+        10759,
+        10762
+      ],
+      "id": 2022,
+      "name": "O Batman",
+      "original_language": "en",
+      "original_name": "The Batman",
+      "overview": "Bruce Wayne assume o manto de Batman para combater o crime em Gotham City, enfrentando perigosos vilões enquanto aprende a lidar com sua vida dupla e suas responsabilidades como herói. Ao lado de aliados como Alfred e o jovem detetive Ethan Bennett, Batman enfrenta ameaças cada vez maiores para proteger a cidade.",
+      "popularity": 31.1009,
+      "poster_path": "/Qjwp9w0qRfW5HgIHNA7ul9wPDG.jpg",
+      "first_air_date": "2004-09-11",
+      "softcore": false,
+      "vote_average": 8.032,
+      "vote_count": 519,
+      "media_type": "tv",
+      "origin_country": [
+        "US"
+      ]
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/A8We2BSM6hJ1VWzncssnU2fFsft.jpg",
+      "genre_ids": [
+        16,
+        10759,
+        10765
+      ],
+      "id": 513,
+      "name": "Batman do Futuro",
+      "original_language": "en",
+      "original_name": "Batman Beyond",
+      "overview": "Faz anos desde que Batman foi visto pela última vez e Bruce Wayne se isola do ressurgimento do crime em Gotham. Após descobrir a identidade secreta de Bruce, o problemático adolescente Terry McGinnis veste o manto do Batman. Com Bruce supervisionando-o, Terry luta contra criminosos em uma Gotham futurista e traz esperança aos seus cidadãos.",
+      "popularity": 28.3219,
+      "poster_path": "/eZBw3lSgGVXnONV5BDhyVcD02aj.jpg",
+      "first_air_date": "1999-01-10",
+      "softcore": false,
+      "vote_average": 8.2,
+      "vote_count": 653,
+      "media_type": "tv",
+      "origin_country": [
+        "US"
+      ]
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/vTqkpDUe1DUUPcHDpcf0RT0gIQ0.jpg",
+      "genre_ids": [
+        16,
+        80,
+        10759,
+        9648
+      ],
+      "id": 125909,
+      "name": "Batman: Cruzado Encapuzado",
+      "original_language": "en",
+      "original_name": "Batman: Caped Crusader",
+      "overview": "Bem-vindos a Gotham City, o lugar onde os criminosos correm soltos e os cidadãos de bem vivem em constante estado de medo. Forjado no fogo da tragédia, o socialite bilionário Bruce Wayne se torna algo que é mais e menos do que humano: o BATMAN. Sua guerra de um homem só contra o crime atrai aliados de dentro do Dep. de Polícia e da Prefeitura, mas suas ações heroicas geram ramificações mortais.",
+      "popularity": 24.3512,
+      "poster_path": "/fwGsqQHeO7VcWiam3v2gp5HIzwj.jpg",
+      "first_air_date": "2024-08-01",
+      "softcore": false,
+      "vote_average": 7.31,
+      "vote_count": 306,
+      "media_type": "tv",
+      "origin_country": [
+        "US"
+      ]
+    }
+  ],
+  "total_pages": 12,
+  "total_results": 240
+}

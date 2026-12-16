@@ -1,0 +1,5 @@
+# Prettier expects LF; keep it on every platform.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary

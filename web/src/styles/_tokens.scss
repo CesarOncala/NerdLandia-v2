@@ -1,0 +1,30 @@
+:root {
+  --nl-brand: #800080;
+  --nl-brand-strong: #a12aa0;
+  --nl-brand-bright: #e89ae3;
+  --nl-accent: #ff4fa3;
+  --nl-bg: #0e0a13;
+  --nl-surface: #16111c;
+  --nl-surface-2: #1f1827;
+  --nl-surface-3: #2a2233;
+  --nl-border: rgb(255 255 255 / 8%);
+  --nl-border-strong: rgb(255 255 255 / 16%);
+  --nl-text: #f3eef7;
+  --nl-muted: #b3a8bf;
+  --nl-subtle: #8a7f96;
+  --nl-star: #ffc94d;
+  --nl-radius-sm: 8px;
+  --nl-radius: 14px;
+  --nl-radius-lg: 22px;
+  --nl-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+  --nl-gutter: clamp(16px, 4vw, 40px);
+  --nl-topbar-height: 64px;
+  --nl-sidebar-width: 248px;
+  --nl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --nl-status-planned: #8fb1ff;
+  --nl-status-inProgress: #ffbf5e;
+  --nl-status-completed: #5bd69b;
+  --nl-status-onHold: #b9b0c6;
+  --nl-status-dropped: #ff7a8a;
+}

@@ -1,0 +1,105 @@
+.nl-page {
+  padding: 24px var(--nl-gutter) 64px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.nl-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem);
+    font-weight: 800;
+  }
+
+  p {
+    color: var(--nl-muted);
+    margin-top: 4px;
+  }
+}
+
+.nl-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.nl-muted {
+  color: var(--nl-muted);
+}
+
+.nl-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 20px 16px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 28px 20px;
+  }
+}
+
+.nl-card {
+  background: var(--nl-surface);
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+}
+
+.nl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nl-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: var(--nl-radius-sm);
+  background: var(--nl-brand-bright);
+  color: #2b002b;
+  font-weight: 600;
+  transition: top 0.2s;
+
+  &:focus {
+    top: 12px;
+  }
+}
+
+.nl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.nl-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nl-lightbox-panel .mat-mdc-dialog-surface {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nl-lightbox-backdrop {
+  background: rgb(5 3 8 / 92%);
+}

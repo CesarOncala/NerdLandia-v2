@@ -93,6 +93,7 @@ Pontos principais:
 
 - **Erros**: sempre ProblemDetails (RFC 9457). Validação devolve 400 com `errors: { campo: [mensagens] }`; conflitos devolvem 409 com `code` (`email_taken`, `list_name_taken`, `item_already_in_list`, `favorites_cannot_be_deleted`, `list_limit_reached`, `item_limit_reached`).
 - **Catálogo**: cache com `HybridCache` (trending 30 min, detalhes 6 h, busca 10 min). Se um provedor cai, trending e busca devolvem o que os outros trouxeram; detalhes devolvem 503.
+- **Tradução**: sinopses e gêneros em inglês (IGDB e fallbacks do TMDb) são traduzidos para português pelo endpoint público `gtx` do Google Tradutor, com cache de 30 dias e no máximo 4 chamadas simultâneas. Se a tradução falhar, o texto original é mantido. É um endpoint não oficial: veja a [ADR 0005](../docs/adr/0005-machine-translation.md) e desligue com `Translation:Enabled=false` se precisar.
 - **Rede**: resiliência padrão do `Microsoft.Extensions.Http.Resilience` (10 s por tentativa) e conexão que tenta IPv4 antes de IPv6.
 - **Segurança**: JWT bearer, Identity com bloqueio após 5 tentativas, rate limiting em `/api/auth/*`, CORS para `http://localhost:4200`, container rodando como usuário não-root.
 
@@ -106,6 +107,7 @@ Pontos principais:
 | `Tmdb:ApiKey` | chave v3 do TMDb | obrigatória |
 | `Igdb:ClientId` / `Igdb:ClientSecret` | app da Twitch | obrigatórias |
 | `Igdb:TrendingPopularityType` | tipo de popularidade do IGDB usado em "em alta" | `3` (Playing) |
+| `Translation:Enabled` / `Provider` / `TargetLanguage` / `CacheDuration` | tradução automática | `true` / `GoogleGtx` / `pt` / 30 dias |
 | `CatalogCache:Trending` / `Search` / `Details` | duração do cache | `00:30:00` / `00:10:00` / `06:00:00` |
 | `Cors:AllowedOrigins` | origens do front | `["http://localhost:4200"]` |
 | `RateLimiting:Auth:PermitLimit` / `WindowSeconds` | limite em `/api/auth/*` por IP | `10` por `60` s |
@@ -116,6 +118,7 @@ Pontos principais:
 - [ADR 0002: PostgreSQL e Testcontainers](../docs/adr/0002-postgres-and-testcontainers.md)
 - [ADR 0003: Provedores de catálogo, resiliência e cache](../docs/adr/0003-catalog-providers-resilience-and-cache.md)
 - [ADR 0004: Autenticação com Identity e JWT](../docs/adr/0004-auth-jwt-identity.md)
+- [ADR 0005: Tradução automática](../docs/adr/0005-machine-translation.md)
 
 ---
 
@@ -180,6 +183,8 @@ dotnet reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetd
 See the commands in the Portuguese section. Startup migration is controlled by `Database:MigrateOnStartup` (on in Development and in compose); elsewhere apply them with `dotnet ef database update` or a migration bundle.
 
 ### Architecture and decisions
+
+English synopses and genres (IGDB, TMDb English fallbacks) are machine-translated to Portuguese through Google Translate's public `gtx` endpoint, cached for 30 days with at most 4 concurrent calls; on any failure the original text is kept and `overviewLanguage` stays `"en"`. The endpoint is unofficial and unauthenticated (it may rate-limit or change); ADR 0005 explains how to switch to the Cloud Translation API behind the same interface, and `Translation:Enabled=false` turns it off.
 
 Four projects with dependencies pointing inwards (Domain, Application, Infrastructure, Api), ProblemDetails for every error, `HybridCache` for catalog data, the standard resilience handler with an IPv4-first connect callback, Identity + JWT, rate limiting on auth endpoints and a non-root container. Details and trade-offs are in the ADRs linked above.
 

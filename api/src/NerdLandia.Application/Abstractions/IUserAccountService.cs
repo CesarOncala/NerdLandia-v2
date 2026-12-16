@@ -14,6 +14,10 @@ public interface IUserAccountService
     Task<UserDto?> FindAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<UserDto?> UpdateProfileAsync(Guid userId, string displayName, string? avatarUrl, CancellationToken cancellationToken);
+
+    /// <summary>Remembers the SteamID64 used by the user's last Steam import.</summary>
+    /// <returns><c>false</c> when the user does not exist.</returns>
+    Task<bool> SetSteamIdAsync(Guid userId, string steamId, CancellationToken cancellationToken);
 }
 
 public interface IAccessTokenIssuer

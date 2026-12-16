@@ -91,5 +91,26 @@ internal sealed class IdentityUserAccountService(UserManager<AppUser> users, Tim
         return user.ToDto();
     }
 
+    public async Task<bool> SetSteamIdAsync(Guid userId, string steamId, CancellationToken cancellationToken)
+    {
+        var user = await users.FindByIdAsync(userId.ToString());
+        if (user is null)
+        {
+            return false;
+        }
+
+        if (user.SteamId != steamId)
+        {
+            user.SteamId = steamId;
+            var result = await users.UpdateAsync(user);
+            if (!result.Succeeded)
+            {
+                throw new InvalidOperationException($"Could not save the Steam id: {string.Join("; ", result.Errors.Select(e => e.Code))}");
+            }
+        }
+
+        return true;
+    }
+
     private static ConflictException EmailTaken() => new("email_taken", "Este e-mail já está cadastrado.");
 }

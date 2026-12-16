@@ -63,6 +63,17 @@ public sealed class UserList
         return new UserList(ownerId, name, description, ListKind.Custom, now);
     }
 
+    /// <summary>Creates the "Biblioteca Steam" list (<paramref name="name"/> may carry a suffix when the user already has a list with that name).</summary>
+    public static UserList CreateSteamLibrary(Guid ownerId, string name, int existingListCount, DateTime now)
+    {
+        if (existingListCount >= ListRules.MaxListsPerUser)
+        {
+            throw new DomainConflictException("list_limit_reached", $"Você atingiu o limite de {ListRules.MaxListsPerUser} listas.");
+        }
+
+        return new UserList(ownerId, name, null, ListKind.Steam, now);
+    }
+
     public static string Normalize(string name) => name.Trim().ToUpperInvariant();
 
     public void UpdateDetails(string name, string? description, DateTime now) => ApplyDetails(name, description, now);

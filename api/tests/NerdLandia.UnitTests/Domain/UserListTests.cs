@@ -76,6 +76,23 @@ public class UserListTests
     }
 
     [Fact]
+    public void Steam_library_has_steam_kind_and_can_be_deleted()
+    {
+        var list = UserList.CreateSteamLibrary(Owner, ListRules.SteamLibraryName, 1, T0);
+
+        list.Name.ShouldBe("Biblioteca Steam");
+        list.Kind.ShouldBe(ListKind.Steam);
+        Should.NotThrow(list.EnsureCanBeDeleted);
+    }
+
+    [Fact]
+    public void Steam_library_counts_towards_the_list_limit()
+    {
+        var ex = Should.Throw<DomainConflictException>(() => UserList.CreateSteamLibrary(Owner, ListRules.SteamLibraryName, 50, T0));
+        ex.Code.ShouldBe("list_limit_reached");
+    }
+
+    [Fact]
     public void A_user_can_have_at_most_50_lists()
     {
         Should.NotThrow(() => UserList.CreateCustom(Owner, "ok", null, 49, T0));

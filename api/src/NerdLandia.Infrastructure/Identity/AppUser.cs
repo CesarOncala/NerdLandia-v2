@@ -11,5 +11,8 @@ public sealed class AppUser : IdentityUser<Guid>
 
     public DateTime CreatedAt { get; set; }
 
-    public UserDto ToDto() => new(Id, DisplayName, Email ?? string.Empty, AvatarUrl, CreatedAt);
+    /// <summary>SteamID64 resolved by the last Steam import (public data only).</summary>
+    public string? SteamId { get; set; }
+
+    public UserDto ToDto() => new(Id, DisplayName, Email ?? string.Empty, AvatarUrl, CreatedAt, SteamId);
 }

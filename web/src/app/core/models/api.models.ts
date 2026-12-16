@@ -132,6 +132,8 @@ export interface User {
   email: string;
   avatarUrl: string | null;
   createdAt: string;
+  /** SteamID64 linked by the last library import; null until the first import. */
+  steamId: string | null;
 }
 
 export interface AuthResponse {

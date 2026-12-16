@@ -176,6 +176,7 @@ describe('MockBackend (contract fake used by npm run start:mock)', () => {
     it('requires login and validates the profile', () => {
       expect(call('POST', '/me/steam/import', { profile: 'nerd' }).status).toBe(401);
       login();
+      expect((call('GET', '/me').body as { steamId: string | null }).steamId).toBeNull();
       const invalid = call('POST', '/me/steam/import', { profile: 'a b' });
       expect(invalid.status).toBe(400);
       expect((invalid.body as ProblemDetails).errors?.['profile']).toBeTruthy();
@@ -204,6 +205,9 @@ describe('MockBackend (contract fake used by npm run start:mock)', () => {
         unmatched: MOCK_STEAM_UNMATCHED,
         totalGames: MOCK_STEAM_LIBRARY.length + MOCK_STEAM_UNMATCHED,
       });
+      expect((call('GET', '/me').body as { steamId: string | null }).steamId).toBe(
+        '76561197960287930',
+      );
       const list = call('GET', `/lists/${first.listId}`).body as UserListDetails;
       expect(list).toMatchObject({ name: 'Biblioteca Steam', kind: 'steam' });
       const witcher = list.items.find((item) => item.catalogId === 'game:1942');

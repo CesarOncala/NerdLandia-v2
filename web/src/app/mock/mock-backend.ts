@@ -214,6 +214,7 @@ export class MockBackend {
         password,
         avatarUrl: null,
         createdAt: now,
+        steamId: null,
       };
       this.db.data.users.push(user);
       this.db.data.lists.push({
@@ -358,9 +359,10 @@ export class MockBackend {
     }
     list.updatedAt = now;
 
+    user.steamId = toSteamId(vanity);
     const result: SteamImportResult = {
       listId: list.id,
-      steamId: toSteamId(vanity),
+      steamId: user.steamId,
       totalGames: MOCK_STEAM_LIBRARY.length + MOCK_STEAM_UNMATCHED,
       imported,
       updated,
@@ -603,5 +605,6 @@ function cleanDescription(value: unknown): string | null {
 
 function publicUser(user: MockUser): User {
   const { password: _password, ...rest } = user;
-  return rest;
+  // Users saved by older demo builds have no steamId yet.
+  return { ...rest, steamId: rest.steamId ?? null };
 }

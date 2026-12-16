@@ -5,7 +5,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
+import { AccountService } from '../../core/api/account.service';
 import { SteamService } from '../../core/api/steam.service';
+import { AuthStore } from '../../core/auth/auth.store';
 import {
   applyProblemToForm,
   errorStatus,
@@ -13,9 +15,6 @@ import {
   toProblemDetails,
 } from '../../core/http/problem-details';
 import type { SteamImportResult } from '../../core/models/api.models';
-
-/** Remembers the last imported account so re-importing is one click. */
-export const LAST_STEAM_PROFILE_KEY = 'nl.steam-profile';
 
 export type SteamImportProblem =
   { kind: 'private' } | { kind: 'unavailable' } | { kind: 'other'; message: string };
@@ -48,12 +47,15 @@ export function describeImportError(error: unknown): SteamImportProblem | null {
 })
 export class SteamImport {
   private readonly steam = inject(SteamService);
+  private readonly account = inject(AccountService);
+  private readonly auth = inject(AuthStore);
 
   /** Emits after a successful import so the page can refresh its stats. */
   readonly imported = output<SteamImportResult>();
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    profile: [readLastProfile(), [Validators.required, Validators.maxLength(200)]],
+    // Prefilled with the account linked by the last import, so re-importing is one click.
+    profile: [this.auth.user()?.steamId ?? '', [Validators.required, Validators.maxLength(200)]],
   });
   protected readonly loading = signal(false);
   protected readonly result = signal<SteamImportResult | null>(null);
@@ -74,8 +76,8 @@ export class SteamImport {
       next: (result) => {
         this.loading.set(false);
         this.result.set(result);
-        rememberProfile(result.steamId);
         control.setValue(result.steamId);
+        this.refreshUser(result.steamId);
         this.imported.emit(result);
       },
       error: (error: unknown) => {
@@ -95,20 +97,14 @@ export class SteamImport {
       },
     });
   }
-}
 
-function readLastProfile(): string {
-  try {
-    return globalThis.localStorage?.getItem(LAST_STEAM_PROFILE_KEY) ?? '';
-  } catch {
-    return '';
-  }
-}
-
-function rememberProfile(steamId: string): void {
-  try {
-    globalThis.localStorage?.setItem(LAST_STEAM_PROFILE_KEY, steamId);
-  } catch {
-    // storage may be unavailable (private mode); remembering is optional
+  /** The import links the Steam account to the user: show it now, then reload the user from the API. */
+  private refreshUser(steamId: string): void {
+    const current = this.auth.user();
+    if (current) this.auth.updateUser({ ...current, steamId });
+    this.account.me().subscribe({
+      next: (user) => this.auth.updateUser(user),
+      error: () => undefined, // the local update above is enough to keep going
+    });
   }
 }

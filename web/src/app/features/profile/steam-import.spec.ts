@@ -1,11 +1,15 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { Subject, of, throwError } from 'rxjs';
+import { authResponse, user as baseUser } from '../../../testing/fixtures';
+import { AccountService } from '../../core/api/account.service';
 import { SteamService } from '../../core/api/steam.service';
-import type { SteamImportResult } from '../../core/models/api.models';
-import { LAST_STEAM_PROFILE_KEY, SteamImport, describeImportError } from './steam-import';
+import { AuthStore } from '../../core/auth/auth.store';
+import type { SteamImportResult, User } from '../../core/models/api.models';
+import { SteamImport, describeImportError } from './steam-import';
 
 const result: SteamImportResult = {
   listId: 'steam-list',
@@ -22,16 +26,28 @@ const httpError = (status: number, body: object = {}) =>
 describe('SteamImport', () => {
   beforeEach(() => localStorage.clear());
 
-  async function setup(importLibrary: ReturnType<typeof vi.fn>) {
+  async function setup(
+    importLibrary: ReturnType<typeof vi.fn>,
+    signedIn: Partial<User> = {},
+    me = vi.fn(() => of({ ...baseUser, ...signedIn, steamId: result.steamId })),
+  ) {
     const imported = vi.fn();
     const view = await render(SteamImport, {
-      providers: [provideRouter([]), { provide: SteamService, useValue: { importLibrary } }],
+      providers: [
+        provideRouter([]),
+        { provide: SteamService, useValue: { importLibrary } },
+        { provide: AccountService, useValue: { me } },
+      ],
       on: { imported },
+      configureTestBed: () => {
+        const session = authResponse();
+        TestBed.inject(AuthStore).signIn({ ...session, user: { ...session.user, ...signedIn } });
+      },
     });
     const user = userEvent.setup();
     const input = screen.getByLabelText(/Perfil da Steam/);
     const submit = () => user.click(screen.getByRole('button', { name: /Importar/ }));
-    return { ...view, user, input, submit, imported };
+    return { ...view, user, input, submit, imported, me };
   }
 
   it('explains what to type and requires a value', async () => {
@@ -46,7 +62,7 @@ describe('SteamImport', () => {
   it('shows a loading state, then the summary with a link to the list', async () => {
     const response = new Subject<SteamImportResult>();
     const importLibrary = vi.fn(() => response);
-    const { user, input, submit, imported, fixture } = await setup(importLibrary);
+    const { user, input, submit, imported, fixture, me } = await setup(importLibrary);
     await user.type(input, '  https://steamcommunity.com/id/nerd  ');
     await submit();
     expect(importLibrary).toHaveBeenCalledWith('https://steamcommunity.com/id/nerd');
@@ -65,15 +81,31 @@ describe('SteamImport', () => {
       '/listas/steam-list',
     );
     expect(imported).toHaveBeenCalledWith(result);
-    expect(localStorage.getItem(LAST_STEAM_PROFILE_KEY)).toBe('76561198000000001');
     expect((input as HTMLInputElement).value).toBe('76561198000000001');
+    expect(me).toHaveBeenCalledTimes(1);
+    expect(fixture.debugElement.injector.get(AuthStore).user()?.steamId).toBe('76561198000000001');
   });
 
-  it('prefills the last imported account', async () => {
-    localStorage.setItem(LAST_STEAM_PROFILE_KEY, '76561198000000001');
-    const importLibrary = vi.fn(() => of(result));
-    const { input } = await setup(importLibrary);
-    expect((input as HTMLInputElement).value).toBe('76561198000000001');
+  it('prefills the Steam account linked to the signed-in user', async () => {
+    const { input } = await setup(vi.fn(), { steamId: '76561197960287930' });
+    expect((input as HTMLInputElement).value).toBe('76561197960287930');
+  });
+
+  it('starts empty when the user has no linked Steam account', async () => {
+    const { input } = await setup(vi.fn(), { steamId: null });
+    expect((input as HTMLInputElement).value).toBe('');
+  });
+
+  it('keeps the linked account when reloading the user fails', async () => {
+    const { user, input, submit, fixture } = await setup(
+      vi.fn(() => of(result)),
+      {},
+      vi.fn(() => throwError(() => httpError(500))),
+    );
+    await user.type(input, 'nerd');
+    await submit();
+    await fixture.whenStable();
+    expect(fixture.debugElement.injector.get(AuthStore).user()?.steamId).toBe('76561198000000001');
   });
 
   it('puts 400 and 404 errors on the field', async () => {

@@ -25,7 +25,8 @@ interface CatalogItem {
   sourceId: number;
   type: MediaType;
   title: string;
-  overview: string | null;    // sinopse (pt-BR quando existir; fallback inglês)
+  overview: string | null;    // sinopse (pt-BR quando existir; fallback inglês, traduzido automaticamente)
+  overviewLanguage: string | null; // idioma final da sinopse: "pt" (original ou traduzida), "en" se a tradução falhou, null sem sinopse
   posterUrl: string | null;   // capa vertical (w500 / t_cover_big)
   backdropUrl: string | null; // banner horizontal (w1280 / t_screenshot_big ou artwork)
   releaseYear: number | null;
@@ -134,6 +135,8 @@ Regras: displayName 2 a 60 caracteres; senha com pelo menos 8 caracteres, uma le
 | GET | `/api/catalog/search?q=texto&type=all\|movie\|tv\|game&page=1` | 200 `Paged<CatalogItem>`; `q` com 2 a 100 caracteres |
 | GET | `/api/catalog/{type}/{sourceId}` | 200 `CatalogDetails`; 404 se não existir |
 | GET | `/api/catalog/{type}/{sourceId}/membership` | 200 `Membership[]` (exige login) |
+
+Textos em inglês (sinopses e gêneros do IGDB, sinopses do TMDb sem versão pt-BR) são traduzidos automaticamente para português (ver ADR 0005). Se a tradução falhar, o texto original é devolvido e `overviewLanguage` fica `"en"`; a requisição nunca falha por causa disso.
 
 Se o TMDb ou o IGDB estiverem fora do ar, `trending` e `search` devolvem só o que conseguiram (nunca 500 por causa de um provedor); `details` devolve 503 ProblemDetails.
 

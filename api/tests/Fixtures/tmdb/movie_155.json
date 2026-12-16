@@ -1,0 +1,764 @@
+{
+  "adult": false,
+  "backdrop_path": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+  "belongs_to_collection": {
+    "id": 263,
+    "name": "O Cavaleiro das Trevas: Coleção",
+    "poster_path": "/8MVxLLn4MSA3pKsWtrmz3a5hwb5.jpg",
+    "backdrop_path": "/xyhrCEdB4XRkelfVsqXeUZ6rLHi.jpg"
+  },
+  "budget": 185000000,
+  "genres": [
+    {
+      "id": 28,
+      "name": "Ação"
+    },
+    {
+      "id": 53,
+      "name": "Thriller"
+    },
+    {
+      "id": 80,
+      "name": "Crime"
+    }
+  ],
+  "homepage": "",
+  "id": 155,
+  "imdb_id": "tt0468569",
+  "origin_country": [
+    "US"
+  ],
+  "original_language": "en",
+  "original_title": "The Dark Knight",
+  "overview": "Após dois anos desde o surgimento do Batman, os criminosos de Gotham City têm muito o que temer. Com a ajuda do tenente James Gordon e do promotor público Harvey Dent, Batman luta contra o crime organizado. Acuados com o combate, os chefes do crime aceitam a proposta feita pelo Coringa e o contratam para combater o Homem-Morcego.",
+  "popularity": 58.7152,
+  "poster_path": "/dutnVGV9ljCZh84bkTE1TVZ4s4Y.jpg",
+  "production_companies": [
+    {
+      "id": 174,
+      "logo_path": "/zhD3hhtKB5qyv7ZeL4uLpNxgMVU.png",
+      "name": "Warner Bros. Pictures",
+      "origin_country": "US"
+    },
+    {
+      "id": 923,
+      "logo_path": "/5UQsZrfbfG2dYJbx8DxfoTr2Bvu.png",
+      "name": "Legendary Pictures",
+      "origin_country": "US"
+    },
+    {
+      "id": 9996,
+      "logo_path": "/3tvBqYsBhxWeHlu62SIJ1el93O7.png",
+      "name": "Syncopy",
+      "origin_country": "GB"
+    },
+    {
+      "id": 429,
+      "logo_path": "/4Y00XuSMuP1gimd0jP6JT57QbCI.png",
+      "name": "DC",
+      "origin_country": "US"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "GB",
+      "name": "United Kingdom"
+    },
+    {
+      "iso_3166_1": "US",
+      "name": "United States"
+    }
+  ],
+  "release_date": "2008-07-16",
+  "revenue": 1008480529,
+  "runtime": 152,
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "English",
+      "iso_639_1": "en",
+      "name": "English"
+    },
+    {
+      "english_name": "Chinese",
+      "iso_639_1": "zh",
+      "name": "汉语"
+    }
+  ],
+  "status": "Released",
+  "tagline": "Bem-vindo ao mundo sem regras.",
+  "title": "Batman: O Cavaleiro das Trevas",
+  "video": false,
+  "vote_average": 8.542,
+  "vote_count": 37690,
+  "videos": {
+    "results": [
+      {
+        "iso_639_1": "pt",
+        "iso_3166_1": "BR",
+        "name": "Batman: O Cavaleiro das Trevas - Trailer Legendado",
+        "key": "Q0z1hbm7ahw",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": false,
+        "id": "5f1a9e3c0e0a26003a6a1c55",
+        "published_at": "2020-07-24T10:00:00.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Car Chase Scene",
+        "key": "bS8TNDFBAHE",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Clip",
+        "official": true,
+        "id": "68cf7726519f725d68cc32aa",
+        "published_at": "2025-09-19T15:17:23.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Batman INTERROGATES The Joker - Movie Clip",
+        "key": "co2bs_OjLG8",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Clip",
+        "official": true,
+        "id": "68c9cc925cf6bd264f8050cb",
+        "published_at": "2025-09-16T14:01:08.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "DC Super Scenes: The Hero Gotham Deserves",
+        "key": "7pVaGNOp5Vc",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Clip",
+        "official": true,
+        "id": "67724cad77e2b6d47892934e",
+        "published_at": "2024-12-28T17:00:09.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Batman Becomes the Villain Clip",
+        "key": "QEBCT-Lsh-A",
+        "site": "YouTube",
+        "size": 720,
+        "type": "Clip",
+        "official": true,
+        "id": "621efa377719d7006da0d9ae",
+        "published_at": "2022-03-02T01:00:52.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "The Joker Visits Gotham Hospital Clip",
+        "key": "sW7Ihg_o5E8",
+        "site": "YouTube",
+        "size": 720,
+        "type": "Clip",
+        "official": true,
+        "id": "62298d26d34eb3006d44adba",
+        "published_at": "2022-02-09T01:00:22.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Best Joker Scenes in The Dark Knight",
+        "key": "lNLmk7CPtOw",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Featurette",
+        "official": true,
+        "id": "62298d72069f0e001d9e8866",
+        "published_at": "2020-11-21T17:00:04.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Original Theatrical Trailer",
+        "key": "_PZpmTj1Q8Q",
+        "site": "YouTube",
+        "size": 360,
+        "type": "Trailer",
+        "official": true,
+        "id": "67a551884501b2f23366fbe3",
+        "published_at": "2014-07-09T00:14:49.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "The Joker's Interrogation Clip",
+        "key": "_XGnc0rz_Nc",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Clip",
+        "official": true,
+        "id": "622990876e938a004560133f",
+        "published_at": "2013-09-20T00:55:38.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Harvey Dent and The Joker Clip",
+        "key": "O4Ytmpb-ReQ",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Clip",
+        "official": true,
+        "id": "62299039498ef9006d13291c",
+        "published_at": "2013-09-20T00:55:11.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Mr. Reese's Plan Clip",
+        "key": "7zJ0DLJmXl8",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Clip",
+        "official": true,
+        "id": "62298ffd770700006e2e5ef1",
+        "published_at": "2013-09-20T00:54:42.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Trailer",
+        "key": "LDG9bisJEaI",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true,
+        "id": "699cf9210018171c160e5bd5",
+        "published_at": "2013-07-26T21:43:57.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Trailer 3",
+        "key": "jXAYAN6jO5k",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true,
+        "id": "6908680dddefc508ce5986b9",
+        "published_at": "2013-02-20T22:59:07.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Trailer 2",
+        "key": "TQfATDZY5Y4",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true,
+        "id": "69086797a59b14879f598620",
+        "published_at": "2013-02-20T22:32:07.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Trailer",
+        "key": "kmJLuwP3MbY",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true,
+        "id": "58f284f49251413da7003225",
+        "published_at": "2011-04-01T22:34:24.000Z"
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Vimeo trailer",
+        "key": "123456",
+        "site": "Vimeo",
+        "size": 1080,
+        "type": "Trailer",
+        "official": false,
+        "id": "vimeo1",
+        "published_at": "2010-01-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "images": {
+    "backdrops": [
+      {
+        "aspect_ratio": 1.777,
+        "height": 2080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+        "vote_average": 5.928,
+        "vote_count": 42,
+        "width": 3697
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 2160,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/dqK9Hag1054tghRQSqLSfrkvQnA.jpg",
+        "vote_average": 5.928,
+        "vote_count": 28,
+        "width": 3840
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/6SfX1p5G4EEEDnEulFJeSxgbtSV.jpg",
+        "vote_average": 5.778,
+        "vote_count": 10,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 900,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/x5f2uTfw0Pqc5QI4ch5AHICee2o.jpg",
+        "vote_average": 5.682,
+        "vote_count": 11,
+        "width": 1600
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
+        "vote_average": 5.466,
+        "vote_count": 44,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/6fA9nie4ROlkyZAUlgKNjGNCbHG.jpg",
+        "vote_average": 5.456,
+        "vote_count": 24,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/pbEkjhdfP7yuDcMB78YEZwgD4IN.jpg",
+        "vote_average": 5.25,
+        "vote_count": 14,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/oOv2oUXcAaNXakRqUPxYq5lJURz.jpg",
+        "vote_average": 5.25,
+        "vote_count": 32,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/plDp52MirFHc2PMJRMNWoG0kfr3.jpg",
+        "vote_average": 5.25,
+        "vote_count": 16,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/enNubozHn9pXi0ycTVYUWfpHZm.jpg",
+        "vote_average": 4.97,
+        "vote_count": 17,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/hkBaDkMWbLaf8B1lsWsKX7Ew3Xq.jpg",
+        "vote_average": 4.884,
+        "vote_count": 13,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.778,
+        "height": 1080,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/pjyzrh1bdv1UTpDRHvM850TJAmT.jpg",
+        "vote_average": 4.818,
+        "vote_count": 11,
+        "width": 1920
+      },
+      {
+        "aspect_ratio": 1.777,
+        "height": 1677,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/qejZvo4zzL6KQ74h2IVnfGDbeQj.jpg",
+        "vote_average": 4.722,
+        "vote_count": 9,
+        "width": 2980
+      },
+      {
+        "aspect_ratio": 1.777,
+        "height": 1436,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/vRTuvuTiJR5FrmPak2IMoeHbFmU.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 2552
+      }
+    ],
+    "posters": [
+      {
+        "aspect_ratio": 0.667,
+        "height": 1500,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+        "vote_average": 6.102,
+        "vote_count": 78,
+        "width": 1000
+      },
+      {
+        "aspect_ratio": 0.71,
+        "height": 2815,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/r3UKPGdQC5mPiA9bE9otM9CN4lW.jpg",
+        "vote_average": 5.53,
+        "vote_count": 17,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/pKKvCaL1TPTVtbI6EeliyND3api.jpg",
+        "vote_average": 5.25,
+        "vote_count": 38,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/vGYJRor3pCyjbaCpJKC39MpJhIT.jpg",
+        "vote_average": 5.0,
+        "vote_count": 19,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/eP5NL7ZlGoW9tE9qnCdHpOLH1Ke.jpg",
+        "vote_average": 4.854,
+        "vote_count": 24,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 1863,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/2Pf0Dtw6P9CWshK6GYVXmmq9NFS.jpg",
+        "vote_average": 4.79,
+        "vote_count": 31,
+        "width": 1242
+      },
+      {
+        "aspect_ratio": 0.668,
+        "height": 1123,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/25cE7rTmSWVoRbBWTqIHAcvCtlK.jpg",
+        "vote_average": 4.572,
+        "vote_count": 28,
+        "width": 750
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 1500,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/lvNjH1zyN1w3FYkO8ZZJsICKpgN.jpg",
+        "vote_average": 3.954,
+        "vote_count": 11,
+        "width": 1000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 3000,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/eMaH8xS0vXae1jm1Ry0S3yRBEhM.jpg",
+        "vote_average": 3.334,
+        "vote_count": 3,
+        "width": 2000
+      },
+      {
+        "aspect_ratio": 0.675,
+        "height": 1500,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/fHPoD68rQTXoZKrbJJHybNBhSua.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 1013
+      },
+      {
+        "aspect_ratio": 0.675,
+        "height": 1500,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/mXk8wKwZRt5lvOdH7u09ezzvF2x.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 1013
+      },
+      {
+        "aspect_ratio": 0.701,
+        "height": 1426,
+        "iso_3166_1": null,
+        "iso_639_1": null,
+        "file_path": "/6lHRQMNz0L4tRLboJdkp27FbJGJ.jpg",
+        "vote_average": 3.334,
+        "vote_count": 2,
+        "width": 1000
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 1830,
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "file_path": "/sMP7TkKBZXtko9NLg52tx5aDxXb.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 1220
+      },
+      {
+        "aspect_ratio": 0.667,
+        "height": 1200,
+        "iso_3166_1": "BR",
+        "iso_639_1": "pt",
+        "file_path": "/dutnVGV9ljCZh84bkTE1TVZ4s4Y.jpg",
+        "vote_average": 3.334,
+        "vote_count": 1,
+        "width": 800
+      }
+    ]
+  },
+  "similar": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/eV6Yn7YdFwQ6JT5JfWKv5Kld4kZ.jpg",
+        "genre_ids": [
+          878,
+          28,
+          12
+        ],
+        "id": 3632,
+        "title": "Flash Gordon: No Planeta Mongo",
+        "original_language": "en",
+        "original_title": "Flash Gordon",
+        "overview": "Flash Gordon, Dale Arden e Dr. Alexis Zarkov visitam o planeta Mongo para frustrar os planos malignos do Imperador Ming, o Impiedoso, que colocou seu planeta em rota de colisão com a Terra.",
+        "popularity": 1.927,
+        "poster_path": "/9MPf3bzsw1EtUjlXUGArFD80Y9q.jpg",
+        "release_date": "1936-04-06",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.39,
+        "vote_count": 50
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          16,
+          878,
+          28,
+          12
+        ],
+        "id": 3679,
+        "title": "Flash Gordon: The Greatest Adventure of All",
+        "original_language": "en",
+        "original_title": "Flash Gordon: The Greatest Adventure of All",
+        "overview": "",
+        "popularity": 0.8161,
+        "poster_path": "/5mV8lDgG1C92W9Bcp9b7WJ0y5l1.jpg",
+        "release_date": "1982-07-16",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.423,
+        "vote_count": 13
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          18,
+          80
+        ],
+        "id": 652330,
+        "title": "Wrong Night Stand",
+        "original_language": "en",
+        "original_title": "Wrong Night Stand",
+        "overview": "",
+        "popularity": 0.3471,
+        "poster_path": "/ubaJ4SPTRfZeYOQAbMzTm9cFWvO.jpg",
+        "release_date": "2018-12-06",
+        "softcore": false,
+        "video": false,
+        "vote_average": 4.0,
+        "vote_count": 2
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/gJXt3gMz4EF39mdyhvy5EsXdiPk.jpg",
+        "genre_ids": [
+          28,
+          12,
+          35,
+          14,
+          878
+        ],
+        "id": 2436,
+        "title": "Double Dragon",
+        "original_language": "en",
+        "original_title": "Double Dragon",
+        "overview": "No ano de 2007, Los Angeles está arrasada após um violento terremoto. As ruas da cidade servem de palco para as disputas de gangues rivais que tentam dominar a região ou bairros inteiros. O nome da cidade muda para New Angeles. Áreas da nova cidade estão inundadas e arrasadas. Dois irmãos, Jimmy e Billy, especialistas em artes marciais, recebem a missão de guardar a metade de um antigo medalhão chinês, que quando completo pode dar incríveis poderes ao seu dono. A outra metade caiu nas mãos de Koga Shuko, um chefão do submundo do crime, que sonha em dominar todos. Ele não mede esforços para conseguir juntar as duas partes.",
+        "popularity": 2.1593,
+        "poster_path": "/hzFav3ZEpq6MwqVw9wyV5Eu72IF.jpg",
+        "release_date": "1994-11-04",
+        "softcore": false,
+        "video": false,
+        "vote_average": 4.591,
+        "vote_count": 408
+      }
+    ],
+    "total_pages": 1001,
+    "total_results": 20001
+  },
+  "recommendations": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/rhc7OF7tC9HPu0X8DBKQJzaGRbu.jpg",
+        "genre_ids": [
+          14,
+          28,
+          80
+        ],
+        "id": 268,
+        "title": "Batman",
+        "original_language": "en",
+        "original_title": "Batman",
+        "overview": "Em Gotham City o milionário Bruce Wayne, que quando jovem teve os pais assassinados por bandidos, resolve combater o crime como Batman, o Homem-Morcego. Mas chega o dia em que o vilão Coringa decide dominar a cidade e se torna um grande desafio para o super-herói.",
+        "popularity": 13.5353,
+        "poster_path": "/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg",
+        "release_date": "1989-06-21",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.237,
+        "vote_count": 9030,
+        "media_type": "movie"
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/c3OHQncTAnKFhdOTX7D3LTW6son.jpg",
+        "genre_ids": [
+          28,
+          80,
+          53
+        ],
+        "id": 49026,
+        "title": "Batman: O Cavaleiro das Trevas Ressurge",
+        "original_language": "en",
+        "original_title": "The Dark Knight Rises",
+        "overview": "Após ser culpado pela morte de Harvey Dent e passar de herói a vilão, Batman desaparece. As coisas mudam com a chegada de uma ladra misteriosa, a Mulher-Gato, e Bane, um terrorista mascarado, que fazem Batman abandonar seu exílio forçado.",
+        "popularity": 21.8926,
+        "poster_path": "/j4z01cnbTCaVX69bik1612pSuH6.jpg",
+        "release_date": "2012-07-17",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.802,
+        "vote_count": 25512,
+        "media_type": "movie"
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/9IIBboV7MCT0bTxzXHmWK1Hq558.jpg",
+        "genre_ids": [
+          18,
+          80,
+          28
+        ],
+        "id": 272,
+        "title": "Batman Begins",
+        "original_language": "en",
+        "original_title": "Batman Begins",
+        "overview": "Marcado pelo assassinato de seus pais quando ainda era criança, o milionário Bruce Wayne decide viajar pelo mundo em busca de encontrar meios que lhe permitam combater a injustiça e provocar medo em seus adversários. Após retornar a Gotham City, sua cidade-natal, ele idealiza seu alter-ego: Batman, um justiceiro mascarado que usa força, inteligência e um arsenal tecnológico para combater o crime.",
+        "popularity": 21.8177,
+        "poster_path": "/7EyhcdfiLtH0xa6CZkyYuoWL2GJ.jpg",
+        "release_date": "2005-06-10",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.735,
+        "vote_count": 23717,
+        "media_type": "movie"
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg",
+        "genre_ids": [
+          80,
+          9648,
+          53
+        ],
+        "id": 414906,
+        "title": "Batman",
+        "original_language": "en",
+        "original_title": "The Batman",
+        "overview": "Em seu segundo ano de combate ao crime, Batman descobre corrupção em Gotham City que se conecta à sua própria família enquanto enfrenta um serial killer conhecido como Charada.",
+        "popularity": 34.4977,
+        "poster_path": "/wd7b4Nv9QBHDTIjc2m7sr0IUMoh.jpg",
+        "release_date": "2022-03-01",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.676,
+        "vote_count": 13094,
+        "media_type": "movie"
+      }
+    ],
+    "total_pages": 18,
+    "total_results": 341
+  }
+}

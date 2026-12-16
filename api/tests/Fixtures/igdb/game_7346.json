@@ -1,0 +1,455 @@
+[
+  {
+    "id": 7346,
+    "artworks": [
+      {
+        "id": 3477,
+        "image_id": "ak6iozckwj322sjmxqd4"
+      },
+      {
+        "id": 172454,
+        "image_id": "ar3p2e"
+      },
+      {
+        "id": 172453,
+        "image_id": "ar3p2d"
+      },
+      {
+        "id": 172452,
+        "image_id": "ar3p2c"
+      },
+      {
+        "id": 3472,
+        "image_id": "k1ufoamwo9mdzy9ooztf"
+      },
+      {
+        "id": 3469,
+        "image_id": "ll6ilc4n3v6gfbyyx2ke"
+      },
+      {
+        "id": 3478,
+        "image_id": "mde1inns4fkt8od3mj1v"
+      },
+      {
+        "id": 6227,
+        "image_id": "ar4sz"
+      },
+      {
+        "id": 3473,
+        "image_id": "ughxzpluismu7k95wqt9"
+      },
+      {
+        "id": 3471,
+        "image_id": "suaatem3vuyfxs3qxfwk"
+      },
+      {
+        "id": 3470,
+        "image_id": "fgubhnuapjmdbxwqxhsq"
+      },
+      {
+        "id": 3476,
+        "image_id": "qga6lt8evrh5c82lwcmp"
+      },
+      {
+        "id": 6229,
+        "image_id": "ar4t1"
+      }
+    ],
+    "cover": {
+      "id": 172453,
+      "image_id": "co3p2d"
+    },
+    "first_release_date": 1488499200,
+    "genres": [
+      {
+        "id": 9,
+        "name": "Puzzle"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "involved_companies": [
+      {
+        "id": 200269,
+        "company": {
+          "id": 1119,
+          "logo": {
+            "id": 6398,
+            "image_id": "cl4xq"
+          },
+          "name": "Monolith Soft"
+        },
+        "developer": false,
+        "publisher": false
+      },
+      {
+        "id": 200267,
+        "company": {
+          "id": 70,
+          "logo": {
+            "id": 10782,
+            "image_id": "cl8bi"
+          },
+          "name": "Nintendo"
+        },
+        "developer": false,
+        "publisher": true
+      },
+      {
+        "id": 200268,
+        "company": {
+          "id": 45209,
+          "logo": {
+            "id": 10825,
+            "image_id": "cl8cp"
+          },
+          "name": "Nintendo EPD Production Group No. 3"
+        },
+        "developer": true,
+        "publisher": false
+      }
+    ],
+    "name": "The Legend of Zelda: Breath of the Wild",
+    "platforms": [
+      {
+        "id": 41,
+        "abbreviation": "WiiU",
+        "name": "Wii U"
+      },
+      {
+        "id": 130,
+        "abbreviation": "Switch",
+        "name": "Nintendo Switch"
+      }
+    ],
+    "screenshots": [
+      {
+        "id": 957969,
+        "image_id": "sckj69"
+      },
+      {
+        "id": 957970,
+        "image_id": "sckj6a"
+      },
+      {
+        "id": 957973,
+        "image_id": "sckj6d"
+      },
+      {
+        "id": 957975,
+        "image_id": "sckj6f"
+      },
+      {
+        "id": 957977,
+        "image_id": "sckj6h"
+      },
+      {
+        "id": 957971,
+        "image_id": "sckj6b"
+      },
+      {
+        "id": 957972,
+        "image_id": "sckj6c"
+      },
+      {
+        "id": 957974,
+        "image_id": "sckj6e"
+      },
+      {
+        "id": 957976,
+        "image_id": "sckj6g"
+      }
+    ],
+    "similar_games": [
+      {
+        "id": 119388,
+        "artworks": [
+          {
+            "id": 168629,
+            "image_id": "ar3m45"
+          },
+          {
+            "id": 168631,
+            "image_id": "ar3m47"
+          }
+        ],
+        "cover": {
+          "id": 274264,
+          "image_id": "co5vmg"
+        },
+        "first_release_date": 1683849600,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "name": "The Legend of Zelda: Tears of the Kingdom",
+        "screenshots": [
+          {
+            "id": 498356,
+            "image_id": "scaoj8"
+          },
+          {
+            "id": 498357,
+            "image_id": "scaoj9"
+          }
+        ],
+        "summary": "An epic adventure across the land and skies of Hyrule awaits in The Legend of Zelda: Tears of the Kingdom for Nintendo Switch. The adventure is yours to create in a world fueled by your imagination.\n\nIn this sequel to The Legend of Zelda: Breath of the Wild, you'll decide your own path through the sprawling landscapes of Hyrule and the mysterious islands floating in the vast skies above. Can you harness the power of Link's new abilities to fight back against the malevolent forces that threaten the kingdom?",
+        "total_rating": 94.10024503982598
+      },
+      {
+        "id": 1036,
+        "artworks": [
+          {
+            "id": 3527,
+            "image_id": "pum1hhyek2f9uyrpkwqf"
+          },
+          {
+            "id": 68162,
+            "image_id": "ar1gle"
+          }
+        ],
+        "cover": {
+          "id": 169555,
+          "image_id": "co3mtv"
+        },
+        "first_release_date": 1165017600,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "name": "The Legend of Zelda: Twilight Princess",
+        "screenshots": [
+          {
+            "id": 953841,
+            "image_id": "sckfzl"
+          },
+          {
+            "id": 953832,
+            "image_id": "sckfzc"
+          }
+        ],
+        "summary": "The Legend of Zelda: Twilight Princess is the last Zelda game for GameCube, it was highly anticipated by many members of the gaming community and was regarded as finally fulfilling the dreams of those who wanted a much more realistic and mature game than the ones before. The art is similar to the naturalistic style of Ocarina of Time, rather than the cel-shaded look of The Wind Waker. The main adventure takes place in several provinces with dungeons and temples. New to this game is the ability for Link to transform into a Wolf when entering the Twilight. As a wolf, Link can use his senses to solve puzzles and get past obstacles, he can also dig holes to find hearts and rupees. Twilight Princess has received universal acclaim from reviewers and journalists, who cited it as the greatest Zelda game of all time.",
+        "total_rating": 90.7657620329608
+      },
+      {
+        "id": 11156,
+        "artworks": [
+          {
+            "id": 222897,
+            "image_id": "ar4rzl"
+          },
+          {
+            "id": 222899,
+            "image_id": "ar4rzn"
+          }
+        ],
+        "cover": {
+          "id": 133030,
+          "image_id": "co2una"
+        },
+        "first_release_date": 1488240000,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Shooter"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "name": "Horizon Zero Dawn",
+        "screenshots": [
+          {
+            "id": 10701,
+            "image_id": "o7ehlmbjcvkeeltwreeg"
+          },
+          {
+            "id": 10702,
+            "image_id": "gdc15kvjedin5c4v6cce"
+          }
+        ],
+        "summary": "Welcome to a vibrant world rich with the beauty of nature – but inhabited by awe-inspiring, highly advanced machines. As a young machine hunter named Aloy, you must unravel the mysteries of this world and find your own destiny.",
+        "total_rating": 88.05641604747096
+      },
+      {
+        "id": 2909,
+        "artworks": [
+          {
+            "id": 3463,
+            "image_id": "worc0tmqtks4kzhjprty"
+          },
+          {
+            "id": 3462,
+            "image_id": "wbn4j8bf4kupem0us2vn"
+          }
+        ],
+        "cover": {
+          "id": 172387,
+          "image_id": "co3p0j"
+        },
+        "first_release_date": 1385078400,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "name": "The Legend of Zelda: A Link Between Worlds",
+        "screenshots": [
+          {
+            "id": 957563,
+            "image_id": "sckiuz"
+          },
+          {
+            "id": 957564,
+            "image_id": "sckiv0"
+          }
+        ],
+        "summary": "The Legend of Zelda: A Link Between Worlds is the first Zelda game made exclusively for the Nintendo 3DS. It is an indirect sequel to A Link to the Past with the same version of Hyrule but with new characters and gameplay elements. Unlike the series' tradition, many areas of the world are accessible from the beginning of the game and the dungeons can be visited in any order. Puzzles are encountered not only in dungeons but also in the open world, a part of them revolves around the game's 3D visual effect. The 3DS touch-screen display shows the world, dungeon or map depending on where you are.",
+        "total_rating": 89.83285925313325
+      }
+    ],
+    "storyline": "Link is awakened in a room by a voice calling him and learns that he has been asleep for 100 years after failing to stop a monster called Calamity Ganon. Although the monster is being held in Hyrule Castle by Princess Zelda, Calamity Ganon's power continues to grow and if not stopped he will eventually break free with enough power to destroy the entire world. Link embarks on his quest to defeat Calamity Ganon and save Hyrule and Zelda.",
+    "summary": "The Legend of Zelda: Breath of the Wild is the first 3D open-world game in the Zelda series. Link can travel anywhere and be equipped with weapons and armor found throughout the world to grant him various bonuses. Unlike many games in the series, Breath of the Wild does not impose a specific order in which quests or dungeons must be completed. While the game still has environmental obstacles such as weather effects, inhospitable lands, or powerful enemies, many of them can be overcome using the right method. A lot of critics ranked Breath of the Wild as one of the best video games of all time.",
+    "themes": [
+      {
+        "id": 1,
+        "name": "Action"
+      },
+      {
+        "id": 17,
+        "name": "Fantasy"
+      },
+      {
+        "id": 18,
+        "name": "Science fiction"
+      },
+      {
+        "id": 33,
+        "name": "Sandbox"
+      },
+      {
+        "id": 38,
+        "name": "Open world"
+      }
+    ],
+    "total_rating": 95.04099625034794,
+    "videos": [
+      {
+        "id": 11648,
+        "name": "Trailer",
+        "video_id": "zw47_q9wbBE"
+      },
+      {
+        "id": 2613,
+        "name": "Trailer",
+        "video_id": "Z6BeAtdoELY"
+      },
+      {
+        "id": 8544,
+        "name": "Trailer",
+        "video_id": "1rPxiXXxftE"
+      },
+      {
+        "id": 11112,
+        "name": "Trailer",
+        "video_id": "vDFZIUdo764"
+      },
+      {
+        "id": 45597,
+        "name": "Gameplay Video",
+        "video_id": "Ze05xdORvYs"
+      },
+      {
+        "id": 45596,
+        "name": "Game Intro",
+        "video_id": "WXnHc8BkZO4"
+      },
+      {
+        "id": 142236,
+        "name": "TGA 2014 Gameplay Video",
+        "video_id": "ypR03D1nISA"
+      },
+      {
+        "id": 143050,
+        "name": "TGA 2016 Gameplay Video",
+        "video_id": "b86D9cZPOw0"
+      }
+    ],
+    "websites": [
+      {
+        "id": 169669,
+        "url": "https://twitter.com/NintendoAmerica",
+        "type": 5
+      },
+      {
+        "id": 806934,
+        "url": "https://www.nintendo.com/games/detail/the-legend-of-zelda-breath-of-the-wild-switch/",
+        "type": 24
+      },
+      {
+        "id": 12646,
+        "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+        "type": 3
+      },
+      {
+        "id": 12644,
+        "url": "http://www.zelda.com/breath-of-the-wild/",
+        "type": 1
+      },
+      {
+        "id": 169668,
+        "url": "https://www.facebook.com/Nintendo",
+        "type": 4
+      },
+      {
+        "id": 169670,
+        "url": "https://www.instagram.com/nintendo",
+        "type": 8
+      },
+      {
+        "id": 169667,
+        "url": "https://www.youtube.com/nintendo",
+        "type": 9
+      },
+      {
+        "id": 513195,
+        "url": "https://www.twitch.tv/directory/game/The%20Legend%20of%20Zelda:%20Breath%20of%20the%20Wild",
+        "type": 6
+      },
+      {
+        "id": 65034,
+        "url": "https://www.reddit.com/r/Breath_of_the_Wild",
+        "type": 14
+      },
+      {
+        "id": 597191,
+        "url": "https://zeldawiki.wiki/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+        "type": 2
+      }
+    ]
+  }
+]

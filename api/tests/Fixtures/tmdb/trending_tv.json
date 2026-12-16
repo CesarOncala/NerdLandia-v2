@@ -1,0 +1,146 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/5cVCYkEhGyRCO7VuBttPY1q8BVl.jpg",
+      "genre_ids": [
+        10759,
+        80
+      ],
+      "id": 337372,
+      "origin_country": [
+        "TR"
+      ],
+      "original_language": "tr",
+      "original_name": "Eşref Tek",
+      "overview": "",
+      "popularity": 1959.3163,
+      "poster_path": "/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg",
+      "first_air_date": "2026-12-15",
+      "softcore": false,
+      "name": "Eşref Tek",
+      "vote_average": 9.2,
+      "vote_count": 30,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/sBozS6tNw3g3yLXv7xQVKQjza2Z.jpg",
+      "genre_ids": [
+        18
+      ],
+      "id": 256726,
+      "origin_country": [
+        "KR"
+      ],
+      "original_language": "ko",
+      "original_name": "천천히 강렬하게",
+      "overview": "O mundo do entretenimento coreano manteve as luzes acesas e o sonho vivo mesmo diante de obstáculos. Aqui, todos querem alcançar a glória.",
+      "popularity": 69.3038,
+      "poster_path": "/s1GE1D1xccQMhPVfhlCP87CbuQa.jpg",
+      "first_air_date": "2026-12-11",
+      "softcore": false,
+      "name": "O Espetáculo Vai Começar",
+      "vote_average": 7.8,
+      "vote_count": 15,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/qjHOXzsHcsuZBgdlcKiJzHXKGmx.jpg",
+      "genre_ids": [
+        80,
+        9648,
+        10765,
+        18
+      ],
+      "id": 64840,
+      "origin_country": [
+        "KR"
+      ],
+      "original_language": "ko",
+      "original_name": "시그널",
+      "overview": "Detetives do presente e um detetive do passado se comunicam através de walkie-talkie para resolver um caso não solucionado há muito tempo.",
+      "popularity": 46.9858,
+      "poster_path": "/xURGDl0GdHVdoKbxwh3HmZKPilR.jpg",
+      "first_air_date": "2016-01-22",
+      "softcore": false,
+      "name": "Signal",
+      "vote_average": 8.1,
+      "vote_count": 219,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/vcpj6rRDS93ImHCLPY8bwBuFGjR.jpg",
+      "genre_ids": [
+        80,
+        18,
+        9648
+      ],
+      "id": 259909,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Dexter: Resurrection",
+      "overview": "Dexter Morgan acorda do coma e vai para Nova Iorque, determinado a encontrar Harrison e consertar as coisas, mas quando Angel Batista da Miami Metro chega com perguntas, Dexter percebe que seu passado está mais próximo do que nunca.",
+      "popularity": 92.4623,
+      "poster_path": "/wnQ99OpwyVUxRZbfeqhNE1aab6h.jpg",
+      "first_air_date": "2025-07-13",
+      "softcore": false,
+      "name": "Dexter: Ressurreição",
+      "vote_average": 8.546,
+      "vote_count": 822,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/rKL1oWbuC1rfMCg6sSsWlqHPPem.jpg",
+      "genre_ids": [
+        18
+      ],
+      "id": 250670,
+      "origin_country": [
+        "DE"
+      ],
+      "original_language": "de",
+      "original_name": "Maxton Hall – Die Welt zwischen uns",
+      "overview": "Quando Ruby testemunha, sem querer, um segredo explosivo na escola particular de Maxton Hall, o arrogante e milionário herdeiro James Beaufort tem que lidar, para seu desgosto, com a perspicaz estudante bolsista, e está determinado a silenciar Ruby. A apaixonada troca de insultos entre eles surpreendentemente acende uma faísca...",
+      "popularity": 42.3638,
+      "poster_path": "/vTZ7BZfySG7yL05q6mLKnrkz0YM.jpg",
+      "first_air_date": "2024-05-09",
+      "softcore": false,
+      "name": "Maxton Hall - O Mundo Entre Nós",
+      "vote_average": 8.3,
+      "vote_count": 703,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/6EErKOKJ8HFLcSzYWDFUiNwb4m.jpg",
+      "genre_ids": [
+        18,
+        80
+      ],
+      "id": 336108,
+      "origin_country": [
+        "BR"
+      ],
+      "original_language": "pt",
+      "original_name": "Rauls",
+      "overview": "Cansado do perrengue e afundado em dívidas familiares, Gabriel é tentado pelo estilo de vida dos Rauls, uma galera jovem que comete crimes digitais.",
+      "popularity": 65.9672,
+      "poster_path": "/m25iRuAwxnYTEBVdOH1h5c2V0gg.jpg",
+      "first_air_date": "2026-12-09",
+      "softcore": false,
+      "name": "Rauls",
+      "vote_average": 5.9,
+      "vote_count": 11,
+      "media_type": "tv"
+    }
+  ],
+  "total_pages": 500,
+  "total_results": 10000
+}

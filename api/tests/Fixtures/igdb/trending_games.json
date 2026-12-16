@@ -1,0 +1,316 @@
+[
+  {
+    "id": 121,
+    "artworks": [
+      {
+        "id": 140432,
+        "image_id": "ar30cw"
+      },
+      {
+        "id": 140431,
+        "image_id": "ar30cv"
+      },
+      {
+        "id": 253735,
+        "image_id": "ar5fs7"
+      }
+    ],
+    "cover": {
+      "id": 475898,
+      "image_id": "coa77e"
+    },
+    "first_release_date": 1321574400,
+    "genres": [
+      {
+        "id": 13,
+        "name": "Simulator"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      },
+      {
+        "id": 32,
+        "name": "Indie"
+      }
+    ],
+    "name": "Minecraft: Java Edition",
+    "screenshots": [
+      {
+        "id": 390203,
+        "image_id": "sc8d2z"
+      },
+      {
+        "id": 390204,
+        "image_id": "sc8d30"
+      },
+      {
+        "id": 390206,
+        "image_id": "sc8d32"
+      }
+    ],
+    "summary": "Minecraft focuses on allowing the player to explore, interact with, and modify a dynamically generated map made of one-cubic-meter-sized blocks. In addition to blocks, the environment features plants, mobs, and items. Some activities in the game include mining for ore, fighting hostile mobs, and crafting new blocks and tools by gathering various resources found in the game. The game's open-ended model allows players to create structures, creations, and artwork on various multiplayer servers or their single-player maps. Other features include redstone circuits for logic computations and remote actions, minecarts and tracks, and a mysterious underworld called the Nether. A designated but completely optional goal of the game is to travel to a dimension called the End, and defeat the ender dragon.",
+    "total_rating": 84.77591557682112
+  },
+  {
+    "id": 1020,
+    "artworks": [
+      {
+        "id": 168666,
+        "image_id": "ar3m56"
+      },
+      {
+        "id": 312450,
+        "image_id": "ar6p36"
+      },
+      {
+        "id": 297117,
+        "image_id": "ar6d99"
+      }
+    ],
+    "cover": {
+      "id": 120937,
+      "image_id": "co2lbd"
+    },
+    "first_release_date": 1379376000,
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 10,
+        "name": "Racing"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "Grand Theft Auto V",
+    "screenshots": [
+      {
+        "id": 6913,
+        "image_id": "n3t2agwuxlqggp3kryf9"
+      },
+      {
+        "id": 1699381,
+        "image_id": "sc10f91"
+      },
+      {
+        "id": 1699382,
+        "image_id": "sc10f92"
+      }
+    ],
+    "summary": "Grand Theft Auto V is a vast open world game set in Los Santos, a sprawling sun-soaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV. The game blends storytelling and gameplay in new ways as players repeatedly jump in and out of the lives of the game’s three lead characters, playing all sides of the game’s interwoven story.",
+    "total_rating": 88.84039853502092
+  },
+  {
+    "id": 1905,
+    "artworks": [
+      {
+        "id": 293429,
+        "image_id": "ar6aet"
+      },
+      {
+        "id": 267406,
+        "image_id": "ar5qby"
+      },
+      {
+        "id": 293426,
+        "image_id": "ar6aeq"
+      }
+    ],
+    "cover": {
+      "id": 647170,
+      "image_id": "codvcy"
+    },
+    "first_release_date": 1593388800,
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 13,
+        "name": "Simulator"
+      }
+    ],
+    "name": "Fortnite",
+    "screenshots": [
+      {
+        "id": 1686516,
+        "image_id": "sc105bo"
+      },
+      {
+        "id": 1484738,
+        "image_id": "scvtmq"
+      },
+      {
+        "id": 1484740,
+        "image_id": "scvtms"
+      }
+    ],
+    "summary": "Fortnite is a free-to-play online game where you and your friends can create, play and battle. Be the last player standing in Battle Royale and Zero Build, experience a concert or live event, or discover over a million creator-made games, including racing, parkour, zombie survival and more.",
+    "total_rating": 76.7608988484943
+  },
+  {
+    "id": 17269,
+    "artworks": [
+      {
+        "id": 207151,
+        "image_id": "ar4fu7"
+      },
+      {
+        "id": 193170,
+        "image_id": "ar451u"
+      },
+      {
+        "id": 271788,
+        "image_id": "ar5tpo"
+      }
+    ],
+    "cover": {
+      "id": 584456,
+      "image_id": "cociyw"
+    },
+    "first_release_date": 1157068800,
+    "genres": [
+      {
+        "id": 8,
+        "name": "Platform"
+      },
+      {
+        "id": 13,
+        "name": "Simulator"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "Roblox",
+    "screenshots": [
+      {
+        "id": 1630232,
+        "image_id": "scyxw8"
+      },
+      {
+        "id": 1630233,
+        "image_id": "scyxw9"
+      },
+      {
+        "id": 1630234,
+        "image_id": "scyxwa"
+      }
+    ],
+    "summary": "Roblox is a massively multiplayer online platform marketed toward creators and players of all ages. It allows users to create their own virtual games using a variety of objects, which they and others can enter and socialize in. Games created on Roblox can be scripted using a sandboxed scripting language based on Lua 5.1 to affect events that occur in-game and create different scenarios.",
+    "total_rating": 70.2985956133938
+  },
+  {
+    "id": 25076,
+    "artworks": [
+      {
+        "id": 335383,
+        "image_id": "ar76s7"
+      },
+      {
+        "id": 5337,
+        "image_id": "l0kjrldascktx2kzqhbi"
+      },
+      {
+        "id": 5338,
+        "image_id": "m9ra5j7omj0gn554hkkg"
+      }
+    ],
+    "cover": {
+      "id": 80403,
+      "image_id": "co1q1f"
+    },
+    "first_release_date": 1540512000,
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "name": "Red Dead Redemption 2",
+    "screenshots": [
+      {
+        "id": 43482,
+        "image_id": "xegpfnsvlyeld0zkjnrc"
+      },
+      {
+        "id": 211553,
+        "image_id": "kcfpf8wa8esalk0qkpo5"
+      },
+      {
+        "id": 212063,
+        "image_id": "dorsz0jbcecmkxvzi3t8"
+      }
+    ],
+    "summary": "Red Dead Redemption 2 is the epic tale of outlaw Arthur Morgan and the infamous Van der Linde gang, on the run across America at the dawn of the modern age.",
+    "total_rating": 93.69056754142808
+  },
+  {
+    "id": 135400,
+    "artworks": [
+      {
+        "id": 217229,
+        "image_id": "ar4nm5"
+      },
+      {
+        "id": 221245,
+        "image_id": "ar4qpp"
+      },
+      {
+        "id": 217230,
+        "image_id": "ar4nm6"
+      }
+    ],
+    "cover": {
+      "id": 393775,
+      "image_id": "co8fu7"
+    },
+    "first_release_date": 1482105600,
+    "genres": [
+      {
+        "id": 13,
+        "name": "Simulator"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      },
+      {
+        "id": 33,
+        "name": "Arcade"
+      }
+    ],
+    "name": "Minecraft",
+    "screenshots": [
+      {
+        "id": 390190,
+        "image_id": "sc8d2m"
+      },
+      {
+        "id": 390188,
+        "image_id": "sc8d2k"
+      },
+      {
+        "id": 390191,
+        "image_id": "sc8d2n"
+      }
+    ],
+    "summary": "Minecraft focuses on allowing the player to explore, interact with, and modify a dynamically-generated map made of one-cubic-meter-sized blocks. In addition to blocks, the environment features plants, mobs, and items. Some activities in the game include mining for ore, fighting hostile mobs, and crafting new blocks and tools by gathering various resources found in the game. The game's open-ended model allows players to create structures, creations, and artwork on various multiplayer servers or their single-player maps. Other features include redstone circuits for logic computations and remote actions, minecarts and tracks, and a mysterious underworld called the Nether. A designated but completely optional goal of the game is to travel to a dimension called the End, and defeat the ender dragon.",
+    "total_rating": 81.4050350544708
+  }
+]

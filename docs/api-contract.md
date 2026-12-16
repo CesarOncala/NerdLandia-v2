@@ -88,7 +88,7 @@ interface SteamInfo {
 
 interface Paged<T> { items: T[]; page: number; hasMore: boolean; }
 
-interface User { id: string; displayName: string; email: string; avatarUrl: string | null; createdAt: string; }
+interface User { id: string; displayName: string; email: string; avatarUrl: string | null; createdAt: string; steamId: string | null; } // steamId: última conta Steam importada
 interface AuthResponse { accessToken: string; expiresAt: string; user: User; }
 
 type ListItemStatus = 'planned' | 'inProgress' | 'completed' | 'onHold' | 'dropped';
@@ -166,7 +166,7 @@ Jogos com versão na Steam (o IGDB informa o `appId`) recebem `steam` em `detail
 
 | Método | Rota | Corpo | Resposta |
 |---|---|---|---|
-| POST | `/api/me/steam/import` | `{ profile }` | 200 `SteamImportResult`; 400 perfil inválido; 404 perfil não encontrado; 409 `code: steam_profile_private`; 503 `code: steam_not_configured` sem chave |
+| POST | `/api/me/steam/import` | `{ profile }` | 200 `SteamImportResult`; 400 perfil inválido (`errors.profile`); 404 perfil não encontrado; 409 `code: steam_profile_private`; 503 `code: steam_not_configured` sem chave |
 
 `profile` aceita SteamID64 (`7656119...`), URL `steamcommunity.com/profiles/<id>` ou `/id/<nome>`, ou só o nome personalizado.
 
@@ -181,7 +181,7 @@ interface SteamImportResult {
 }
 ```
 
-Regras: reimportar atualiza a mesma lista (não duplica). Itens importados ficam com `status` `inProgress` se o jogo tem horas jogadas e `planned` se não tem; `progress` recebe `"<n> h jogadas"`. Status, nota e review editados pelo usuário não são sobrescritos numa reimportação (só `progress`). Respeita o limite de 1000 itens por lista (os mais jogados primeiro). Exige `Steam:ApiKey` configurada no servidor.
+Regras: reimportar atualiza a mesma lista (não duplica). Itens importados ficam com `status` `inProgress` se o jogo tem horas jogadas e `planned` se não tem; `progress` recebe as horas jogadas (número inteiro, arredondado para baixo). Status, nota e review editados pelo usuário não são sobrescritos numa reimportação (só `progress`). Respeita o limite de 1000 itens por lista (os mais jogados primeiro). Exige `Steam:ApiKey` configurada no servidor.
 
 ### Listas (exige login; o usuário só enxerga as próprias)
 

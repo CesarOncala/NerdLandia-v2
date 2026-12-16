@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NotificationService } from '../notify/notification.service';
+import { authGuard } from './auth.guard';
 import { AuthStore } from './auth.store';
 
 /** Glue between the session store and the UI: logout, expiry and redirects. */
@@ -31,8 +32,20 @@ export class AuthSessionService {
 
   private redirectToLogin(message: string): void {
     this.notifications.info(message);
+    // Public pages (home, search, details) keep working anonymously: only leave private ones.
+    if (!this.onPrivateRoute()) return;
     const current = this.router.url;
     const voltar = current.startsWith('/entrar') ? undefined : current;
     void this.router.navigate(['/entrar'], { queryParams: voltar ? { voltar } : {} });
+  }
+
+  /** True when any route in the active branch is protected by authGuard. */
+  private onPrivateRoute(): boolean {
+    let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    while (route) {
+      if (route.routeConfig?.canActivate?.includes(authGuard)) return true;
+      route = route.firstChild;
+    }
+    return false;
   }
 }

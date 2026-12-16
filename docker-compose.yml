@@ -42,6 +42,7 @@ services:
       Tmdb__ApiKey: ${TMDB_API_KEY:-}
       Igdb__ClientId: ${IGDB_CLIENT_ID:-}
       Igdb__ClientSecret: ${IGDB_CLIENT_SECRET:-}
+      Steam__ApiKey: ${STEAM_API_KEY:-}
       Cors__AllowedOrigins__0: http://localhost:4200
 
   web:

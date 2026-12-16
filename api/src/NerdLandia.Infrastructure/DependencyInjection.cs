@@ -41,7 +41,7 @@ public static class DependencyInjection
                 throw new InvalidOperationException("ConnectionStrings:Default is not configured.");
             }
 
-            options.UseNpgsql(connectionString, npgsql => npgsql.MigrationsHistoryTable("__ef_migrations_history"));
+            options.UseNpgsql(PostgresConnectionString.Normalize(connectionString), npgsql => npgsql.MigrationsHistoryTable("__ef_migrations_history"));
         });
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
     }

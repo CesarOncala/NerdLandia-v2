@@ -32,3 +32,18 @@ public sealed class SteamImportRateLimitSettings
     [Range(1, 3600)]
     public int WindowSeconds { get; set; } = 60;
 }
+
+public sealed class ProxySettings
+{
+    public const string SectionName = "Proxy";
+
+    /// <summary>
+    /// Trust X-Forwarded-For/Proto from the hosting proxies (off by default). Turn on when the API runs
+    /// behind a reverse proxy, so rate limits see the real client IP instead of the proxy's.
+    /// </summary>
+    public bool TrustForwardedHeaders { get; set; }
+
+    /// <summary>How many proxy hops to unwind (Vercel rewrite + Render load balancer = 2).</summary>
+    [Range(1, 10)]
+    public int ForwardLimit { get; set; } = 2;
+}

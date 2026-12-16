@@ -1,0 +1,41 @@
+# Render Blueprint: API .NET (Docker, plano gratuito). O banco fica no Neon (PostgreSQL gratuito).
+# Valores marcados com sync: false são pedidos no painel do Render ao criar o Blueprint.
+services:
+  - type: web
+    name: nerdlandia-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - api/**
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DOTNET_gcServer
+        value: "0"
+      - key: Database__MigrateOnStartup
+        value: "true"
+      - key: Proxy__TrustForwardedHeaders
+        value: "true"
+      - key: Jwt__Key
+        generateValue: true
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Tmdb__ApiKey
+        sync: false
+      - key: Igdb__ClientId
+        sync: false
+      - key: Igdb__ClientSecret
+        sync: false
+      - key: Steam__ApiKey
+        sync: false
+      - key: Cors__AllowedOrigins__0
+        sync: false

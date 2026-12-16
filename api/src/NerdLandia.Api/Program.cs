@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
 using NerdLandia.Api.Endpoints;
 using NerdLandia.Api.Infrastructure;
@@ -27,6 +28,21 @@ builder.Services.AddProblemDetails(options =>
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddOptions<ProxySettings>()
+    .BindConfiguration(ProxySettings.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddOptions<ForwardedHeadersOptions>()
+    .Configure<IOptions<ProxySettings>>((options, proxy) =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.ForwardLimit = proxy.Value.ForwardLimit;
+
+        // Hosted proxies have no fixed IPs to allow-list; only enabled by configuration on such hosts.
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    });
 
 var corsSettings = builder.Configuration.GetSection(CorsSettings.SectionName).Get<CorsSettings>() ?? new CorsSettings();
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
@@ -112,6 +128,11 @@ var app = builder.Build();
 if (app.Configuration.GetValue<bool>($"{DatabaseOptions.SectionName}:{nameof(DatabaseOptions.MigrateOnStartup)}"))
 {
     await DatabaseMigrator.MigrateAsync(app.Services);
+}
+
+if (app.Services.GetRequiredService<IOptions<ProxySettings>>().Value.TrustForwardedHeaders)
+{
+    app.UseForwardedHeaders();
 }
 
 app.UseExceptionHandler();

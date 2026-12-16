@@ -36,6 +36,8 @@ public sealed class ApiFactory(string connectionString, string environment) : We
 
     public int AuthPermitLimit { get; set; } = 10_000;
 
+    public bool TrustForwardedHeaders { get; set; }
+
     public bool TranslationEnabled { get; set; } = true;
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -54,6 +56,7 @@ public sealed class ApiFactory(string connectionString, string environment) : We
             ["RateLimiting:SteamImport:PermitLimit"] = SteamImportPermitLimit.ToString(System.Globalization.CultureInfo.InvariantCulture),
             ["Steam:ApiKey"] = SteamApiKey ?? string.Empty,
             ["Steam:ImportBatchDelay"] = "00:00:00",
+            ["Proxy:TrustForwardedHeaders"] = TrustForwardedHeaders ? "true" : "false",
         }));
 
         builder.ConfigureTestServices(services =>

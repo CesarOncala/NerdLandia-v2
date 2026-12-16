@@ -41,6 +41,8 @@ docker compose up -d --build
 
 Para rodar só o front, sem API nem chaves, com dados simulados: `cd web && npm ci && npm run start:mock`.
 
+Para publicar de graça (Neon + Render + Vercel), veja o [guia de deploy](docs/deploy.md).
+
 ### Testes
 ```bash
 cd api && dotnet test           # unitários + integração (precisa do Docker)
@@ -84,6 +86,8 @@ docker compose up -d --build
 - API: http://localhost:5180 (health at `/health`)
 
 To run only the front end with simulated data, no API or keys needed: `cd web && npm ci && npm run start:mock`.
+
+To deploy for free (Neon + Render + Vercel), see the [deploy guide](docs/deploy.md).
 
 ### Tests
 ```bash

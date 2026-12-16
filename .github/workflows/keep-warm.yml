@@ -1,0 +1,23 @@
+name: keep-warm
+
+# The free Render instance sleeps after 15 idle minutes and takes about a minute to wake up.
+# Pinging /health keeps it awake during the day (one instance fits in Render's 750 free hours a month).
+# Set the repository variable API_HEALTH_URL (e.g. https://nerdlandia-api.onrender.com/health) to enable it.
+
+on:
+  schedule:
+    - cron: "*/10 9-23,0-2 * * *" # 06:00 to 23:59 in Brasília (UTC-3)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: ${{ vars.API_HEALTH_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping the API
+        run: curl --fail --silent --show-error --max-time 120 --retry 2 "$API_HEALTH_URL" > /dev/null
+        env:
+          API_HEALTH_URL: ${{ vars.API_HEALTH_URL }}

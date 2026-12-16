@@ -38,6 +38,43 @@ public class PlatformTests(ApiFixture fixture)
     }
 
     [Fact]
+    public async Task Behind_trusted_proxies_rate_limits_apply_per_real_client_ip()
+    {
+        var factory = fixture.CreateFactory(f =>
+        {
+            f.AuthPermitLimit = 1;
+            f.TrustForwardedHeaders = true;
+        });
+        var client = factory.CreateClient();
+
+        // "client, edge proxy" as sent by Vercel and then Render: two hops are unwound.
+        (await LoginFrom(client, "203.0.113.10, 10.0.0.1")).ShouldBe(HttpStatusCode.Unauthorized);
+        (await LoginFrom(client, "203.0.113.20, 10.0.0.1")).ShouldBe(HttpStatusCode.Unauthorized);
+        (await LoginFrom(client, "203.0.113.10, 10.0.0.1")).ShouldBe(HttpStatusCode.TooManyRequests);
+    }
+
+    [Fact]
+    public async Task Forwarded_headers_are_ignored_unless_trusted()
+    {
+        var factory = fixture.CreateFactory(f => f.AuthPermitLimit = 1);
+        var client = factory.CreateClient();
+
+        (await LoginFrom(client, "203.0.113.10, 10.0.0.1")).ShouldBe(HttpStatusCode.Unauthorized);
+        (await LoginFrom(client, "203.0.113.20, 10.0.0.1")).ShouldBe(HttpStatusCode.TooManyRequests);
+    }
+
+    private static async Task<HttpStatusCode> LoginFrom(HttpClient client, string forwardedFor)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
+        {
+            Content = JsonContent.Create(new { email = "x@example.com", password = "wrong-pass1" }),
+        };
+        request.Headers.Add("X-Forwarded-For", forwardedFor);
+        using var response = await client.SendAsync(request);
+        return response.StatusCode;
+    }
+
+    [Fact]
     public async Task Cors_allows_the_angular_dev_server()
     {
         using var request = new HttpRequestMessage(HttpMethod.Options, "/api/lists");

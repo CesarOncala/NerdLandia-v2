@@ -1,0 +1,106 @@
+<section class="nl-card steam-import" aria-labelledby="importar-steam" [attr.aria-busy]="loading()">
+  <div class="intro">
+    <span class="icon material-symbols-rounded" aria-hidden="true">sports_esports</span>
+    <div>
+      <h2 id="importar-steam" class="nl-section-title">Importar da Steam</h2>
+      <p class="nl-muted">
+        Traga sua biblioteca da Steam para a lista "Biblioteca Steam", com as horas jogadas. Pode
+        importar de novo quando quiser: a lista é atualizada, sem duplicar jogos.
+      </p>
+    </div>
+  </div>
+
+  <form class="nl-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Perfil da Steam</mat-label>
+        <input
+          matInput
+          formControlName="profile"
+          maxlength="200"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="steamcommunity.com/id/seu-nome"
+          aria-describedby="steam-help"
+        />
+        <mat-hint id="steam-help">
+          SteamID64, link do perfil ou nome personalizado. O perfil e os detalhes de jogos precisam
+          estar públicos.
+        </mat-hint>
+        @if (form.controls.profile.hasError('required')) {
+          <mat-error>Informe seu perfil da Steam.</mat-error>
+        } @else if (form.controls.profile.hasError('server')) {
+          <mat-error>{{ form.controls.profile.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+      <button mat-flat-button type="submit" class="submit" [disabled]="loading()">
+        @if (loading()) {
+          <mat-spinner diameter="18" aria-hidden="true" />
+        } @else {
+          <span class="material-symbols-rounded" aria-hidden="true">download</span>
+        }
+        {{ loading() ? 'Importando…' : 'Importar biblioteca' }}
+      </button>
+    </div>
+  </form>
+
+  <div aria-live="polite">
+    @if (result(); as result) {
+      <div class="result" role="status">
+        <p class="headline">
+          <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+          Biblioteca importada
+        </p>
+        <ul class="numbers">
+          <li>
+            <strong>{{ result.imported }}</strong> {{ result.imported === 1 ? 'novo' : 'novos' }}
+          </li>
+          <li>
+            <strong>{{ result.updated }}</strong>
+            {{ result.updated === 1 ? 'atualizado' : 'atualizados' }}
+          </li>
+          <li>
+            <strong>{{ result.unmatched }}</strong> sem correspondência
+          </li>
+        </ul>
+        <p class="nl-muted small">
+          {{ result.totalGames }} {{ result.totalGames === 1 ? 'jogo' : 'jogos' }} na conta
+          {{ result.steamId }}.
+          @if (result.unmatched > 0) {
+            Jogos sem correspondência no catálogo ficam de fora.
+          }
+        </p>
+        <a mat-stroked-button [routerLink]="['/listas', result.listId]">
+          <span class="material-symbols-rounded" aria-hidden="true">collections_bookmark</span>
+          Abrir Biblioteca Steam
+        </a>
+      </div>
+    }
+  </div>
+
+  @if (problem(); as problem) {
+    <div class="problem" role="alert">
+      @switch (problem.kind) {
+        @case ('private') {
+          <p class="headline">Seu perfil da Steam está privado</p>
+          <p>Para importar, deixe o perfil e os jogos visíveis:</p>
+          <ol>
+            <li>Na Steam, abra seu perfil e clique em <strong>Editar perfil</strong>.</li>
+            <li>Vá em <strong>Configurações de privacidade</strong>.</li>
+            <li>
+              Deixe <strong>Meu perfil</strong> e <strong>Detalhes dos jogos</strong> como
+              <strong>Público</strong>.
+            </li>
+            <li>Volte aqui e importe de novo.</li>
+          </ol>
+        }
+        @case ('unavailable') {
+          <p class="headline">Importação da Steam indisponível neste servidor.</p>
+        }
+        @case ('other') {
+          <p class="headline">{{ problem.message }}</p>
+        }
+      }
+    </div>
+  }
+</section>

@@ -27,6 +27,7 @@ import { Skeleton } from '../../shared/components/skeleton/skeleton';
 import { StatusChip } from '../../shared/components/status-chip/status-chip';
 import { ImgFallbackDirective } from '../../shared/directives/img-fallback.directive';
 import { BarDatum, BarList } from './bar-list';
+import { SteamImport } from './steam-import';
 
 const URL_PATTERN = /^https?:\/\/\S+$/i;
 
@@ -47,6 +48,7 @@ const URL_PATTERN = /^https?:\/\/\S+$/i;
     EmptyState,
     ErrorState,
     BarList,
+    SteamImport,
   ],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',

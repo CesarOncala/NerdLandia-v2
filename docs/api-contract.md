@@ -64,6 +64,26 @@ interface CatalogDetails extends CatalogItem {
   };
   websites: { label: string; url: string }[]; // site oficial, Steam, Wikipedia...
   similar: CatalogItem[];          // até 12
+  steam: SteamInfo | null;         // só jogos com versão na Steam; null para filmes/séries ou se a Steam falhar
+}
+
+// Dados da loja Steam (Brasil). Cada parte pode faltar sem invalidar o resto.
+interface SteamInfo {
+  appId: number;
+  storeUrl: string;                // https://store.steampowered.com/app/{appId}/
+  isFree: boolean;
+  price: {
+    currency: string;              // "BRL"
+    initial: number;               // em reais, ex.: 199.9
+    final: number;                 // preço atual com desconto
+    discountPercent: number;       // 0 a 100
+  } | null;                        // null se gratuito, sem preço no Brasil ou indisponível
+  reviews: {
+    summary: string;               // texto da Steam em pt-BR, ex.: "Muito positivas"
+    positivePercent: number;       // 0 a 100
+    total: number;
+  } | null;
+  currentPlayers: number | null;   // jogando agora
 }
 
 interface Paged<T> { items: T[]; page: number; hasMore: boolean; }
@@ -77,7 +97,7 @@ interface UserListSummary {
   id: string;
   name: string;
   description: string | null;
-  kind: 'favorites' | 'custom';  // todo usuário nasce com "Favoritos" (kind=favorites, não pode ser apagada)
+  kind: 'favorites' | 'custom' | 'steam';  // todo usuário nasce com "Favoritos" (kind=favorites, não pode ser apagada)
   itemCount: number;
   coverUrls: string[];            // até 4 posters, para a colagem da capa
   updatedAt: string;
@@ -139,6 +159,29 @@ Regras: displayName 2 a 60 caracteres; senha com pelo menos 8 caracteres, uma le
 Textos em inglês (sinopses e gêneros do IGDB, sinopses do TMDb sem versão pt-BR) são traduzidos automaticamente para português (ver ADR 0005). Se a tradução falhar, o texto original é devolvido e `overviewLanguage` fica `"en"`; a requisição nunca falha por causa disso.
 
 Se o TMDb ou o IGDB estiverem fora do ar, `trending` e `search` devolvem só o que conseguiram (nunca 500 por causa de um provedor); `details` devolve 503 ProblemDetails.
+
+Jogos com versão na Steam (o IGDB informa o `appId`) recebem `steam` em `details`. Quando a Steam tem descrição em pt-BR, ela substitui a sinopse traduzida automaticamente (`overviewLanguage: "pt"`). Cache: loja e avaliações 6 h, jogadores agora 10 min. Falha da Steam nunca derruba a página: `steam` vem `null` ou com partes `null`.
+
+### Steam (exige login)
+
+| Método | Rota | Corpo | Resposta |
+|---|---|---|---|
+| POST | `/api/me/steam/import` | `{ profile }` | 200 `SteamImportResult`; 400 perfil inválido; 404 perfil não encontrado; 409 `code: steam_profile_private`; 503 `code: steam_not_configured` sem chave |
+
+`profile` aceita SteamID64 (`7656119...`), URL `steamcommunity.com/profiles/<id>` ou `/id/<nome>`, ou só o nome personalizado.
+
+```ts
+interface SteamImportResult {
+  listId: string;           // lista "Biblioteca Steam" (kind = 'steam'), criada na primeira importação
+  steamId: string;          // SteamID64 resolvido
+  totalGames: number;       // jogos na conta
+  imported: number;         // itens novos na lista
+  updated: number;          // itens que já estavam e tiveram horas atualizadas
+  unmatched: number;        // jogos sem correspondência no IGDB
+}
+```
+
+Regras: reimportar atualiza a mesma lista (não duplica). Itens importados ficam com `status` `inProgress` se o jogo tem horas jogadas e `planned` se não tem; `progress` recebe `"<n> h jogadas"`. Status, nota e review editados pelo usuário não são sobrescritos numa reimportação (só `progress`). Respeita o limite de 1000 itens por lista (os mais jogados primeiro). Exige `Steam:ApiKey` configurada no servidor.
 
 ### Listas (exige login; o usuário só enxerga as próprias)
 

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NerdLandia.Api/NerdLandia.Api.csproj" />
+    <Project Path="src/NerdLandia.Application/NerdLandia.Application.csproj" />
+    <Project Path="src/NerdLandia.Domain/NerdLandia.Domain.csproj" />
+    <Project Path="src/NerdLandia.Infrastructure/NerdLandia.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NerdLandia.IntegrationTests/NerdLandia.IntegrationTests.csproj" />
+    <Project Path="tests/NerdLandia.UnitTests/NerdLandia.UnitTests.csproj" />
+  </Folder>
+</Solution>

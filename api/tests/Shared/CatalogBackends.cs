@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 
 namespace NerdLandia.Tests.Shared;
 
@@ -28,6 +29,14 @@ public static class CatalogBackends
         .OnPath("/games", "igdb/game_7346.json", r => r.Body.Contains("where id = 7346;", StringComparison.Ordinal))
         .OnPath("/games", "igdb/trending_games.json", r => r.Body.Contains("where id = (", StringComparison.Ordinal))
         .On(r => r.Path.EndsWith("/games", StringComparison.Ordinal), _ => FakeHttpHandler.Json("[]"));
+
+    /// <summary>Fake Google "gtx" endpoint: echoes the text prefixed with "[pt] " and reports English as source.</summary>
+    public static FakeHttpHandler Translate() => new FakeHttpHandler()
+        .On(r => r.Path.EndsWith("/translate_a/single", StringComparison.Ordinal), r =>
+        {
+            var q = Uri.UnescapeDataString(r.Body.StartsWith("q=", StringComparison.Ordinal) ? r.Body[2..].Replace('+', ' ') : r.Body);
+            return FakeHttpHandler.Json(JsonSerializer.Serialize(new object?[] { new[] { new object?[] { "[pt] " + q, q } }, null, "en" }));
+        });
 
     public static FakeHttpHandler Twitch() => new FakeHttpHandler()
         .On(r => r.Method == HttpMethod.Post, _ => FakeHttpHandler.Json(Fixtures.Read("igdb/twitch_token.json")));

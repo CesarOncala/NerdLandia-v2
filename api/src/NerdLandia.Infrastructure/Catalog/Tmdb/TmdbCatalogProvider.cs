@@ -103,7 +103,7 @@ internal sealed class TmdbCatalogProvider(TmdbClient client, HybridCache cache, 
             .ToDictionary(r => r.Id, r => r.Overview!.Trim());
 
         return [.. items.Select(i => i.Overview is null && overviews.TryGetValue(i.SourceId, out var overview)
-            ? i with { Overview = overview }
+            ? i with { Overview = overview, OverviewLanguage = TmdbMapper.FallbackLanguage }
             : i)];
     }
 

@@ -10,6 +10,8 @@ internal sealed class TmdbMapper(string imageBaseUrl)
     public const string PosterSize = "w500";
     public const string BackdropSize = "w1280";
     public const string LogoSize = "w185";
+    public const string PrimaryLanguage = "pt";
+    public const string FallbackLanguage = "en";
     private const int MaxTrailers = 10;
 
     private readonly string _imageBaseUrl = imageBaseUrl.EndsWith('/') ? imageBaseUrl : imageBaseUrl + "/";
@@ -38,6 +40,7 @@ internal sealed class TmdbMapper(string imageBaseUrl)
             Type = type.Value,
             Title = title,
             Overview = Blank(row.Overview),
+            OverviewLanguage = Blank(row.Overview) is null ? null : PrimaryLanguage,
             PosterUrl = Image(row.PosterPath, PosterSize),
             BackdropUrl = Image(row.BackdropPath, BackdropSize),
             ReleaseYear = Year(row.ReleaseDate ?? row.FirstAirDate),
@@ -64,6 +67,7 @@ internal sealed class TmdbMapper(string imageBaseUrl)
             Type = type,
             Title = FirstNonBlank(details.Title, details.Name, fallback?.Title, fallback?.Name) ?? $"#{details.Id}",
             Overview = Blank(details.Overview) ?? Blank(fallback?.Overview),
+            OverviewLanguage = Blank(details.Overview) is not null ? PrimaryLanguage : Blank(fallback?.Overview) is null ? null : FallbackLanguage,
             PosterUrl = Image(details.PosterPath, PosterSize),
             BackdropUrl = Image(details.BackdropPath, BackdropSize),
             ReleaseYear = Year(releaseDate),

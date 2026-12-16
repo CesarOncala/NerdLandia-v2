@@ -18,7 +18,11 @@ public sealed class ApiFactory(string connectionString, string environment) : We
 
     public FakeHttpHandler Twitch { get; } = CatalogBackends.Twitch();
 
+    public FakeHttpHandler Translate { get; } = CatalogBackends.Translate();
+
     public int AuthPermitLimit { get; set; } = 10_000;
+
+    public bool TranslationEnabled { get; set; } = true;
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -31,6 +35,7 @@ public sealed class ApiFactory(string connectionString, string environment) : We
             ["Tmdb:ApiKey"] = "fake-tmdb-key",
             ["Igdb:ClientId"] = "fake-client-id",
             ["Igdb:ClientSecret"] = "fake-client-secret",
+            ["Translation:Enabled"] = TranslationEnabled ? "true" : "false",
             ["RateLimiting:Auth:PermitLimit"] = AuthPermitLimit.ToString(System.Globalization.CultureInfo.InvariantCulture),
         }));
 
@@ -39,6 +44,7 @@ public sealed class ApiFactory(string connectionString, string environment) : We
             UseFakeBackend(services, "TmdbClient", Tmdb);
             UseFakeBackend(services, "IgdbClient", Igdb);
             UseFakeBackend(services, TwitchTokenProvider.HttpClientName, Twitch);
+            UseFakeBackend(services, "ITextTranslator", Translate);
 
             // Keep failure scenarios fast: one immediate retry, no circuit breaking between tests.
             services.PostConfigureAll<HttpStandardResilienceOptions>(options =>

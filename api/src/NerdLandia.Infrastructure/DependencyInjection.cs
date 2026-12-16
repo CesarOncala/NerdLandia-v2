@@ -14,6 +14,7 @@ using NerdLandia.Infrastructure.Catalog.Tmdb;
 using NerdLandia.Infrastructure.Http;
 using NerdLandia.Infrastructure.Identity;
 using NerdLandia.Infrastructure.Persistence;
+using NerdLandia.Infrastructure.Translation;
 
 namespace NerdLandia.Infrastructure;
 
@@ -103,6 +104,31 @@ public static class DependencyInjection
 
         services.AddScoped<ICatalogProvider, TmdbCatalogProvider>();
         services.AddScoped<ICatalogProvider, IgdbCatalogProvider>();
+
+        AddTranslation(services);
+    }
+
+    private static void AddTranslation(IServiceCollection services)
+    {
+        services.AddOptions<TranslationOptions>()
+            .BindConfiguration(TranslationOptions.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<TranslationThrottle>();
+        services.AddHttpClient<ITextTranslator, GoogleTranslateClient>(http => http.BaseAddress = new Uri(GoogleTranslateClient.BaseUrl))
+            .ConfigurePrimaryHttpMessageHandler(Ipv4FirstConnector.CreateHandler)
+            .AddStandardResilienceHandler(ConfigureTranslationResilience);
+    }
+
+    /// <summary>Translation is best effort: ~5 s per attempt, one retry, 8 s overall.</summary>
+    internal static void ConfigureTranslationResilience(HttpStandardResilienceOptions options)
+    {
+        options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(5);
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(8);
+        options.Retry.MaxRetryAttempts = 1;
+        options.Retry.Delay = TimeSpan.FromMilliseconds(300);
+        options.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(30);
     }
 
     /// <summary>~10 s per attempt, 2 retries with backoff, 25 s overall, circuit breaker per client.</summary>

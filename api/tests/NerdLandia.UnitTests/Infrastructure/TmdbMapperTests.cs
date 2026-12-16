@@ -25,6 +25,7 @@ public class TmdbMapperTests
         details.Source.ShouldBe(MediaSource.Tmdb);
         details.Title.ShouldBe("Batman: O Cavaleiro das Trevas");
         details.Overview!.ShouldStartWith("Após dois anos");
+        details.OverviewLanguage.ShouldBe("pt");
         details.Tagline.ShouldBe("Bem-vindo ao mundo sem regras.");
         details.ReleaseDate.ShouldBe("2008-07-16");
         details.ReleaseYear.ShouldBe(2008);
@@ -120,6 +121,7 @@ public class TmdbMapperTests
         var mapped = _mapper.ToDetails(details, MediaType.Movie, Genres("tmdb/genre_movie.json"), english);
 
         mapped.Overview!.ShouldStartWith("Batman raises the stakes");
+        mapped.OverviewLanguage.ShouldBe("en");
         mapped.Tagline.ShouldBe("Welcome to a world without rules.");
         mapped.Title.ShouldBe("Batman: O Cavaleiro das Trevas");
     }

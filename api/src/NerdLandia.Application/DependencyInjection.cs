@@ -13,6 +13,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>(ServiceLifetime.Singleton);
         services.AddSingleton(TimeProvider.System);
 
+        services.AddScoped<ICatalogTranslator, CatalogTranslator>();
         services.AddScoped<ICatalogService, CatalogService>();
         services.AddScoped<IListService, ListService>();
         services.AddScoped<IAuthService, AuthService>();

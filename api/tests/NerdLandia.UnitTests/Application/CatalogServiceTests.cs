@@ -54,6 +54,15 @@ public class CatalogServiceTests
         }
     }
 
+    private sealed class TaggingTranslator : ICatalogTranslator
+    {
+        public Task<IReadOnlyList<CatalogItemDto>> TranslateAsync(IReadOnlyList<CatalogItemDto> items, CancellationToken cancellationToken) =>
+            Task.FromResult(items);
+
+        public Task<CatalogDetailsDto> TranslateAsync(CatalogDetailsDto details, CancellationToken cancellationToken) =>
+            Task.FromResult(details with { Overview = "[pt] " + details.Overview });
+    }
+
     private readonly FakeProvider _tmdb = new(MediaSource.Tmdb, MediaType.Movie, MediaType.Tv);
     private readonly FakeProvider _igdb = new(MediaSource.Igdb, MediaType.Game);
 
@@ -67,6 +76,7 @@ public class CatalogServiceTests
             cache,
             Options.Create(new CatalogCacheOptions()),
             new SearchCatalogQueryValidator(),
+            new TaggingTranslator(),
             NullLogger<CatalogService>.Instance);
     }
 
@@ -173,6 +183,7 @@ public class CatalogServiceTests
         var details = await CreateService().GetDetailsAsync("movie", 155, CancellationToken.None);
 
         details.Id.ShouldBe("movie:155");
+        details.Overview.ShouldBe("[pt] "); // details always go through the translator
     }
 
     [Fact]

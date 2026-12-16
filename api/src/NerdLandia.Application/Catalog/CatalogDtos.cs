@@ -24,6 +24,10 @@ public record CatalogItemDto
     [JsonPropertyOrder(-5)]
     public string? Overview { get; init; }
 
+    /// <summary>ISO 639-1 language of <see cref="Overview"/> ("pt" after translation), or null when there is no overview.</summary>
+    [JsonPropertyOrder(-5)]
+    public string? OverviewLanguage { get; init; }
+
     [JsonPropertyOrder(-4)]
     public string? PosterUrl { get; init; }
 

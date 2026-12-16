@@ -27,6 +27,7 @@ public class IgdbMapperTests
         details.Title.ShouldBe("The Legend of Zelda: Breath of the Wild");
         details.Overview!.ShouldStartWith("The Legend of Zelda: Breath of the Wild is the first 3D open-world game");
         details.ReleaseDate.ShouldBe("2017-03-03");
+        details.OverviewLanguage.ShouldBe("en");
         details.ReleaseYear.ShouldBe(2017);
         details.Rating.ShouldBe(9.5);
         details.Genres.ShouldBe(["Puzzle", "Adventure"]);

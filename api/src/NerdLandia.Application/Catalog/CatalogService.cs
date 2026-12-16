@@ -31,6 +31,7 @@ public sealed partial class CatalogService(
     HybridCache cache,
     IOptions<CatalogCacheOptions> cacheOptions,
     IValidator<SearchCatalogQuery> searchValidator,
+    ICatalogTranslator translator,
     ILogger<CatalogService> logger) : ICatalogService
 {
     private readonly IReadOnlyList<ICatalogProvider> _providers = [.. providers];
@@ -45,7 +46,7 @@ public sealed partial class CatalogService(
 
         IReadOnlyList<MediaType> types = filter is { } single ? [single] : MediaTypes.All;
         var results = await Task.WhenAll(types.Select(t => TrendingForTypeAsync(t, cancellationToken)));
-        return new TrendingResponse(results.Interleave());
+        return new TrendingResponse(await translator.TranslateAsync(results.Interleave(), cancellationToken));
     }
 
     public async Task<PagedResponse<CatalogItemDto>> SearchAsync(SearchCatalogQuery query, CancellationToken cancellationToken)
@@ -61,7 +62,7 @@ public sealed partial class CatalogService(
         var pages = await Task.WhenAll(calls);
 
         return new PagedResponse<CatalogItemDto>(
-            pages.Select(p => p.Items).ToList().Interleave(),
+            await translator.TranslateAsync(pages.Select(p => p.Items).ToList().Interleave(), cancellationToken),
             page,
             pages.Any(p => p.HasMore));
     }
@@ -100,7 +101,9 @@ public sealed partial class CatalogService(
             throw new CatalogUnavailableException($"O catálogo ({ex.Provider}) está indisponível no momento. Tente novamente em instantes.", ex);
         }
 
-        return details ?? throw new NotFoundException($"O item '{id}' não foi encontrado no catálogo.");
+        return details is null
+            ? throw new NotFoundException($"O item '{id}' não foi encontrado no catálogo.")
+            : await translator.TranslateAsync(details, cancellationToken);
     }
 
     public async Task<CatalogSnapshot> GetSnapshotAsync(CatalogId id, CancellationToken cancellationToken)

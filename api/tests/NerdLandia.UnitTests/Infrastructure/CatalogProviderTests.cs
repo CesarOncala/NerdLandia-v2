@@ -43,6 +43,8 @@ public class CatalogProviderTests
         items.Count.ShouldBe(6);
         items[0].Id.ShouldBe("tv:337372");
         items[0].Overview!.ShouldStartWith("Fleeing a bloody incident");
+        items[0].OverviewLanguage.ShouldBe("en");
+        items[1].OverviewLanguage.ShouldBe("pt");
         items[1].Overview!.ShouldNotBeNullOrWhiteSpace();
         backend.Requests.ShouldAllBe(r => r.HasQuery("api_key", "test-key"));
         backend.Requests.ShouldContain(r => r.Path.EndsWith("/trending/tv/week") && r.HasQuery("language", "pt-BR"));

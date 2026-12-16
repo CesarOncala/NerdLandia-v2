@@ -177,4 +177,13 @@ describe('ListDetailPage', () => {
     expect(screen.getByRole('heading', { name: 'Esta lista está vazia' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Excluir lista' })).toBeNull();
   });
+
+  it('marks Steam lists with a badge and still lets them be deleted', async () => {
+    api['get'].mockReturnValue(of(listDetails(items, { kind: 'steam', name: 'Biblioteca Steam' })));
+    await setup();
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading.textContent).toContain('Biblioteca Steam');
+    expect(within(heading).getByText('Steam')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Excluir lista' })).toBeTruthy();
+  });
 });

@@ -1,7 +1,7 @@
 # NerdLândia v2 - local stack
 #   cp api/.env.example .env   # then fill in the keys
 #   docker compose up -d --build
-# API: http://localhost:5180  (health: /health)
+# Web: http://localhost:4200   API: http://localhost:5180  (health: /health)
 
 name: nerdlandia
 
@@ -44,14 +44,16 @@ services:
       Igdb__ClientSecret: ${IGDB_CLIENT_SECRET:-}
       Cors__AllowedOrigins__0: http://localhost:4200
 
-  # web:
-  #   Angular front-end (filled in by the front-end branch).
-  #   build:
-  #     context: ./web
-  #   ports:
-  #     - "4200:80"
-  #   depends_on:
-  #     - api
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: nerdlandia-web:local
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
 
 volumes:
   pgdata:

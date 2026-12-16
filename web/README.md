@@ -49,7 +49,7 @@ docker build -t nerdlandia-web ./web
 ```
 
 A imagem compila o app com Node e serve com nginx (fallback de SPA para
-`index.html`). As chamadas a `/api/` vão para `http://api:5180`, o nome do
+`index.html`). As chamadas a `/api/` vão para `http://api:8080`, o nome do
 serviço da API no docker-compose.
 
 ## Scripts
@@ -147,7 +147,7 @@ npm ci
 - **Against the .NET API:** start the API on http://localhost:5180 and run
   `npm start`. The dev proxy forwards `/api`.
 - **Docker:** run `docker build -t nerdlandia-web ./web`. nginx serves the SPA and
-  proxies `/api/` to `http://api:5180`.
+  proxies `/api/` to `http://api:8080`.
 
 ## Quality
 

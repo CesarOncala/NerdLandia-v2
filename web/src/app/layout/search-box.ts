@@ -61,8 +61,12 @@ export class SearchBox {
     { initialValue: { loading: false, items: [] } satisfies SuggestionState },
   );
 
-  protected submit(): void {
-    const q = this.query.value.trim();
+  protected submit(event?: Event): void {
+    // Plain (submit) instead of ngSubmit: this form has no FormsModule/formGroup, so the
+    // browser would otherwise do a native submit and reload the app.
+    event?.preventDefault();
+    const value: unknown = this.query.value;
+    const q = typeof value === 'string' ? value.trim() : '';
     if (q.length < 2) return;
     void this.router.navigate(['/buscar'], { queryParams: { q } });
   }

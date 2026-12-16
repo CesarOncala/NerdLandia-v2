@@ -73,10 +73,15 @@
           <div class="actions">
             <nl-add-to-list-button [item]="item" />
             @if (item.trailers.length) {
-              <a mat-stroked-button href="#trailers" class="trailer-link">
+              <button
+                mat-stroked-button
+                type="button"
+                class="trailer-link"
+                (click)="scrollToTrailers()"
+              >
                 <span class="material-symbols-rounded" aria-hidden="true">smart_display</span>
                 Ver trailer
-              </a>
+              </button>
             }
           </div>
         </div>

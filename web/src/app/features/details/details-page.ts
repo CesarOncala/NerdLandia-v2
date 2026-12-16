@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -79,6 +80,7 @@ export class DetailsPage {
   private readonly dialog = inject(MatDialog);
   private readonly title = inject(Title);
   private readonly datePipe = inject(DatePipe);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly params = computed(() => {
     const type = this.type();
@@ -104,6 +106,15 @@ export class DetailsPage {
   protected readonly roleLabel = companyRoleLabel;
   protected readonly formatScore = formatScore;
   protected readonly synopsisExpanded = signal(false);
+
+  /** In-page jump. A plain href="#trailers" would resolve against <base href="/"> and go home. */
+  protected scrollToTrailers(): void {
+    const section = this.host.nativeElement.querySelector<HTMLElement>('#trailers');
+    if (!section) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    section.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+  }
 
   protected readonly stars = computed(() => toFiveStars(this.item()?.rating));
   protected readonly status = computed(() => releaseStatusLabel(this.item()?.status));

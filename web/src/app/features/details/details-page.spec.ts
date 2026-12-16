@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { render, screen, within } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { Observable, of, throwError } from 'rxjs';
@@ -127,6 +127,20 @@ describe('DetailsPage', () => {
       screen.getByRole('heading', { name: 'Não foi possível carregar este título' }),
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy();
+  });
+
+  it('scrolls to the trailers section instead of navigating when "Ver trailer" is clicked', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    const { fixture } = await setup(of(catalogDetails()));
+    const router = fixture.debugElement.injector.get(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl');
+    const button = screen.getByRole('button', { name: /Ver trailer/ });
+    expect(button.getAttribute('href')).toBeNull();
+    await userEvent.click(button);
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById('trailers'));
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('validates YouTube keys before embedding', () => {

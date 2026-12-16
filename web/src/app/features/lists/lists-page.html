@@ -1,0 +1,97 @@
+<div class="nl-page">
+  <header class="nl-page-header">
+    <div>
+      <h1>Minhas listas</h1>
+      <p>Organize o que você quer ver, o que está jogando e o que já zerou.</p>
+    </div>
+    <button mat-flat-button type="button" (click)="create()">
+      <span class="material-symbols-rounded" aria-hidden="true">add</span>
+      Nova lista
+    </button>
+  </header>
+
+  @if (lists.isLoading() && lists.value().length === 0) {
+    <div class="grid">
+      @for (index of placeholders; track index) {
+        <div class="card nl-card">
+          <nl-skeleton class="cover-skeleton" />
+          <div class="body">
+            <nl-skeleton variant="title" />
+            <nl-skeleton variant="text" />
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (lists.error()) {
+    <nl-error-state [error]="lists.error()" (retry)="lists.reload()" />
+  } @else {
+    <ul class="grid">
+      @for (list of lists.value(); track list.id) {
+        <li class="card nl-card" [class.favorites]="list.kind === 'favorites'">
+          <a
+            class="cover-link"
+            [routerLink]="['/listas', list.id]"
+            [attr.aria-label]="'Abrir lista ' + list.name"
+          >
+            <nl-list-cover
+              [urls]="list.coverUrls"
+              [icon]="list.kind === 'favorites' ? 'favorite' : 'collections_bookmark'"
+            />
+          </a>
+          <div class="body">
+            <div class="title-row">
+              <h2>
+                <a [routerLink]="['/listas', list.id]">
+                  @if (list.kind === 'favorites') {
+                    <span class="material-symbols-rounded filled heart" aria-hidden="true"
+                      >favorite</span
+                    >
+                  }
+                  {{ list.name }}
+                </a>
+              </h2>
+              <button
+                mat-icon-button
+                type="button"
+                [matMenuTriggerFor]="menu"
+                [attr.aria-label]="'Opções da lista ' + list.name"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true">more_vert</span>
+              </button>
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item type="button" (click)="edit(list)">
+                  <span class="material-symbols-rounded menu-icon" aria-hidden="true">edit</span>
+                  Editar
+                </button>
+                <button
+                  mat-menu-item
+                  type="button"
+                  [disabled]="list.kind === 'favorites'"
+                  (click)="remove(list)"
+                >
+                  <span class="material-symbols-rounded menu-icon" aria-hidden="true">delete</span>
+                  {{ list.kind === 'favorites' ? 'Favoritos não pode ser excluída' : 'Excluir' }}
+                </button>
+              </mat-menu>
+            </div>
+            @if (list.description) {
+              <p class="description">{{ list.description }}</p>
+            }
+            <p class="meta">
+              {{ list.itemCount === 1 ? '1 item' : list.itemCount + ' itens' }} · atualizada em
+              {{ list.updatedAt | date: 'd MMM y' }}
+            </p>
+          </div>
+        </li>
+      } @empty {
+        <li class="full">
+          <nl-empty-state icon="collections_bookmark" title="Você ainda não tem listas">
+            <button mat-flat-button type="button" (click)="create()">
+              Criar minha primeira lista
+            </button>
+          </nl-empty-state>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,46 @@
+@if (trending.isLoading() && trending.value().length === 0) {
+  <div class="hero-skeleton">
+    <div class="hero-block"></div>
+    <div class="hero-text">
+      <nl-skeleton variant="title" />
+      <nl-skeleton variant="text" />
+      <nl-skeleton variant="text" />
+    </div>
+  </div>
+} @else if (trending.error()) {
+  <div class="nl-page">
+    <nl-error-state
+      [error]="trending.error()"
+      title="Não foi possível carregar os destaques"
+      (retry)="trending.reload()"
+    />
+  </div>
+} @else if (hero().length) {
+  <nl-hero-carousel [items]="hero()" />
+}
+
+@if (!trending.error()) {
+  <div class="nl-page rails">
+    <nl-media-rail
+      heading="Filmes em alta"
+      [items]="movies()"
+      [loading]="trending.isLoading()"
+      moreLink="/buscar"
+      [moreQueryParams]="{ tipo: 'movie' }"
+    />
+    <nl-media-rail
+      heading="Séries e animes em alta"
+      [items]="series()"
+      [loading]="trending.isLoading()"
+      moreLink="/buscar"
+      [moreQueryParams]="{ tipo: 'tv' }"
+    />
+    <nl-media-rail
+      heading="Jogos em alta"
+      [items]="games()"
+      [loading]="trending.isLoading()"
+      moreLink="/buscar"
+      [moreQueryParams]="{ tipo: 'game' }"
+    />
+  </div>
+}

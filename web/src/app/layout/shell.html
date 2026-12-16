@@ -1,0 +1,169 @@
+<a class="nl-skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <button
+    mat-icon-button
+    type="button"
+    class="menu-button"
+    aria-label="Abrir menu"
+    aria-controls="menu-lateral"
+    [attr.aria-expanded]="drawerOpen()"
+    (click)="toggleDrawer()"
+  >
+    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+  </button>
+
+  <a routerLink="/" class="brand" aria-label="NerdLândia, página inicial">
+    <nl-brand-logo [showName]="true" />
+  </a>
+
+  @if (isMock) {
+    <span class="mock-badge" matTooltip="Os dados vêm de um servidor simulado no navegador"
+      >Demo</span
+    >
+  }
+
+  <div class="search-slot">
+    <nl-search-box />
+  </div>
+
+  <div class="account">
+    @if (auth.user(); as user) {
+      <button
+        type="button"
+        class="avatar-button"
+        [matMenuTriggerFor]="accountMenu"
+        [attr.aria-label]="'Conta de ' + user.displayName"
+      >
+        @if (user.avatarUrl) {
+          <img [nlImg]="user.avatarUrl" nlImgKind="avatar" alt="" width="36" height="36" />
+        } @else {
+          <span class="initials" aria-hidden="true">{{ userInitials() }}</span>
+        }
+      </button>
+      <mat-menu #accountMenu="matMenu" xPosition="before">
+        <div class="account-header">
+          <strong>{{ user.displayName }}</strong>
+          <span>{{ user.email }}</span>
+        </div>
+        <mat-divider />
+        <a mat-menu-item routerLink="/perfil">
+          <span class="material-symbols-rounded menu-icon" aria-hidden="true">monitoring</span>
+          Meu perfil
+        </a>
+        <a mat-menu-item routerLink="/listas">
+          <span class="material-symbols-rounded menu-icon" aria-hidden="true"
+            >collections_bookmark</span
+          >
+          Minhas listas
+        </a>
+        <mat-divider />
+        <button mat-menu-item type="button" (click)="logout()">
+          <span class="material-symbols-rounded menu-icon" aria-hidden="true">logout</span>
+          Sair
+        </button>
+      </mat-menu>
+    } @else {
+      <a mat-button routerLink="/entrar" class="login-link">Entrar</a>
+      <a mat-flat-button routerLink="/cadastrar" class="register-link">Criar conta</a>
+    }
+  </div>
+</header>
+
+<div class="frame">
+  <aside
+    id="menu-lateral"
+    class="sidebar"
+    tabindex="-1"
+    [class.open]="drawerOpen()"
+    [attr.inert]="sidebarInert() ? '' : null"
+    [cdkTrapFocus]="drawerOpen()"
+    [cdkTrapFocusAutoCapture]="drawerOpen()"
+    (keydown.escape)="closeDrawer()"
+    aria-label="Menu principal"
+  >
+    <div class="sidebar-head">
+      <nl-brand-logo />
+      <button mat-icon-button type="button" aria-label="Fechar menu" (click)="closeDrawer()">
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav>
+      <p class="nav-title">Descobrir</p>
+      <ul>
+        @for (item of browseLinks; track item.label) {
+          <li>
+            <a
+              [routerLink]="item.link"
+              [queryParams]="item.queryParams ?? {}"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="
+                item.queryParams || item.exact
+                  ? {
+                      paths: 'exact',
+                      queryParams: 'exact',
+                      fragment: 'ignored',
+                      matrixParams: 'ignored',
+                    }
+                  : {
+                      paths: 'subset',
+                      queryParams: 'ignored',
+                      fragment: 'ignored',
+                      matrixParams: 'ignored',
+                    }
+              "
+              #rla="routerLinkActive"
+              [attr.aria-current]="rla.isActive ? 'page' : null"
+            >
+              <span class="material-symbols-rounded" aria-hidden="true">{{ item.icon }}</span>
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <p class="nav-title">Sua coleção</p>
+      <ul>
+        @for (item of libraryLinks; track item.label) {
+          <li>
+            <a
+              [routerLink]="item.link"
+              routerLinkActive="active"
+              #rla="routerLinkActive"
+              [attr.aria-current]="rla.isActive ? 'page' : null"
+            >
+              <span class="material-symbols-rounded" aria-hidden="true">{{ item.icon }}</span>
+              {{ item.label }}
+              @if (!auth.isAuthenticated()) {
+                <span class="material-symbols-rounded lock" aria-label="requer login">lock</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <p class="sidebar-foot">Dados de filmes e séries: TMDb. Jogos: IGDB.</p>
+  </aside>
+
+  @if (drawerOpen()) {
+    <div class="scrim" aria-hidden="true" (click)="closeDrawer()"></div>
+  }
+
+  <main id="conteudo" tabindex="-1">
+    <router-outlet />
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <nl-brand-logo />
+        <p>Suas listas de filmes, séries, animes e jogos em um só lugar.</p>
+      </div>
+      <p class="credits">
+        Este produto usa a API do TMDb, mas não é endossado nem certificado pelo TMDb. Dados de
+        jogos fornecidos pelo IGDB.
+      </p>
+      <p class="credits">Desenvolvido por César Henrique Alves Oncala · {{ year }}</p>
+    </footer>
+  </main>
+</div>

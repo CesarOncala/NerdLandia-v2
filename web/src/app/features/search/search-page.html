@@ -1,0 +1,104 @@
+<div class="nl-page">
+  <header class="nl-page-header">
+    <div>
+      <h1>
+        @if (hasQuery()) {
+          Resultados para “{{ term() }}”
+        } @else {
+          Explorar
+        }
+      </h1>
+      <p>Filmes e séries do TMDb e jogos do IGDB.</p>
+    </div>
+  </header>
+
+  <form class="page-search" role="search" (ngSubmit)="submit()">
+    <span class="material-symbols-rounded" aria-hidden="true">search</span>
+    <input
+      type="search"
+      [formControl]="queryControl"
+      placeholder="Busque por título ou gênero"
+      aria-label="Buscar por título ou gênero"
+      autocomplete="off"
+      enterkeyhint="search"
+    />
+  </form>
+
+  <nav mat-tab-nav-bar [tabPanel]="panel" class="tabs" aria-label="Filtrar por tipo">
+    @for (tab of tabs; track tab.value) {
+      <a
+        mat-tab-link
+        [routerLink]="[]"
+        [queryParams]="{ tipo: tab.value === 'all' ? null : tab.value }"
+        queryParamsHandling="merge"
+        [active]="type() === tab.value"
+        >{{ tab.label }}</a
+      >
+    }
+  </nav>
+
+  <mat-tab-nav-panel #panel>
+    @if (!hasQuery()) {
+      @if (tooShort()) {
+        <p class="hint" role="status">Digite pelo menos 2 caracteres para buscar.</p>
+      }
+      <h2 class="nl-section-title">Em alta agora</h2>
+      @if (trending.isLoading()) {
+        <div class="nl-poster-grid">
+          @for (index of placeholders; track index) {
+            <nl-skeleton variant="poster" />
+          }
+        </div>
+      } @else if (trending.error()) {
+        <nl-error-state [error]="trending.error()" (retry)="trending.reload()" />
+      } @else {
+        <ul class="nl-poster-grid results">
+          @for (item of trending.value(); track item.id) {
+            <li><nl-poster-card [item]="item" /></li>
+          } @empty {
+            <li class="full">
+              <nl-empty-state icon="trending_up" title="Nada em alta por aqui agora" />
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <p class="nl-sr-only" role="status" aria-live="polite">
+        @if (!loading()) {
+          {{ items().length }} resultados carregados{{ hasMore() ? ', há mais resultados' : '' }}.
+        }
+      </p>
+
+      @if (items().length) {
+        <ul class="nl-poster-grid results">
+          @for (item of items(); track item.id) {
+            <li><nl-poster-card [item]="item" /></li>
+          }
+        </ul>
+      }
+
+      @if (loading()) {
+        <div class="nl-poster-grid" [class.more]="items().length > 0">
+          @for (index of placeholders.slice(0, items().length ? 6 : 12); track index) {
+            <nl-skeleton variant="poster" />
+          }
+        </div>
+      } @else if (error()) {
+        <nl-error-state [error]="error()" title="A busca falhou" (retry)="retry()" />
+      } @else if (items().length === 0) {
+        <nl-empty-state
+          icon="search_off"
+          title="Nenhum resultado"
+          [message]="'Não encontramos nada para “' + term() + '”. Tente outro termo ou outro tipo.'"
+        />
+      } @else if (hasMore()) {
+        <div class="more-row">
+          <button mat-stroked-button type="button" (click)="loadMore()">Carregar mais</button>
+        </div>
+      } @else {
+        <p class="end">Você chegou ao fim dos resultados.</p>
+      }
+      <div #sentinel class="sentinel" aria-hidden="true"></div>
+    }
+  </mat-tab-nav-panel>
+</div>

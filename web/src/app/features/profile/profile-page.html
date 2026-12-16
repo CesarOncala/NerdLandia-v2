@@ -1,0 +1,138 @@
+<div class="nl-page">
+  @if (auth.user(); as user) {
+    <section class="profile nl-card">
+      <div class="avatar">
+        @if (user.avatarUrl) {
+          <img [nlImg]="user.avatarUrl" nlImgKind="avatar" alt="" width="96" height="96" />
+        } @else {
+          <span aria-hidden="true">{{ userInitials() }}</span>
+        }
+      </div>
+      <div class="identity">
+        <h1>{{ user.displayName }}</h1>
+        <p class="nl-muted">{{ user.email }}</p>
+        <p class="since">Membro desde {{ user.createdAt | date: "MMMM 'de' y" }}</p>
+      </div>
+      @if (!editing()) {
+        <button mat-stroked-button type="button" class="edit-button" (click)="startEdit()">
+          <span class="material-symbols-rounded" aria-hidden="true">edit</span>
+          Editar perfil
+        </button>
+      }
+    </section>
+
+    @if (editing()) {
+      <section class="nl-card edit" aria-labelledby="editar-perfil">
+        <h2 id="editar-perfil" class="nl-section-title">Editar perfil</h2>
+        <form class="nl-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <mat-form-field>
+            <mat-label>Nome de exibição</mat-label>
+            <input matInput formControlName="displayName" maxlength="60" autocomplete="nickname" />
+            @if (form.controls.displayName.hasError('required')) {
+              <mat-error>Informe seu nome.</mat-error>
+            } @else if (form.controls.displayName.hasError('minlength')) {
+              <mat-error>O nome deve ter pelo menos 2 caracteres.</mat-error>
+            } @else if (form.controls.displayName.hasError('server')) {
+              <mat-error>{{ form.controls.displayName.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>URL do avatar (opcional)</mat-label>
+            <input matInput formControlName="avatarUrl" type="url" placeholder="https://…" />
+            @if (form.controls.avatarUrl.hasError('pattern')) {
+              <mat-error>Informe uma URL começando com http:// ou https://.</mat-error>
+            } @else if (form.controls.avatarUrl.hasError('server')) {
+              <mat-error>{{ form.controls.avatarUrl.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+          @if (formError()) {
+            <p class="error" role="alert">{{ formError() }}</p>
+          }
+          <div class="nl-dialog-actions">
+            <button mat-button type="button" (click)="editing.set(false)">Cancelar</button>
+            <button mat-flat-button type="submit" [disabled]="saving()">
+              {{ saving() ? 'Salvando…' : 'Salvar' }}
+            </button>
+          </div>
+        </form>
+      </section>
+    }
+  }
+
+  <h2 class="nl-section-title stats-title">Suas estatísticas</h2>
+
+  @if (stats.isLoading() && !stats.hasValue()) {
+    <div class="cards">
+      @for (index of [0, 1, 2, 3]; track index) {
+        <nl-skeleton class="card-skeleton" />
+      }
+    </div>
+  } @else if (stats.error()) {
+    <nl-error-state [error]="stats.error()" (retry)="stats.reload()" />
+  } @else if (stats.hasValue()) {
+    @let data = stats.value();
+    @if (data.totalItems === 0) {
+      <nl-empty-state
+        icon="query_stats"
+        title="Ainda não há o que contar"
+        message="Adicione filmes, séries e jogos às suas listas para ver suas estatísticas aqui."
+      >
+        <a mat-flat-button routerLink="/buscar">Explorar o catálogo</a>
+      </nl-empty-state>
+    } @else {
+      <div class="cards">
+        @for (card of cards(); track card.label) {
+          <div class="stat nl-card">
+            <span class="material-symbols-rounded" aria-hidden="true">{{ card.icon }}</span>
+            <strong>{{ card.value }}</strong>
+            <span>{{ card.label }}</span>
+          </div>
+        }
+        <div class="stat nl-card">
+          <span class="material-symbols-rounded" aria-hidden="true">star</span>
+          <strong>{{ data.averageRating === null ? '–' : formatScore(data.averageRating) }}</strong>
+          <span>Nota média</span>
+          @if (data.averageRating !== null) {
+            <nl-rating-stars [value]="data.averageRating" />
+          }
+        </div>
+      </div>
+
+      <div class="charts">
+        <section class="nl-card chart" aria-labelledby="por-tipo">
+          <h3 id="por-tipo">Por tipo</h3>
+          <nl-bar-list [data]="byType()" caption="Títulos por tipo" />
+        </section>
+        <section class="nl-card chart" aria-labelledby="por-status">
+          <h3 id="por-status">Por status</h3>
+          <nl-bar-list [data]="byStatus()" caption="Títulos por status" />
+        </section>
+        @if (genres().length) {
+          <section class="nl-card chart" aria-labelledby="generos">
+            <h3 id="generos">Gêneros favoritos</h3>
+            <nl-bar-list [data]="genres()" caption="Títulos por gênero" />
+          </section>
+        }
+      </div>
+
+      @if (data.recentlyUpdated.length) {
+        <section aria-labelledby="recentes">
+          <h2 id="recentes" class="nl-section-title">Atualizados recentemente</h2>
+          <ul class="recent">
+            @for (item of data.recentlyUpdated; track item.id) {
+              <li class="nl-card">
+                @let link = detailsLink(item.catalogId);
+                <img [nlImg]="item.posterUrl" nlImgKind="poster" alt="" width="60" height="90" />
+                <div>
+                  <a [routerLink]="link" class="recent-title">{{ item.title }}</a>
+                  <nl-status-chip [status]="item.status" [type]="item.type" />
+                  <span class="nl-muted when">{{ item.updatedAt | date: "d 'de' MMM" }}</span>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  }
+</div>

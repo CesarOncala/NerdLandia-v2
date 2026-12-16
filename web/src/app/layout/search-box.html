@@ -1,0 +1,45 @@
+<form class="search" role="search" (ngSubmit)="submit()">
+  <span class="material-symbols-rounded icon" aria-hidden="true">search</span>
+  <input
+    type="search"
+    [formControl]="query"
+    [placeholder]="placeholder()"
+    aria-label="Buscar no catálogo"
+    [matAutocomplete]="auto"
+    enterkeyhint="search"
+    autocomplete="off"
+    spellcheck="false"
+  />
+  @if (suggestions().loading) {
+    <span class="spinner" aria-hidden="true"></span>
+  }
+</form>
+
+<mat-autocomplete
+  #auto="matAutocomplete"
+  class="nl-search-panel"
+  [displayWith]="display"
+  (optionSelected)="select($event)"
+>
+  @for (item of suggestions().items; track item.id) {
+    <mat-option [value]="item">
+      <span class="suggestion">
+        <img [nlImg]="item.posterUrl" nlImgKind="poster" alt="" width="36" height="54" />
+        <span class="text">
+          <span class="title">{{ item.title }}</span>
+          <span class="meta"
+            >{{ typeLabel(item.type) }}
+            @if (item.releaseYear) {
+              · {{ item.releaseYear }}
+            }
+          </span>
+        </span>
+      </span>
+    </mat-option>
+  }
+  @if (query.value.trim().length >= 2 && !suggestions().loading) {
+    <mat-option class="see-all" [value]="null" disabled>
+      Pressione Enter para ver todos os resultados
+    </mat-option>
+  }
+</mat-autocomplete>

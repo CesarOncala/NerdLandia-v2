@@ -1,0 +1,44 @@
+<section [attr.aria-labelledby]="headingId">
+  <header>
+    <h2 [id]="headingId">{{ heading() }}</h2>
+    <div class="controls">
+      @if (moreLink(); as link) {
+        <a mat-button [routerLink]="link" [queryParams]="moreQueryParams()">Ver todos</a>
+      }
+      <button
+        mat-icon-button
+        type="button"
+        class="arrow"
+        aria-label="Rolar para a esquerda"
+        [disabled]="!canPrev()"
+        (click)="scroll(-1)"
+      >
+        <span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
+      </button>
+      <button
+        mat-icon-button
+        type="button"
+        class="arrow"
+        aria-label="Rolar para a direita"
+        [disabled]="!canNext() || loading()"
+        (click)="scroll(1)"
+      >
+        <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+  </header>
+
+  <ul class="track" #track (scroll)="updateArrows()" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      @for (index of placeholders; track index) {
+        <li><nl-skeleton variant="poster" /></li>
+      }
+    } @else {
+      @for (item of items(); track item.id) {
+        <li><nl-poster-card [item]="item" /></li>
+      } @empty {
+        <li class="empty">Nada por aqui no momento.</li>
+      }
+    }
+  </ul>
+</section>

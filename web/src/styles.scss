@@ -1,0 +1,68 @@
+@use '@angular/material' as mat;
+@use 'theme-colors' as nl-colors;
+@use 'tokens';
+@use 'base';
+@use 'utilities';
+
+html {
+  color-scheme: dark;
+
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: nl-colors.$primary-palette,
+        tertiary: nl-colors.$tertiary-palette,
+      ),
+      typography: (
+        plain-family: 'Inter Variable',
+        brand-family: 'Inter Variable',
+      ),
+      density: 0,
+    )
+  );
+
+  // Deeper, slightly purple surfaces than the generated palette.
+  @include mat.theme-overrides(
+    (
+      surface: #0e0a13,
+      surface-container-lowest: #0a070e,
+      surface-container-low: #140f1a,
+      surface-container: #191320,
+      surface-container-high: #211a29,
+      surface-container-highest: #2a2233,
+      primary: #e89ae3,
+      on-primary: #3d003d,
+    )
+  );
+
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #2a2233,
+      supporting-text-color: #f3eef7,
+      button-color: #e89ae3,
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      container-shape: 20px,
+      container-color: #191320,
+    )
+  );
+
+  @include mat.menu-overrides(
+    (
+      container-color: #211a29,
+      container-shape: 14px,
+    )
+  );
+
+  @include mat.sidenav-overrides(
+    (
+      container-background-color: #100c15,
+      container-shape: 0,
+      content-background-color: transparent,
+    )
+  );
+}

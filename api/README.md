@@ -1,5 +1,7 @@
 # NerdLândia API
 
+Production / Produção: https://nerdlandia-api.onrender.com ([health](https://nerdlandia-api.onrender.com/health)) · deploy: [docs/deploy.md](../docs/deploy.md)
+
 [Português](#português) | [English](#english)
 
 ---

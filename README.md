@@ -3,11 +3,15 @@
 [![API](https://github.com/CesarOncala/NerdLandia-v2/actions/workflows/api.yml/badge.svg)](https://github.com/CesarOncala/NerdLandia-v2/actions/workflows/api.yml)
 [![Web](https://github.com/CesarOncala/NerdLandia-v2/actions/workflows/web.yml/badge.svg)](https://github.com/CesarOncala/NerdLandia-v2/actions/workflows/web.yml)
 
+**🌐 [nerdlandia-v2.vercel.app](https://nerdlandia-v2.vercel.app)**
+
 🇧🇷 [Português](#português) · 🇺🇸 [English](#english)
 
 ## Português
 
 Suas listas de filmes, séries, animes e jogos em um só lugar. Remake do [NerdLândia original](https://github.com/CesarOncala/NerdLandia), que fiz na PUC Minas em 2021 com ASP.NET MVC. Esta versão tem front em **Angular 22** e API em **.NET 10**, com arquitetura em camadas e testes automatizados.
+
+> No ar em **https://nerdlandia-v2.vercel.app** (front na Vercel, API no Render, banco no Neon). A API dorme quando fica parada; o primeiro acesso pode levar até um minuto.
 
 ### O que dá para fazer
 - **Descobrir:** destaques da semana com banners, trilhos de filmes, séries e jogos em alta, e busca unificada no TMDb (filmes e séries) e no IGDB (jogos).
@@ -56,6 +60,8 @@ Este produto usa a API do TMDb, mas não é endossado nem certificado pelo TMDb.
 ## English
 
 Your movie, series, anime and game lists in one place. A remake of the [original NerdLândia](https://github.com/CesarOncala/NerdLandia), which I built at PUC Minas in 2021 with ASP.NET MVC. This version has an **Angular 22** front end and a **.NET 10** API, with a layered architecture and automated tests.
+
+> Live at **https://nerdlandia-v2.vercel.app** (front end on Vercel, API on Render, database on Neon). The API sleeps when idle, so the first request can take up to a minute.
 
 ### Features
 - **Discover:** weekly highlights with banners, trending movie, series and game rails, and one search across TMDb (movies and series) and IGDB (games).
